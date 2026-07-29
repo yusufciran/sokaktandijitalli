@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Hakkımızda | Neva Bricks - Felsefemiz ve Tarihimiz</title>
+    <meta name="description" content="Neva Bricks'in 1992'den bugüne uzanan hikayesi, marka felsefesi, mühendislik ekibi ve aldığı sertifikalar.">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="favicon.png" type="image/png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind-config.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome (İkonlar) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Ortak Stil -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-neva-terracotta selection:text-white">
+
+    <!-- UST MENU (HEADER) -->
+    <header class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-md z-40 border-b border-neva-cement transition-all duration-300 shadow-sm" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center group focus:outline-none" aria-label="Neva Yapi Anasayfa">
+                <img src="logo.png" alt="Neva Yapi Logo" class="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.src='https://placehold.co/180x50/1e232a/c85a32?text=Neva+Bricks';">
+            </a>
+
+            <nav class="hidden md:flex items-center gap-5 lg:gap-8">
+                <a href="index.html" class="relative py-2 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 group text-neva-anthracite/80 hover:text-neva-terracotta ">
+                    Anasayfa
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neva-terracotta transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="hakkimizda.html" class="relative py-2 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 group text-neva-terracotta nav-active">
+                    Hakkımızda
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[2px] bg-neva-terracotta transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="hizmetler.html" class="relative py-2 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 group text-neva-anthracite/80 hover:text-neva-terracotta ">
+                    Hizmetlerimiz
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neva-terracotta transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="projelerimiz.html" class="relative py-2 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 group text-neva-anthracite/80 hover:text-neva-terracotta ">
+                    Projelerimiz
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neva-terracotta transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="surdurulebilirlik.html" class="relative py-2 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 group text-neva-anthracite/80 hover:text-neva-terracotta ">
+                    Sürdürülebilirlik Testi
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neva-terracotta transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="iletisim.html" class="relative py-2 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 group text-neva-anthracite/80 hover:text-neva-terracotta ">
+                    İletişim
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neva-terracotta transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <div class="hidden md:block">
+                <a href="iletisim.html" class="relative inline-flex items-center justify-center px-5 lg:px-7 py-3 overflow-hidden font-bold text-[10px] lg:text-xs uppercase tracking-widest text-white transition-all duration-300 bg-neva-anthracite hover:bg-neva-terracotta rounded-none border border-transparent hover:border-neva-terracotta group shadow-md hover:shadow-lg">
+                    <span class="relative z-10">Bize Ulasin</span>
+                </a>
+            </div>
+
+            <button class="md:hidden text-neva-anthracite text-2xl p-3 focus:outline-none hover:text-neva-terracotta transition-colors cursor-pointer" id="mobileMenuBtn" aria-label="Menuyu Ac">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBIL MENU PERDESI -->
+    <div class="fixed inset-0 bg-neva-terracotta z-50 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-between p-8" id="mobileMenu">
+        <div>
+            <div class="flex items-center justify-between border-b border-white/10 pb-6">
+                <div class="flex items-center gap-3">
+                    <img src="logo.png" alt="Neva Yapi Logo" class="h-10 w-auto invert" onerror="this.src='https://placehold.co/180x50/1e232a/c85a32?text=Neva+Bricks';">
+                </div>
+                <button class="text-white text-3xl p-3 focus:outline-none hover:text-neva-terracotta transition-colors cursor-pointer" id="mobileCloseBtn" aria-label="Menuyu Kapat">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="flex flex-col gap-6 mt-12 text-center">
+                <a href="index.html" class="text-2xl text-white/80 hover:text-neva-terracotta transition-colors py-2 font-serif tracking-wider">Anasayfa</a>
+                <a href="hakkimizda.html" class="text-2xl text-neva-terracotta transition-colors py-2 font-serif tracking-wider">Hakkımızda</a>
+                <a href="hizmetler.html" class="text-2xl text-white/80 hover:text-neva-terracotta transition-colors py-2 font-serif tracking-wider">Hizmetlerimiz</a>
+                <a href="projelerimiz.html" class="text-2xl text-white/80 hover:text-neva-terracotta transition-colors py-2 font-serif tracking-wider">Projelerimiz</a>
+                <a href="surdurulebilirlik.html" class="text-2xl text-white/80 hover:text-neva-terracotta transition-colors py-2 font-serif tracking-wider">Sürdürülebilirlik Testi</a>
+                <a href="iletisim.html" class="text-2xl text-white/80 hover:text-neva-terracotta transition-colors py-2 font-serif tracking-wider">İletişim</a>
+            </nav>
+        </div>
+
+        <div class="text-center text-white/40 text-xs">
+            <p>&copy; 2026 Neva Bricks. Tum Haklari Saklidir.</p>
+        </div>
+    </div>
+
+    <!-- SAYFA UST BANNER -->
+    <section class="relative pt-32 pb-16 sm:pt-40 sm:pb-20 bg-neva-anthracite overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+            <img src="https://images.unsplash.com/photo-1541976590-713941681591?auto=format&fit=crop&w=1600&q=60" alt="" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-neva-anthracite via-neva-anthracite/80 to-neva-anthracite/40"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 text-center space-y-4">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-neva-terracotta">Kurumsal</span>
+            <h1 class="text-3xl sm:text-5xl font-serif font-black text-white">Hakkımızda</h1>
+            <p class="text-white/60 max-w-2xl mx-auto text-xs sm:text-base">1992'den bugüne, ham malzeme zanaatkarlığından sıfır karbon vizyonuna uzanan bir mühendislik yolculuğu.</p>
+            <div class="w-16 h-1 bg-neva-terracotta mx-auto mt-4"></div>
+        </div>
+    </section>
+
+    <!-- FELSEFEMIZ (TAM) -->
+    <section id="felsefemiz" class="py-16 sm:py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center mb-16 sm:mb-20">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-neva-terracotta">Vizyoner Mimari</span>
+                    <h2 class="text-2xl sm:text-4xl font-serif font-black text-neva-anthracite leading-tight">Dogayla Ahenk Icinde, Nesiller Boyu Suren Saglamlik</h2>
+                    <div class="w-16 h-1 bg-neva-terracotta"></div>
+                    <p class="text-neva-anthracite/70 text-xs sm:text-base leading-relaxed">
+                        "Neva", ahenk, huzur ve refah anlamina gelirken "Bricks", insaatin en temel ve yalin yapi tasini temsil eder. Biz, dogaya karsi degil; onunla bir butun halinde, sarsilmayacak yapilar kuruyoruz. Her projede uc temel soruyu sorariz: Bu yapi bir depremde ailelerimizi koruyacak mi? Uretim ve kullanim surecinde dogaya ne kadar az yuk bindiriyoruz? Ve bu yapi, elli yil sonra da ayni onuru tasiyacak mi?
+                    </p>
+                    <p class="text-neva-anthracite/70 text-xs sm:text-base leading-relaxed">
+                        Bu sorulara verdigimiz cevap, mimariyi mühendislikle, mühendisligi de ham malzemenin durustlugu ile bulusturmaktir. Susleme yerine yapinin gercek dokusunu, gizleme yerine yapisal mantigini one cikaririz.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80" class="w-full h-48 sm:h-64 object-cover" alt="Brut beton dokusu">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" class="w-full h-48 sm:h-64 object-cover sm:mt-10" alt="Celik yapi elemani">
+                    <img src="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?auto=format&fit=crop&w=600&q=80" class="w-full h-48 sm:h-64 object-cover" alt="Ahsap yapi malzemesi">
+                    <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=600&q=80" class="w-full h-48 sm:h-64 object-cover sm:mt-10" alt="Ekolojik konut">
+                </div>
+            </div>
+
+            <!-- DEGERLERIMIZ GENISLETILMIS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-neva-cement p-6 sm:p-8 border-t-4 border-neva-terracotta hover:shadow-xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-white flex items-center justify-center text-neva-terracotta text-xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-serif font-bold text-neva-anthracite mb-3">Ust Duzey Deprem Guvenligi</h3>
+                    <p class="text-xs sm:text-sm text-neva-anthracite/70 leading-relaxed">
+                        Zemin mukavemetini gelismis sismik teknolojiler ve dairesel dokum beton temellerle sabitleyerek depreme tam dayanikli yapilar insa ediyoruz.
+                    </p>
+                </div>
+                <div class="bg-neva-cement p-6 sm:p-8 border-t-4 border-neva-anthracite hover:shadow-xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-white flex items-center justify-center text-neva-anthracite text-xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-serif font-bold text-neva-anthracite mb-3">Sifir Karbon Ayak Izi</h3>
+                    <p class="text-xs sm:text-sm text-neva-anthracite/70 leading-relaxed">
+                        Yerli ahsap kompozitler, geri donusturulebilir yapisal celik ve gunes enerjisi entegrasyonu ile cevreye minimum etki hedefliyoruz.
+                    </p>
+                </div>
+                <div class="bg-neva-cement p-6 sm:p-8 border-t-4 border-neva-terracotta hover:shadow-xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-white flex items-center justify-center text-neva-terracotta text-xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-serif font-bold text-neva-anthracite mb-3">Brut ve Ham Malzeme Estetigi</h3>
+                    <p class="text-xs sm:text-sm text-neva-anthracite/70 leading-relaxed">
+                        Yapay kaplamalar yerine brut betonun sikligini, tuglanin sicakligini ve celigin zarafetini tasarimlarimiza dokuyoruz.
+                    </p>
+                </div>
+                <div class="bg-neva-cement p-6 sm:p-8 border-t-4 border-neva-anthracite hover:shadow-xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-white flex items-center justify-center text-neva-anthracite text-xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-serif font-bold text-neva-anthracite mb-3">Aile Mirasi Muhendislik</h3>
+                    <p class="text-xs sm:text-sm text-neva-anthracite/70 leading-relaxed">
+                        1992'den beri suren aile isletmesi kulturunu, kurumsal muhendislik disipliniyle harmanlayarak her projede kisisel sorumluluk tasiyoruz.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KURULUS HIKAYEMIZ (TIMELINE - GENISLETILMIS) -->
+    <section id="hikayemiz" class="py-16 sm:py-24 bg-neva-cement overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+                <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
+                    <span class="text-xs font-bold uppercase tracking-widest text-neva-terracotta">Tarihsel Yolculuk</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-black text-neva-anthracite leading-tight">
+                        90'larin Ham Zanaatkarligindan Gelecegin Teknolojilerine
+                    </h2>
+                    <p class="text-neva-anthracite/70 leading-relaxed text-xs sm:text-base">
+                        Neva Bricks, muhendislik ve ham malzeme islemeciligiyle sektore adim atmis bir aile gelenegin, gunumuzun modern surdurulebilir mimari teknolojileriyle entegre olmasiyla hayat buldu. Siradan betonarme kutular dikmek yerine, yasayan ekolojik merkezler uretmek temel amacimizdir.
+                    </p>
+                    <div class="pt-2">
+                        <blockquote class="border-l-4 border-neva-terracotta pl-4 italic text-neva-anthracite/80 font-serif text-sm sm:text-base">
+                            "Topraktan aldigimiz gucu, modern muhendisligin hassasiyetiyle bicimlendiriyoruz."
+                        </blockquote>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 relative">
+                    <div class="flex lg:hidden justify-center items-center gap-2 mb-4 text-xs font-bold text-neva-terracotta/80 uppercase tracking-widest animate-pulse">
+                        <i class="fa-solid fa-hourglass-half"></i> Tarihi Kesfetmek Icin Kaydirin
+                    </div>
+
+                    <div class="flex lg:flex-col overflow-x-auto lg:overflow-visible lg:pl-6 lg:border-l-2 lg:border-neva-anthracite/20 gap-6 lg:gap-10 pb-6 lg:pb-0 snap-x snap-mandatory no-scrollbar">
+
+                        <div class="snap-item shrink-0 w-[85%] sm:w-[60%] lg:w-full relative bg-white lg:bg-transparent p-6 lg:p-0 border-l-4 lg:border-l-0 border-neva-terracotta lg:border-transparent lg:pl-8">
+                            <div class="hidden lg:block absolute -left-[41px] top-1.5 w-5 h-5 rounded-full border-4 border-neva-cement bg-neva-terracotta"></div>
+                            <span class="text-xs sm:text-sm font-bold text-neva-terracotta font-serif">1992 - Kurulus ve Ham Madde Zanaati</span>
+                            <h4 class="text-base sm:text-lg font-serif font-bold text-neva-anthracite mt-1">Atolyeden Sektore Ilk Adimlar</h4>
+                            <p class="text-xs sm:text-sm text-neva-anthracite/60 mt-2">
+                                Muhendislik temelli kurucularimizin Anadolu genelinde baslattigi ham killi toprak, firinlanmis tugla imalati ve geleneksel kagir yapi ustaligi donemi.
+                            </p>
+                        </div>
+
+                        <div class="snap-item shrink-0 w-[85%] sm:w-[60%] lg:w-full relative bg-white lg:bg-transparent p-6 lg:p-0 border-l-4 lg:border-l-0 border-neva-anthracite lg:border-transparent lg:pl-8">
+                            <div class="hidden lg:block absolute -left-[41px] top-1.5 w-5 h-5 rounded-full border-4 border-neva-cement bg-neva-anthracite"></div>
+                            <span class="text-xs sm:text-sm font-bold text-neva-anthracite font-serif">2001 - Deprem Sonrasi Muhendislik Donusumu</span>
+                            <h4 class="text-base sm:text-lg font-serif font-bold text-neva-anthracite mt-1">Sismik Standartlarin Yeniden Yazilmasi</h4>
+                            <p class="text-xs sm:text-sm text-neva-anthracite/60 mt-2">
+                                1999 depreminin ardindan tum muhendislik kadromuz sismik izolasyon ve radye temel teknolojilerinde uzmanlasarak insaat sektorunde guvenlik standardini yukseltmeye odaklandi.
+                            </p>
+                        </div>
+
+                        <div class="snap-item shrink-0 w-[85%] sm:w-[60%] lg:w-full relative bg-white lg:bg-transparent p-6 lg:p-0 border-l-4 lg:border-l-0 border-neva-terracotta lg:border-transparent lg:pl-8">
+                            <div class="hidden lg:block absolute -left-[41px] top-1.5 w-5 h-5 rounded-full border-4 border-neva-cement bg-neva-terracotta"></div>
+                            <span class="text-xs sm:text-sm font-bold text-neva-terracotta font-serif">2008 - Endustriyel Yapi ve Celik Donemi</span>
+                            <h4 class="text-base sm:text-lg font-serif font-bold text-neva-anthracite mt-1">Buyuk Olcekli Fabrikalar ve Ofisler</h4>
+                            <p class="text-xs sm:text-sm text-neva-anthracite/60 mt-2">
+                                Endustriyel tesisler, agir celik karkas yapilar ve brut beton teknolojileriyle Turkiye'nin sanayi lokomotifi olan bolgelerinde uretim merkezleri insasi.
+                            </p>
+                        </div>
+
+                        <div class="snap-item shrink-0 w-[85%] sm:w-[60%] lg:w-full relative bg-white lg:bg-transparent p-6 lg:p-0 border-l-4 lg:border-l-0 border-neva-anthracite lg:border-transparent lg:pl-8">
+                            <div class="hidden lg:block absolute -left-[41px] top-1.5 w-5 h-5 rounded-full border-4 border-neva-cement bg-neva-anthracite"></div>
+                            <span class="text-xs sm:text-sm font-bold text-neva-anthracite font-serif">2016 - Restorasyon ve Kulturel Miras Bolumu</span>
+                            <h4 class="text-base sm:text-lg font-serif font-bold text-neva-anthracite mt-1">Tarihi Dokuyu Koruyan Muhendislik</h4>
+                            <p class="text-xs sm:text-sm text-neva-anthracite/60 mt-2">
+                                Ozel bir restorasyon ekibi kurularak tarihi konak, degirmen ve sarnic gibi yapilarin sismik guclendirme ile gelecege tasinmasi calismalari basladi.
+                            </p>
+                        </div>
+
+                        <div class="snap-item shrink-0 w-[85%] sm:w-[60%] lg:w-full relative bg-white lg:bg-transparent p-6 lg:p-0 border-l-4 lg:border-l-0 border-neva-terracotta lg:border-transparent lg:pl-8">
+                            <div class="hidden lg:block absolute -left-[41px] top-1.5 w-5 h-5 rounded-full border-4 border-neva-cement bg-neva-terracotta"></div>
+                            <span class="text-xs sm:text-sm font-bold text-neva-terracotta font-serif">2026 - Yeni Nesil Sifir Karbon Vizyonu</span>
+                            <h4 class="text-base sm:text-lg font-serif font-bold text-neva-anthracite mt-1">Ekolojik ve Akilli Yasam Alanlari</h4>
+                            <p class="text-xs sm:text-sm text-neva-anthracite/60 mt-2">
+                                Akilli otomasyon sistemleri, kendi enerjisini uretebilen cephe tasarimlari ve sismik izolatorlu ust duzey deprem guvenligine sahip yeni nesil residanslar.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MUHENDISLIK EKIBIMIZ -->
+    <section class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12 sm:mb-16">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-neva-terracotta">Kadromuz</span>
+                <h2 class="text-2xl sm:text-4xl font-serif font-black text-neva-anthracite">Projelerinizin Arkasindaki Muhendislik Aklı</h2>
+                <div class="w-16 h-1 bg-neva-terracotta mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center group bg-neva-cement p-8 hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto bg-white flex items-center justify-center text-neva-terracotta text-2xl mb-5 shadow-sm group-hover:bg-neva-terracotta group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-hard-hat"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-neva-anthracite">Kurucu Ortak & Bas Insaat Muhendisi</h3>
+                    <p class="text-xs text-neva-anthracite/50 uppercase tracking-wider mt-1">Sismik Sistemler</p>
+                </div>
+                <div class="text-center group bg-neva-cement p-8 hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto bg-white flex items-center justify-center text-neva-terracotta text-2xl mb-5 shadow-sm group-hover:bg-neva-terracotta group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-neva-anthracite">Bas Mimar</h3>
+                    <p class="text-xs text-neva-anthracite/50 uppercase tracking-wider mt-1">Ekolojik Tasarim</p>
+                </div>
+                <div class="text-center group bg-neva-cement p-8 hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto bg-white flex items-center justify-center text-neva-terracotta text-2xl mb-5 shadow-sm group-hover:bg-neva-terracotta group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-neva-anthracite">Restorasyon Uzmani</h3>
+                    <p class="text-xs text-neva-anthracite/50 uppercase tracking-wider mt-1">Kulturel Miras</p>
+                </div>
+                <div class="text-center group bg-neva-cement p-8 hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto bg-white flex items-center justify-center text-neva-terracotta text-2xl mb-5 shadow-sm group-hover:bg-neva-terracotta group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-neva-anthracite">Surdurulebilirlik Danismani</h3>
+                    <p class="text-xs text-neva-anthracite/50 uppercase tracking-wider mt-1">Karbon Analizi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERTIFIKALAR VE STANDARTLAR -->
+    <section class="py-16 sm:py-24 bg-neva-anthracite text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12 sm:mb-16">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-neva-terracotta">Guvence Altinda</span>
+                <h2 class="text-2xl sm:text-4xl font-serif font-black text-white">Sertifikalarimiz ve Kalite Standartlarimiz</h2>
+                <div class="w-16 h-1 bg-neva-terracotta mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
+                <div class="bg-white/5 p-6 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-award text-2xl text-neva-terracotta mb-3"></i>
+                    <p class="text-xs font-bold">LEED Sertifikali</p>
+                </div>
+                <div class="bg-white/5 p-6 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-certificate text-2xl text-neva-terracotta mb-3"></i>
+                    <p class="text-xs font-bold">ISO 14001</p>
+                </div>
+                <div class="bg-white/5 p-6 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-shield-halved text-2xl text-neva-terracotta mb-3"></i>
+                    <p class="text-xs font-bold">TS EN 1998 Deprem Yönetmeligi</p>
+                </div>
+                <div class="bg-white/5 p-6 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-leaf text-2xl text-neva-terracotta mb-3"></i>
+                    <p class="text-xs font-bold">BREEAM Yesil Bina</p>
+                </div>
+                <div class="bg-white/5 p-6 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-industry text-2xl text-neva-terracotta mb-3"></i>
+                    <p class="text-xs font-bold">ISO 9001 Kalite Yonetimi</p>
+                </div>
+                <div class="bg-white/5 p-6 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-recycle text-2xl text-neva-terracotta mb-3"></i>
+                    <p class="text-xs font-bold">Siniflandirilmis Geri Donusum</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANT -->
+    <section class="py-14 sm:py-20 bg-neva-terracotta">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-serif font-black text-white">Ekibimizle Tanismak Ister Misiniz?</h2>
+            <p class="text-white/80 text-xs sm:text-sm max-w-xl mx-auto">Projenizi mühendislerimizle birebir konusmak icin ucretsiz kesif randevusu alin.</p>
+            <a href="iletisim.html" class="inline-flex items-center gap-2 bg-white text-neva-anthracite hover:bg-neva-anthracite hover:text-white px-8 py-4 font-bold tracking-wide transition-all duration-300">
+                Randevu Talep Edin <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ALT BILGI (FOOTER) -->
+    <footer class="bg-neva-anthracite text-white/60 py-12 sm:py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+
+            <div class="md:col-span-5 space-y-6">
+                <div class="flex items-center gap-3">
+                    <img src="logo.png" alt="Neva Yapi Logo" class="h-12 w-auto invert" onerror="this.src='https://placehold.co/180x50/1e232a/c85a32?text=Neva+Bricks';">
+                </div>
+                <p class="text-xs sm:text-sm leading-relaxed text-white/40">
+                    Surdurulebilir ahsap elemanlari, brut betonu ve geri donusturulebilir celik yapi sistemlerini modern muhendislikle birlestiriyor; dogaya karbon ayak izi birakmayan zamansiz yapilar insa ediyoruz.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/5 hover:bg-neva-terracotta hover:text-white flex items-center justify-center text-white/70 transition-all" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 hover:bg-neva-terracotta hover:text-white flex items-center justify-center text-white/70 transition-all" aria-label="Linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 hover:bg-neva-terracotta hover:text-white flex items-center justify-center text-white/70 transition-all" aria-label="X (Twitter)">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-3 space-y-4">
+                <h4 class="text-white font-serif font-bold uppercase text-xs tracking-widest">KOLAY ERISIM</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="hakkimizda.html" class="hover:text-neva-terracotta transition-colors">Marka Felsefemiz</a></li>
+                    <li><a href="hakkimizda.html#hikayemiz" class="hover:text-neva-terracotta transition-colors">Tarihsel Yolculuk</a></li>
+                    <li><a href="hizmetler.html" class="hover:text-neva-terracotta transition-colors">Hizmetlerimiz</a></li>
+                    <li><a href="projelerimiz.html" class="hover:text-neva-terracotta transition-colors">Seckin Projeler</a></li>
+                    <li><a href="surdurulebilirlik.html" class="hover:text-neva-terracotta transition-colors">Surdurulebilirlik Testi</a></li>
+                    <li><a href="iletisim.html" class="hover:text-neva-terracotta transition-colors">Iletisim & Lokasyon</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-4 space-y-4">
+                <h4 class="text-white font-serif font-bold uppercase text-xs tracking-widest">GELISMELERDEN HABERDAR OLUN</h4>
+                <p class="text-xs text-white/40 leading-relaxed">Yeni baslayan sifir karbonlu premium projelerimizden ilk siz haberdar olun.</p>
+                <div class="flex">
+                    <input type="email" placeholder="E-Posta Adresiniz" data-newsletter-input class="bg-white/5 border border-white/10 px-4 py-2.5 text-xs text-white focus:outline-none focus:border-neva-terracotta w-full">
+                    <button data-newsletter-btn class="bg-neva-terracotta hover:bg-neva-clay text-white px-4 font-bold text-xs uppercase transition-colors cursor-pointer">KAYDOL</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 border-t border-white/5 mt-12 sm:mt-16 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/30 gap-4">
+            <p>&copy; 2026 Neva Bricks / Neva Yapi. Tum Haklari Saklidir.</p>
+            <div class="flex gap-4 sm:gap-6">
+                <a href="#" class="hover:text-white transition-colors">Gizlilik Politikasi</a>
+                <a href="#" class="hover:text-white transition-colors">KVKK Aydinlatma Metni</a>
+                <a href="#" class="hover:text-white transition-colors">Kullanim Kosullari</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BASARILI / HATA MESAJI KUTUCUGU (Ozel Bildirim) -->
+    <div class="fixed bottom-6 right-6 left-6 sm:left-auto bg-green-600 text-white px-6 py-4 shadow-2xl rounded-none flex items-center gap-3 transform translate-y-32 opacity-0 transition-all duration-500 z-50" id="toastNotification">
+        <i class="fa-solid fa-circle-check text-xl"></i>
+        <div>
+            <span class="font-bold text-sm block">Islem Basarili!</span>
+            <span class="text-xs text-white/90" id="toastMessage">Talebiniz basariyla kaydedilmistir.</span>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+
+</body>
+</html>

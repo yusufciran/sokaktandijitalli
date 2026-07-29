@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referanslar | Solara Designs</title>
+    <meta name="description" content="Solara Designs müşteri yorumları ve referansları. 140'ı aşkın projede kazandığımız güven.">
+
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        solara: {
+                            navy: '#1a3050',
+                            beige: '#e8e4dc',
+                            dark: '#111827',
+                            accent: '#c5a880',
+                            lightBeige: '#f7f5f0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .logo-sd { font-family: 'Playfair Display', serif; letter-spacing: -0.05em; }
+        .text-spaced { letter-spacing: 0.15em; }
+        ::-webkit-scrollbar { width: 6px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #f7f5f0; }
+        ::-webkit-scrollbar-thumb { background: #1a3050; border-radius: 3px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .project-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .project-card.filtered-out { opacity: 0; transform: scale(0.9); position: absolute; pointer-events: none; width: 0; height: 0; overflow: hidden; margin: 0; padding: 0; }
+        #lightboxImg { transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .lightbox-fade-out { opacity: 0; transform: scale(0.97) translateY(4px); }
+        .fade-in { animation: fadeIn 0.8s ease both; }
+        @keyframes fadeIn { from { opacity:0; transform: translateY(12px);} to {opacity:1; transform: translateY(0);} }
+    </style>
+</head>
+<body class="bg-solara-lightBeige text-solara-dark font-sans selection:bg-solara-navy selection:text-white overflow-x-hidden">
+    <nav class="fixed top-0 left-0 w-full z-50 bg-solara-lightBeige/90 backdrop-blur-md border-b border-solara-beige/40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center group" aria-label="Solara Designs Ana Sayfa">
+                <img src="logo.png" alt="Solara Designs Logo" class="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/48x48/1a3050/ffffff?text=SD';">
+            </a>
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="index.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy/80 hover:text-solara-navy">Ana Sayfa</a>
+                <a href="hakkimizda.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy/80 hover:text-solara-navy">Hakkımızda</a>
+                <a href="felsefemiz.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy/80 hover:text-solara-navy">Felsefemiz</a>
+                <a href="hizmetler.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy/80 hover:text-solara-navy">Hizmetler</a>
+                <a href="projeler.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy/80 hover:text-solara-navy">Projeler</a>
+                <a href="referanslar.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy border-b-2 border-solara-accent pb-1">Referanslar</a>
+                <a href="dergi.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy/80 hover:text-solara-navy">Dergi</a>
+                <a href="iletisim.html" class="px-5 py-2.5 bg-solara-navy text-white text-xs uppercase tracking-widest font-semibold rounded hover:bg-solara-navy/90 transition-all shadow-md">İletişime Geç</a>
+            </div>
+            <button id="mobileMenuBtn" class="lg:hidden text-solara-navy focus:outline-none p-2" aria-label="Menüyü Aç">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobileMenu" class="fixed inset-0 bg-solara-navy z-40 transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden flex flex-col justify-center px-10 gap-7">
+        <button id="closeMenuBtn" class="absolute top-6 right-6 text-white text-3xl focus:outline-none p-4" aria-label="Menüyü Kapat">&times;</button>
+        <a href="index.html" class="mobile-link text-xl font-serif text-white/80 hover:text-white transition-colors">Ana Sayfa</a>
+        <a href="hakkimizda.html" class="mobile-link text-xl font-serif text-white/80 hover:text-white transition-colors">Hakkımızda</a>
+        <a href="felsefemiz.html" class="mobile-link text-xl font-serif text-white/80 hover:text-white transition-colors">Felsefemiz</a>
+        <a href="hizmetler.html" class="mobile-link text-xl font-serif text-white/80 hover:text-white transition-colors">Hizmetler</a>
+        <a href="projeler.html" class="mobile-link text-xl font-serif text-white/80 hover:text-white transition-colors">Projeler</a>
+        <a href="referanslar.html" class="mobile-link text-xl font-serif text-solara-accent transition-colors">Referanslar</a>
+        <a href="dergi.html" class="mobile-link text-xl font-serif text-white/80 hover:text-white transition-colors">Dergi</a>
+        <a href="iletisim.html" class="mobile-link px-6 py-3 bg-solara-beige text-solara-navy text-center text-sm font-semibold uppercase tracking-widest rounded transition-colors mt-4">İletişime Geç</a>
+    </div>
+
+    <header class="pt-36 pb-16 md:pt-44 md:pb-20 px-6 bg-solara-beige/20 border-b border-solara-beige/40">
+        <div class="max-w-5xl mx-auto text-center space-y-5">
+            <span class="text-xs uppercase tracking-widest text-solara-accent font-bold">REFERANSLARIMIZ</span>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-solara-navy font-medium leading-tight">Birlikte Neler Başardık?</h1>
+            <p class="text-solara-dark/70 text-base sm:text-lg max-w-2xl mx-auto font-light">140'ı aşkın projede müşterilerimizle kurduğumuz güven ilişkisinin birkaç örneği.</p>
+            <div class="flex justify-center gap-10 pt-6">
+                <div class="text-center"><span class="font-serif text-3xl text-solara-navy font-medium">4.9/5</span><p class="text-[10px] uppercase tracking-widest text-solara-dark/60 mt-1">Ortalama Puan</p></div>
+                <div class="text-center"><span class="font-serif text-3xl text-solara-navy font-medium">98%</span><p class="text-[10px] uppercase tracking-widest text-solara-dark/60 mt-1">Tavsiye Oranı</p></div>
+                <div class="text-center"><span class="font-serif text-3xl text-solara-navy font-medium">140+</span><p class="text-[10px] uppercase tracking-widest text-solara-dark/60 mt-1">Tamamlanan Proje</p></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+                
+                <div class="bg-white p-6 sm:p-8 lg:p-10 rounded-3xl border border-solara-beige/50 shadow-sm relative flex flex-col justify-between hover:shadow-lg hover:border-solara-accent/30 transition-all duration-300">
+                    <span class="absolute top-4 sm:top-6 right-6 sm:right-10 text-6xl sm:text-7xl font-serif text-solara-accent/20">&ldquo;</span>
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex text-solara-accent gap-1 text-xs sm:text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm sm:text-base text-solara-dark/90 leading-relaxed italic font-light">"Evimizin baştan yaratılma sürecinde Solara ekibiyle çalışmak inanılmazdı. Ne istediğimizi çok iyi anladılar ve hayal ettiğimizden çok daha yaşanası, zarif bir ev teslim ettiler. Her ayrıntı muhteşem."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-solara-beige/40">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-solara-navy text-white flex items-center justify-center font-serif font-bold text-base sm:text-lg shrink-0">M</div>
+                        <div>
+                            <h4 class="font-serif font-semibold text-sm sm:text-base text-solara-navy">Meltem & Hakan Y.</h4>
+                            <p class="text-[9px] sm:text-[10px] text-solara-accent uppercase tracking-widest font-bold">Bebek Loft Sakinleri</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 sm:p-8 lg:p-10 rounded-3xl border border-solara-beige/50 shadow-sm relative flex flex-col justify-between hover:shadow-lg hover:border-solara-accent/30 transition-all duration-300">
+                    <span class="absolute top-4 sm:top-6 right-6 sm:right-10 text-6xl sm:text-7xl font-serif text-solara-accent/20">&ldquo;</span>
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex text-solara-accent gap-1 text-xs sm:text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm sm:text-base text-solara-dark/90 leading-relaxed italic font-light">"Yönetici ofisimizin tasarımında hem prestijli görünmesini hem de ekibimizin motivasyonunu artıracak bir ortam olmasını istiyorduk. Solara Designs, beklentilerimizi kusursuzca karşıladı."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-solara-beige/40">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-solara-accent text-solara-navy flex items-center justify-center font-serif font-bold text-base sm:text-lg shrink-0">B</div>
+                        <div>
+                            <h4 class="font-serif font-semibold text-sm sm:text-base text-solara-navy">Burak Aras</h4>
+                            <p class="text-[9px] sm:text-[10px] text-solara-accent uppercase tracking-widest font-bold">Aras Medya Kurucusu</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 sm:p-8 lg:p-10 rounded-3xl border border-solara-beige/50 shadow-sm relative flex flex-col justify-between hover:shadow-lg hover:border-solara-accent/30 transition-all duration-300">
+                    <span class="absolute top-4 sm:top-6 right-6 sm:right-10 text-6xl sm:text-7xl font-serif text-solara-accent/20">&ldquo;</span>
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex text-solara-accent gap-1 text-xs sm:text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm sm:text-base text-solara-dark/90 leading-relaxed italic font-light">"Doğal malzemeleri mimariye bu kadar ustalıkla entegre eden başka bir ekip görmedim. Ormanın huzurunu salonumuzun içine taşıdılar. Tasarıma bakış açıları tek kelimeyle kusursuz."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-solara-beige/40">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-solara-navy text-white flex items-center justify-center font-serif font-bold text-base sm:text-lg shrink-0">Z</div>
+                        <div>
+                            <h4 class="font-serif font-semibold text-sm sm:text-base text-solara-navy">Zeynep Aslan</h4>
+                            <p class="text-[9px] sm:text-[10px] text-solara-accent uppercase tracking-widest font-bold">Kemerburgaz Villası Sahibi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 sm:p-8 lg:p-10 rounded-3xl border border-solara-beige/50 shadow-sm relative flex flex-col justify-between hover:shadow-lg hover:border-solara-accent/30 transition-all duration-300">
+                    <span class="absolute top-4 sm:top-6 right-6 sm:right-10 text-6xl sm:text-7xl font-serif text-solara-accent/20">&ldquo;</span>
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex text-solara-accent gap-1 text-xs sm:text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm sm:text-base text-solara-dark/90 leading-relaxed italic font-light">"Söz verilen bütçe ve zamanlama planına milimetrik olarak sadık kalındı. Şantiye sürecinin zorluklarını bize hiç hissettirmeden anahtar teslim, harika bir daire teslim ettiler."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-solara-beige/40">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-solara-accent text-solara-navy flex items-center justify-center font-serif font-bold text-base sm:text-lg shrink-0">C</div>
+                        <div>
+                            <h4 class="font-serif font-semibold text-sm sm:text-base text-solara-navy">Can Demir</h4>
+                            <p class="text-[9px] sm:text-[10px] text-solara-accent uppercase tracking-widest font-bold">Nişantaşı Penthouse Sahibi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 sm:p-8 lg:p-10 rounded-3xl border border-solara-beige/50 shadow-sm relative flex flex-col justify-between hover:shadow-lg hover:border-solara-accent/30 transition-all duration-300">
+                    <span class="absolute top-4 sm:top-6 right-6 sm:right-10 text-6xl sm:text-7xl font-serif text-solara-accent/20">&ldquo;</span>
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex text-solara-accent gap-1 text-xs sm:text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm sm:text-base text-solara-dark/90 leading-relaxed italic font-light">"Küçük bir kafe için bile bu kadar özenli bir tasarım süreci yaşayacağımızı düşünmemiştik. Mekanımız artık müşterilerimizin uzun süre kalmak istediği bir yer oldu."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-solara-beige/40">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-solara-navy text-white flex items-center justify-center font-serif font-bold text-base sm:text-lg shrink-0">A</div>
+                        <div>
+                            <h4 class="font-serif font-semibold text-sm sm:text-base text-solara-navy">Ayşe Demirtaş</h4>
+                            <p class="text-[9px] sm:text-[10px] text-solara-accent uppercase tracking-widest font-bold">Levent Kafe İşletmecisi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 sm:p-8 lg:p-10 rounded-3xl border border-solara-beige/50 shadow-sm relative flex flex-col justify-between hover:shadow-lg hover:border-solara-accent/30 transition-all duration-300">
+                    <span class="absolute top-4 sm:top-6 right-6 sm:right-10 text-6xl sm:text-7xl font-serif text-solara-accent/20">&ldquo;</span>
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex text-solara-accent gap-1 text-xs sm:text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm sm:text-base text-solara-dark/90 leading-relaxed italic font-light">"İki çocuklu bir aile olarak hem güvenli hem estetik bir ev istiyorduk. Solara ekibi her ihtiyacımızı düşünerek fonksiyonel ve şık bir çözüm sundu."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-solara-beige/40">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-solara-accent text-solara-navy flex items-center justify-center font-serif font-bold text-base sm:text-lg shrink-0">F</div>
+                        <div>
+                            <h4 class="font-serif font-semibold text-sm sm:text-base text-solara-navy">Fatma & Onur K.</h4>
+                            <p class="text-[9px] sm:text-[10px] text-solara-accent uppercase tracking-widest font-bold">Ataşehir Aile Evi Sahipleri</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 sm:p-8 lg:p-10 rounded-3xl border border-solara-beige/50 shadow-sm relative flex flex-col justify-between hover:shadow-lg hover:border-solara-accent/30 transition-all duration-300">
+                    <span class="absolute top-4 sm:top-6 right-6 sm:right-10 text-6xl sm:text-7xl font-serif text-solara-accent/20">&ldquo;</span>
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex text-solara-accent gap-1 text-xs sm:text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm sm:text-base text-solara-dark/90 leading-relaxed italic font-light">"Bodrum'daki yazlık villamızda Ege mimarisinin ruhunu modern konforla birleştirdiler. Her yaz her köşesinde yeni bir detay keşfediyoruz."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-solara-beige/40">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-solara-navy text-white flex items-center justify-center font-serif font-bold text-base sm:text-lg shrink-0">S</div>
+                        <div>
+                            <h4 class="font-serif font-semibold text-sm sm:text-base text-solara-navy">Serkan Yıldırım</h4>
+                            <p class="text-[9px] sm:text-[10px] text-solara-accent uppercase tracking-widest font-bold">Bodrum Taş Villa Sahibi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 sm:p-8 lg:p-10 rounded-3xl border border-solara-beige/50 shadow-sm relative flex flex-col justify-between hover:shadow-lg hover:border-solara-accent/30 transition-all duration-300">
+                    <span class="absolute top-4 sm:top-6 right-6 sm:right-10 text-6xl sm:text-7xl font-serif text-solara-accent/20">&ldquo;</span>
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex text-solara-accent gap-1 text-xs sm:text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm sm:text-base text-solara-dark/90 leading-relaxed italic font-light">"Sapanca'daki evimizde göl manzarasını içeri taşıyan cam cephe önerileri proje boyunca en sevdiğimiz karar oldu. Teşekkürler Solara ekibi."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-solara-beige/40">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-solara-accent text-solara-navy flex items-center justify-center font-serif font-bold text-base sm:text-lg shrink-0">G</div>
+                        <div>
+                            <h4 class="font-serif font-semibold text-sm sm:text-base text-solara-navy">Gizem Aydın</h4>
+                            <p class="text-[9px] sm:text-[10px] text-solara-accent uppercase tracking-widest font-bold">Sapanca Villası Sahibi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-20 bg-solara-navy">
+        <div class="max-w-4xl mx-auto px-6 text-center space-y-6">
+            <h2 class="font-serif text-3xl sm:text-4xl text-white font-medium">Siz de Bir Sonraki Memnun Müşterimiz Olun</h2>
+            <a href="iletisim.html" class="inline-block px-8 py-4 bg-solara-accent text-solara-navy text-xs uppercase tracking-widest font-bold rounded hover:bg-white transition-all shadow-lg">Ön Görüşme Talep Edin</a>
+        </div>
+    </section>
+    <footer class="bg-solara-navy text-white/90 pt-16 pb-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-12">
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <img src="logo.png" alt="Solara Designs Logo" class="h-10 w-auto object-contain" onerror="this.onerror=null; this.src='https://placehold.co/40x40/1a3050/ffffff?text=SD';">
+                    </div>
+                    <p class="text-xs text-white/60 leading-relaxed">İç Mimarlık & Tasarım Stüdyosu. Yaşam alanlarınıza fonksiyonel estetik ve zamansız dokunuşlar katıyoruz.</p>
+                    <div class="flex gap-3 pt-1">
+                        <a href="https://instagram.com/solaradesigns" target="_blank" class="w-9 h-9 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-solara-accent hover:text-solara-navy transition-all" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://x.com/solaradesigns" target="_blank" class="w-9 h-9 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-solara-accent hover:text-solara-navy transition-all" aria-label="Twitter / X">
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                        </a>
+                        <a href="https://wa.me/905321234567" target="_blank" class="w-9 h-9 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-solara-accent hover:text-solara-navy transition-all" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-serif text-sm font-medium text-solara-accent uppercase tracking-wider">Hızlı Erişim</h4>
+                    <ul class="text-xs text-white/60 space-y-2">
+                        <li><a href="hakkimizda.html" class="hover:text-white transition-colors">Hakkımızda</a></li>
+                        <li><a href="felsefemiz.html" class="hover:text-white transition-colors">Felsefemiz</a></li>
+                        <li><a href="hizmetler.html" class="hover:text-white transition-colors">Hizmetlerimiz</a></li>
+                        <li><a href="projeler.html" class="hover:text-white transition-colors">Projelerimiz</a></li>
+                        <li><a href="referanslar.html" class="hover:text-white transition-colors">Referanslar</a></li>
+                        <li><a href="dergi.html" class="hover:text-white transition-colors">Dergi</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-serif text-sm font-medium text-solara-accent uppercase tracking-wider">Çalışma Saatleri</h4>
+                    <ul class="text-xs text-white/60 space-y-2">
+                        <li>Pazartesi - Cuma: 09:00 - 18:30</li>
+                        <li>Cumartesi: 10:00 - 15:00</li>
+                        <li>Pazar: Kapalı</li>
+                    </ul>
+                    <h4 class="font-serif text-sm font-medium text-solara-accent uppercase tracking-wider pt-2">Stüdyo Adresi</h4>
+                    <p class="text-xs text-white/60">Nisbetiye Mah. Akmerkez Plaza, Beşiktaş / İstanbul</p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-serif text-sm font-medium text-solara-accent uppercase tracking-wider">E-Bülten</h4>
+                    <p class="text-xs text-white/60">Tasarım trendleri ve yeni projelerimizden haberdar olun.</p>
+                    <form class="flex" onsubmit="event.preventDefault(); this.reset(); alert('Aboneliğiniz için teşekkür ederiz!');">
+                        <input type="email" required placeholder="E-posta adresiniz" class="bg-white/10 border border-white/10 text-xs px-3 py-2 rounded-l focus:outline-none focus:border-solara-accent w-full text-white">
+                        <button type="submit" class="bg-solara-accent text-solara-navy px-4 rounded-r hover:bg-white transition-colors" aria-label="Abone Ol"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/40">
+                <p>&copy; 2026 Solara Designs. Tüm Hakları Saklıdır.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Gizlilik Politikası</a>
+                    <a href="#" class="hover:text-white transition-colors">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Mobil Menü Açma/Kapatma
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+        }
+        if (mobileMenuBtn && closeMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+            closeMenuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('translate-x-full')) toggleMenu();
+            }));
+        }
+    </script>
+</body>
+</html>

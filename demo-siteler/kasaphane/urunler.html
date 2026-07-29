@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Ürünlerimiz | Kasaphane Bursa</title>
+    <meta name="description" content="Kırmızı et çeşitlerimiz ve şarküteri atölyemizde günlük üretilen sucuk, pastırma, sosis ve kavurma ürünlerimiz.">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind-config.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-kh-oxblood selection:text-kh-cream bg-kh-cream">
+
+    <header class="fixed top-0 left-0 w-full bg-kh-cream/95 backdrop-blur-md z-40 border-b border-kh-charcoal/10 transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center" aria-label="Kasaphane Bursa Anasayfa">
+                <img src="logo.svg" alt="Kasaphane Bursa" class="h-10 sm:h-12 w-auto object-contain">
+            </a>
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8">
+                <a href="index.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-charcoal/75 hover:text-kh-oxblood transition-colors group">
+                    Anasayfa<span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-kh-oxblood transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="hakkimizda.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-charcoal/75 hover:text-kh-oxblood transition-colors group">
+                    Hikayemiz<span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-kh-oxblood transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="urunler.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-oxblood nav-active group">
+                    Ürünlerimiz<span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[2px] bg-kh-oxblood transition-all duration-300"></span>
+                </a>
+                <a href="restoran.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-charcoal/75 hover:text-kh-oxblood transition-colors group">
+                    Restoran Menüsü<span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-kh-oxblood transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="iletisim.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-charcoal/75 hover:text-kh-oxblood transition-colors group">
+                    İletişim<span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-kh-oxblood transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+            <div class="hidden md:block">
+                <a href="tel:+902242345678" class="inline-flex items-center gap-2 px-5 lg:px-6 py-3 font-semibold text-[11px] lg:text-xs uppercase tracking-widest text-kh-cream bg-kh-oxblood hover:bg-kh-charcoal rounded-sm transition-colors duration-300 shadow-sm">
+                    <i class="fa-solid fa-phone-volume"></i><span>0224 234 56 78</span>
+                </a>
+            </div>
+            <button class="md:hidden text-kh-charcoal text-2xl p-3" id="mobileMenuBtn" aria-label="Menüyü Aç"><i class="fa-solid fa-bars-staggered"></i></button>
+        </div>
+    </header>
+
+    <div class="fixed inset-0 bg-kh-oxblood z-50 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-between p-8" id="mobileMenu">
+        <div>
+            <div class="flex items-center justify-between border-b border-kh-cream/15 pb-6">
+                <img src="logo-white.svg" alt="Kasaphane Bursa" class="h-10 w-auto">
+                <button class="text-kh-cream text-3xl p-3" id="mobileCloseBtn" aria-label="Menüyü Kapat"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <nav class="flex flex-col gap-6 mt-12 text-center">
+                <a href="index.html" class="text-2xl text-kh-cream/75 font-serif tracking-wide">Anasayfa</a>
+                <a href="hakkimizda.html" class="text-2xl text-kh-cream/75 font-serif tracking-wide">Hikayemiz</a>
+                <a href="urunler.html" class="text-2xl text-kh-cream font-serif tracking-wide">Ürünlerimiz</a>
+                <a href="restoran.html" class="text-2xl text-kh-cream/75 font-serif tracking-wide">Restoran Menüsü</a>
+                <a href="iletisim.html" class="text-2xl text-kh-cream/75 font-serif tracking-wide">İletişim</a>
+            </nav>
+        </div>
+        <div class="text-center text-kh-cream/45 text-xs"><p>&copy; 2026 Kasaphane Bursa. Tüm hakları saklıdır.</p></div>
+    </div>
+
+    <!-- BAŞLIK -->
+    <section class="pt-36 pb-14 sm:pt-44 sm:pb-16 bg-kh-paper border-b border-kh-charcoal/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <p class="font-mono-tag text-[11px] tracking-[0.2em] text-kh-brass uppercase mb-4">Vitrin &amp; Atölye</p>
+            <h1 class="text-4xl sm:text-5xl font-serif font-semibold text-kh-charcoal leading-tight">Ürünlerimiz</h1>
+            <p class="text-kh-charcoal/70 mt-5 max-w-2xl mx-auto leading-relaxed">Fiyatlar günlük piyasaya göre değişebilir; güncel fiyat için mağazamızı arayabilirsiniz.</p>
+        </div>
+    </section>
+
+    <!-- SEKME BUTONLARI -->
+    <section class="bg-kh-cream pt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap justify-center gap-3">
+            <button data-tab-target="kirmizi-et" class="bg-kh-oxblood text-white px-6 py-3 rounded-sm text-xs sm:text-sm font-semibold uppercase tracking-widest transition-colors">Kırmızı Et</button>
+            <button data-tab-target="sarkuteri" class="bg-transparent text-kh-charcoal border border-kh-charcoal/20 px-6 py-3 rounded-sm text-xs sm:text-sm font-semibold uppercase tracking-widest hover:border-kh-oxblood transition-colors">Şarküteri</button>
+            <button data-tab-target="kahvaltilik" class="bg-transparent text-kh-charcoal border border-kh-charcoal/20 px-6 py-3 rounded-sm text-xs sm:text-sm font-semibold uppercase tracking-widest hover:border-kh-oxblood transition-colors">Kahvaltılık</button>
+        </div>
+    </section>
+
+    <!-- KIRMIZI ET -->
+    <section class="py-14 sm:py-16 bg-kh-cream" data-tab-panel="kirmizi-et">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Dana+Bonfile'" alt="Dana bonfile" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Dana Bonfile</h3><p class="text-xs text-kh-charcoal/60 mt-1">En yumuşak kesim, ocaklık</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺890 <span class="text-kh-charcoal/50">/ kg</span></p>
+                </div></div>
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1607116667981-ee4a14e7bc0e?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Antrikot'" alt="Antrikot" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Antrikot</h3><p class="text-xs text-kh-charcoal/60 mt-1">İyi damarlanmış, ızgaralık</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺750 <span class="text-kh-charcoal/50">/ kg</span></p>
+                </div></div>
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Kuzu+Pirzola'" alt="Kuzu pirzola" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Kuzu Pirzola</h3><p class="text-xs text-kh-charcoal/60 mt-1">İnce kesim, kemikli</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺780 <span class="text-kh-charcoal/50">/ kg</span></p>
+                </div></div>
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Kuzu+But'" alt="Kuzu but" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Kuzu But</h3><p class="text-xs text-kh-charcoal/60 mt-1">Kemiksiz, fırınlık</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺820 <span class="text-kh-charcoal/50">/ kg</span></p>
+                </div></div>
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Dana+Kusbasi'" alt="Dana kuşbaşı" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Dana Kuşbaşı</h3><p class="text-xs text-kh-charcoal/60 mt-1">Güveçlik, kavurmalık</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺640 <span class="text-kh-charcoal/50">/ kg</span></p>
+                </div></div>
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Dana+Kiyma'" alt="Dana kıyma" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Dana Kıyma (%100)</h3><p class="text-xs text-kh-charcoal/60 mt-1">Günlük çekim, yağ oranı seçilebilir</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺560 <span class="text-kh-charcoal/50">/ kg</span></p>
+                </div></div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ŞARKÜTERİ -->
+    <section class="py-14 sm:py-16 bg-kh-cream hidden" data-tab-panel="sarkuteri">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Fermente+Sucuk'" alt="Fermente sucuk" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Fermente Sucuk</h3><p class="text-xs text-kh-charcoal/60 mt-1">Doğal bağırsak, orta baharatlı</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺620 <span class="text-kh-charcoal/50">/ kg</span></p>
+                </div></div>
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Kayseri+Pastirma'" alt="Kayseri pastırma" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Kayseri Pastırma</h3><p class="text-xs text-kh-charcoal/60 mt-1">Bol çemenli, ince dilim</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺1.450 <span class="text-kh-charcoal/50">/ kg</span></p>
+                </div></div>
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Dana+Kavurma'" alt="Dana kavurma" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Dana Kavurma</h3><p class="text-xs text-kh-charcoal/60 mt-1">Kendi yağında, konservesiz</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺980 <span class="text-kh-charcoal/50">/ kg</span></p>
+                </div></div>
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Dana+Sosis'" alt="Dana sosis" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Dana Sosis</h3><p class="text-xs text-kh-charcoal/60 mt-1">Kendi tarifimiz, hafif baharatlı</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺480 <span class="text-kh-charcoal/50">/ kg</span></p>
+                </div></div>
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Sucuklu+Yumurta+Karisimi'" alt="Sucuk dilim" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Acılı Sucuk (Dilimli)</h3><p class="text-xs text-kh-charcoal/60 mt-1">Vakumlu paket, kahvaltılık</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺680 <span class="text-kh-charcoal/50">/ kg</span></p>
+                </div></div>
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Bonfile+Fume'" alt="Füme bonfile" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Füme Bonfile</h3><p class="text-xs text-kh-charcoal/60 mt-1">Meşe dumanında, ince dilim</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺1.290 <span class="text-kh-charcoal/50">/ kg</span></p>
+                </div></div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KAHVALTILIK -->
+    <section class="py-14 sm:py-16 bg-kh-cream hidden" data-tab-panel="kahvaltilik">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Serpme+Kahvalti+Tabagi'" alt="Serpme kahvaltı tabağı" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Kasap Kahvaltı Tabağı</h3><p class="text-xs text-kh-charcoal/60 mt-1">Sucuk, pastırma, kavurma, 2 kişilik</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺480 <span class="text-kh-charcoal/50">/ tabak</span></p>
+                </div></div>
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Sucuklu+Yumurta'" alt="Sucuklu yumurta" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Sucuklu Yumurta</h3><p class="text-xs text-kh-charcoal/60 mt-1">Sahanda, 2 yumurta</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺220 <span class="text-kh-charcoal/50">/ porsiyon</span></p>
+                </div></div>
+
+                <div class="pt-4"><div class="price-tag p-5"><div class="tag-string"></div><div class="tag-hole"></div>
+                    <div class="aspect-square rounded-sm overflow-hidden mb-4 -mt-1"><img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?q=80&w=600&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x600/ECE2CE/6E1F24?text=Kavurmali+Yumurta'" alt="Kavurmalı yumurta" class="w-full h-full object-cover"></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal">Kavurmalı Yumurta</h3><p class="text-xs text-kh-charcoal/60 mt-1">Sahanda, 2 yumurta</p><p class="font-mono-tag text-kh-oxblood mt-3 text-sm">₺260 <span class="text-kh-charcoal/50">/ porsiyon</span></p>
+                </div></div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BİLGİ ŞERİDİ -->
+    <section class="py-16 bg-kh-paper border-y border-kh-charcoal/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+            <div>
+                <i class="fa-solid fa-truck-fast text-kh-oxblood text-2xl mb-3"></i>
+                <p class="text-sm text-kh-charcoal/75">Osmangazi, Nilüfer ve Yıldırım'da aynı gün teslimat</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-scale-balanced text-kh-oxblood text-2xl mb-3"></i>
+                <p class="text-sm text-kh-charcoal/75">Dilediğiniz gramajda kesim yapılır</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-snowflake text-kh-oxblood text-2xl mb-3"></i>
+                <p class="text-sm text-kh-charcoal/75">Vakumlu paket ve soğuk zincirle gönderim</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-kh-charcoal text-kh-cream/70 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <div>
+                <img src="logo-white.svg" alt="Kasaphane Bursa" class="h-10 w-auto mb-4">
+                <p class="text-sm leading-relaxed text-kh-cream/55">1994'ten beri Bursa'da, kendi kesimhanesinden sofralara uzanan gurme kasap, şarküteri ve et restoranı.</p>
+            </div>
+            <div>
+                <h4 class="font-serif text-kh-cream mb-4">Sayfalar</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-kh-brassLight transition-colors">Anasayfa</a></li>
+                    <li><a href="hakkimizda.html" class="hover:text-kh-brassLight transition-colors">Hikayemiz</a></li>
+                    <li><a href="urunler.html" class="hover:text-kh-brassLight transition-colors">Ürünlerimiz</a></li>
+                    <li><a href="restoran.html" class="hover:text-kh-brassLight transition-colors">Restoran Menüsü</a></li>
+                    <li><a href="iletisim.html" class="hover:text-kh-brassLight transition-colors">İletişim</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-kh-cream mb-4">İletişim</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><i class="fa-solid fa-phone mr-2"></i>0224 234 56 78</li>
+                    <li><i class="fa-solid fa-mobile-screen mr-2"></i>0532 123 45 67</li>
+                    <li><i class="fa-solid fa-envelope mr-2"></i>merhaba@kasaphanebursa.com</li>
+                    <li><i class="fa-solid fa-location-dot mr-2"></i>Çekirge Cad. No: 112, Osmangazi / Bursa</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-kh-cream mb-4">Çalışma Saatleri</h4>
+                <ul class="space-y-2 text-sm">
+                    <li class="flex justify-between max-w-[220px]"><span>Pzt – Cmt</span><span>08:00–22:00</span></li>
+                    <li class="flex justify-between max-w-[220px]"><span>Pazar</span><span>09:00–21:00</span></li>
+                </ul>
+                <div class="flex gap-4 mt-5 text-lg">
+                    <a href="#" class="hover:text-kh-brassLight transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-kh-brassLight transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-kh-brassLight transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 border-t border-white/10 text-xs text-kh-cream/40 flex flex-col sm:flex-row justify-between gap-2">
+            <p>&copy; 2026 Kasaphane Bursa. Tüm hakları saklıdır.</p>
+            <p>Bu site tanıtım amaçlı bir demo çalışmasıdır.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

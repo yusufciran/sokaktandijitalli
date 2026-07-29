@@ -1,0 +1,114 @@
+/* Neva Bricks - Ortak Stil Dosyası (Tüm sayfalarda ortak kullanılır) */
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #ffffff;
+    color: #1e232a;
+}
+h1, h2, h3, .font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #f3f4f6;
+}
+::-webkit-scrollbar-thumb {
+    background: #c85a32;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #1e232a;
+}
+
+/* Yatay Kaydırma Alanlarında Kaydırma Çubuğunu Gizleme Sınıfı */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Yumuşak kaydırma ve snapping (hizalama) animasyonları */
+.snap-inline {
+    scroll-snap-type: x mandatory;
+}
+.snap-item {
+    scroll-snap-align: center;
+}
+
+/* Sayfa geçişlerinde hafif giriş animasyonu */
+.page-fade-in {
+    animation: nevaFadeIn 0.6s ease both;
+}
+@keyframes nevaFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Aktif menü linki işareti */
+.nav-active {
+    color: #c85a32 !important;
+}
+.nav-active span.nav-underline {
+    width: 100% !important;
+}
+
+/* MOBİL UYUMLU ÖZEL SÜRGÜ (RANGE SLIDER) STİLLERİ */
+input[type=range].custom-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    background: transparent;
+    height: 36px;
+    cursor: pointer;
+    touch-action: none;
+}
+input[type=range].custom-slider:focus {
+    outline: none;
+}
+input[type=range].custom-slider::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 9999px;
+}
+input[type=range].custom-slider::-moz-range-track {
+    width: 100%;
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 9999px;
+}
+input[type=range].custom-slider::-webkit-slider-thumb {
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid var(--thumb-color, #c85a32);
+    -webkit-appearance: none;
+    margin-top: -8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.1s ease, border-width 0.1s ease;
+}
+input[type=range].custom-slider:active::-webkit-slider-thumb {
+    transform: scale(1.2);
+    border-width: 6px;
+}
+input[type=range].custom-slider::-moz-range-thumb {
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid var(--thumb-color, #c85a32);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.1s ease, border-width 0.1s ease;
+}
+input[type=range].custom-slider:active::-moz-range-thumb {
+    transform: scale(1.2);
+    border-width: 6px;
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Restoran Menüsü | Kasaphane Bursa</title>
+    <meta name="description" content="Kasaphane Bursa ocakbaşı restoran menüsü: mezeler, ızgaralar, kahvaltı tabakları ve tatlılar.">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind-config.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-kh-oxblood selection:text-kh-cream bg-kh-cream">
+
+    <header class="fixed top-0 left-0 w-full bg-kh-cream/95 backdrop-blur-md z-40 border-b border-kh-charcoal/10 transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center" aria-label="Kasaphane Bursa Anasayfa">
+                <img src="logo.svg" alt="Kasaphane Bursa" class="h-10 sm:h-12 w-auto object-contain">
+            </a>
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8">
+                <a href="index.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-charcoal/75 hover:text-kh-oxblood transition-colors group">
+                    Anasayfa<span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-kh-oxblood transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="hakkimizda.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-charcoal/75 hover:text-kh-oxblood transition-colors group">
+                    Hikayemiz<span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-kh-oxblood transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="urunler.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-charcoal/75 hover:text-kh-oxblood transition-colors group">
+                    Ürünlerimiz<span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-kh-oxblood transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="restoran.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-oxblood nav-active group">
+                    Restoran Menüsü<span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[2px] bg-kh-oxblood transition-all duration-300"></span>
+                </a>
+                <a href="iletisim.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-charcoal/75 hover:text-kh-oxblood transition-colors group">
+                    İletişim<span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-kh-oxblood transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+            <div class="hidden md:block">
+                <a href="tel:+902242345678" class="inline-flex items-center gap-2 px-5 lg:px-6 py-3 font-semibold text-[11px] lg:text-xs uppercase tracking-widest text-kh-cream bg-kh-oxblood hover:bg-kh-charcoal rounded-sm transition-colors duration-300 shadow-sm">
+                    <i class="fa-solid fa-phone-volume"></i><span>0224 234 56 78</span>
+                </a>
+            </div>
+            <button class="md:hidden text-kh-charcoal text-2xl p-3" id="mobileMenuBtn" aria-label="Menüyü Aç"><i class="fa-solid fa-bars-staggered"></i></button>
+        </div>
+    </header>
+
+    <div class="fixed inset-0 bg-kh-oxblood z-50 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-between p-8" id="mobileMenu">
+        <div>
+            <div class="flex items-center justify-between border-b border-kh-cream/15 pb-6">
+                <img src="logo-white.svg" alt="Kasaphane Bursa" class="h-10 w-auto">
+                <button class="text-kh-cream text-3xl p-3" id="mobileCloseBtn" aria-label="Menüyü Kapat"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <nav class="flex flex-col gap-6 mt-12 text-center">
+                <a href="index.html" class="text-2xl text-kh-cream/75 font-serif tracking-wide">Anasayfa</a>
+                <a href="hakkimizda.html" class="text-2xl text-kh-cream/75 font-serif tracking-wide">Hikayemiz</a>
+                <a href="urunler.html" class="text-2xl text-kh-cream/75 font-serif tracking-wide">Ürünlerimiz</a>
+                <a href="restoran.html" class="text-2xl text-kh-cream font-serif tracking-wide">Restoran Menüsü</a>
+                <a href="iletisim.html" class="text-2xl text-kh-cream/75 font-serif tracking-wide">İletişim</a>
+            </nav>
+        </div>
+        <div class="text-center text-kh-cream/45 text-xs"><p>&copy; 2026 Kasaphane Bursa. Tüm hakları saklıdır.</p></div>
+    </div>
+
+    <!-- BAŞLIK -->
+    <section class="pt-36 pb-14 sm:pt-44 sm:pb-16 bg-kh-charcoal">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <p class="font-mono-tag text-[11px] tracking-[0.2em] text-kh-brassLight uppercase mb-4">Ocakbaşı Restoran</p>
+            <h1 class="text-4xl sm:text-5xl font-serif font-semibold text-kh-cream leading-tight">Vitrinden seçin,<br class="hidden sm:block"> aynı gün pişirelim</h1>
+            <p class="text-kh-cream/70 mt-5 max-w-2xl mx-auto leading-relaxed">Rezervasyon ve grup siparişleri için lütfen bizi arayın.</p>
+        </div>
+    </section>
+
+    <!-- MEZELER -->
+    <section class="py-16 sm:py-20 bg-kh-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center gap-4 mb-8">
+                <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-kh-charcoal">Başlangıçlar &amp; Mezeler</h2>
+                <div class="flex-1 border-t border-dashed border-kh-charcoal/20"></div>
+            </div>
+            <div class="space-y-5">
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Çoban Salata</p><p class="text-sm text-kh-charcoal/60">Domates, biber, soğan, zeytinyağı</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺140</p>
+                </div>
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Ezme</p><p class="text-sm text-kh-charcoal/60">Acı biberli, el ile dövülmüş</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺120</p>
+                </div>
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Közlenmiş Patlıcan Salatası</p><p class="text-sm text-kh-charcoal/60">Yoğurtlu, sarımsaklı</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺150</p>
+                </div>
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Kasaphane Meze Tabağı</p><p class="text-sm text-kh-charcoal/60">Günün 5 mezesi, 2 kişilik</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺390</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IZGARALAR -->
+    <section class="py-16 sm:py-20 bg-kh-paper border-y border-kh-charcoal/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center gap-4 mb-8">
+                <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-kh-charcoal">Ocakbaşı Izgaralar</h2>
+                <div class="flex-1 border-t border-dashed border-kh-charcoal/20"></div>
+            </div>
+            <div class="space-y-5">
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Bonfile Izgara</p><p class="text-sm text-kh-charcoal/60">200gr, közde patates ve közlenmiş sebze ile</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺620</p>
+                </div>
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Kuzu Pirzola Izgara</p><p class="text-sm text-kh-charcoal/60">6 adet, közde biber ve domates ile</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺680</p>
+                </div>
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Adana Usulü Kıyma Şiş</p><p class="text-sm text-kh-charcoal/60">Elde çekilmiş, orta acılı, lavaş ile</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺380</p>
+                </div>
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Kanat Izgara</p><p class="text-sm text-kh-charcoal/60">8 adet, közde sebze eşliğinde</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺320</p>
+                </div>
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Karışık Izgara</p><p class="text-sm text-kh-charcoal/60">Bonfile, pirzola, şiş; 1 kişilik</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺720</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KAHVALTI -->
+    <section class="py-16 sm:py-20 bg-kh-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center gap-4 mb-8">
+                <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-kh-charcoal">Hafta Sonu Kahvaltısı</h2>
+                <div class="flex-1 border-t border-dashed border-kh-charcoal/20"></div>
+            </div>
+            <div class="space-y-5">
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Kasap Serpme Kahvaltı</p><p class="text-sm text-kh-charcoal/60">Sucuk, pastırma, kavurma, peynir çeşitleri; 2 kişilik</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺780</p>
+                </div>
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Sucuklu Yumurta (Sahanda)</p><p class="text-sm text-kh-charcoal/60">2 yumurta</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺220</p>
+                </div>
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Kavurmalı Yumurta (Sahanda)</p><p class="text-sm text-kh-charcoal/60">2 yumurta</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺260</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TATLI -->
+    <section class="py-16 sm:py-20 bg-kh-paper border-t border-kh-charcoal/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center gap-4 mb-8">
+                <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-kh-charcoal">Tatlı</h2>
+                <div class="flex-1 border-t border-dashed border-kh-charcoal/20"></div>
+            </div>
+            <div class="space-y-5">
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Künefe</p><p class="text-sm text-kh-charcoal/60">Fıstıklı, sıcak servis</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺220</p>
+                </div>
+                <div class="flex justify-between items-baseline gap-4">
+                    <div><p class="font-serif text-lg text-kh-charcoal">Kazandibi</p><p class="text-sm text-kh-charcoal/60">Ev yapımı</p></div>
+                    <p class="font-mono-tag text-kh-oxblood whitespace-nowrap">₺160</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-kh-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-kh-charcoal mb-5">Masa ayırtmak ister misiniz?</h2>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="tel:+902242345678" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-kh-oxblood text-kh-cream font-semibold text-sm uppercase tracking-widest hover:bg-kh-charcoal transition-colors rounded-sm">
+                    <i class="fa-solid fa-phone"></i> 0224 234 56 78
+                </a>
+                <a href="iletisim.html" class="inline-flex items-center justify-center gap-2 px-8 py-4 border border-kh-charcoal/25 text-kh-charcoal font-semibold text-sm uppercase tracking-widest hover:border-kh-oxblood hover:text-kh-oxblood transition-colors rounded-sm">
+                    İletişim Bilgileri
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-kh-charcoal text-kh-cream/70 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <div>
+                <img src="logo-white.svg" alt="Kasaphane Bursa" class="h-10 w-auto mb-4">
+                <p class="text-sm leading-relaxed text-kh-cream/55">1994'ten beri Bursa'da, kendi kesimhanesinden sofralara uzanan gurme kasap, şarküteri ve et restoranı.</p>
+            </div>
+            <div>
+                <h4 class="font-serif text-kh-cream mb-4">Sayfalar</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-kh-brassLight transition-colors">Anasayfa</a></li>
+                    <li><a href="hakkimizda.html" class="hover:text-kh-brassLight transition-colors">Hikayemiz</a></li>
+                    <li><a href="urunler.html" class="hover:text-kh-brassLight transition-colors">Ürünlerimiz</a></li>
+                    <li><a href="restoran.html" class="hover:text-kh-brassLight transition-colors">Restoran Menüsü</a></li>
+                    <li><a href="iletisim.html" class="hover:text-kh-brassLight transition-colors">İletişim</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-kh-cream mb-4">İletişim</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><i class="fa-solid fa-phone mr-2"></i>0224 234 56 78</li>
+                    <li><i class="fa-solid fa-mobile-screen mr-2"></i>0532 123 45 67</li>
+                    <li><i class="fa-solid fa-envelope mr-2"></i>merhaba@kasaphanebursa.com</li>
+                    <li><i class="fa-solid fa-location-dot mr-2"></i>Çekirge Cad. No: 112, Osmangazi / Bursa</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-kh-cream mb-4">Çalışma Saatleri</h4>
+                <ul class="space-y-2 text-sm">
+                    <li class="flex justify-between max-w-[220px]"><span>Pzt – Cmt</span><span>08:00–22:00</span></li>
+                    <li class="flex justify-between max-w-[220px]"><span>Pazar</span><span>09:00–21:00</span></li>
+                </ul>
+                <div class="flex gap-4 mt-5 text-lg">
+                    <a href="#" class="hover:text-kh-brassLight transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-kh-brassLight transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-kh-brassLight transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 border-t border-white/10 text-xs text-kh-cream/40 flex flex-col sm:flex-row justify-between gap-2">
+            <p>&copy; 2026 Kasaphane Bursa. Tüm hakları saklıdır.</p>
+            <p>Bu site tanıtım amaçlı bir demo çalışmasıdır.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

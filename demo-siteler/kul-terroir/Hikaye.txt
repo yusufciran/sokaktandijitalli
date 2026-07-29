@@ -1,0 +1,55 @@
+1. MARKA KİMLİĞİ VE FELSEFESİ
+Marka İsmi:
+
+Kül | Terroir Gastronomy: Türkçe kökenli "Kül", hem odun ateşinin, kadim pişirme tekniklerinin ve toprağın dönüşümünün nihai sembolüdür hem de fonetik olarak küresel pazarda lüks ve gizemli bir duruş sergiler. Alt başlığındaki "Terroir" ise malzemenin mikro-klisına, coğrafyasına ve mikro-kültürüne sadık kalma felsefesini simgeler.
+
+Miras | Ancestral Fire: Kelime anlamıyla geçmişten devralınan kültürel zenginliği ifade eder. Zamansız, jenerik olmayan ve köklerine bağlı premium bir gastronomi deneyimini vurgular.
+
+Slogan:
+
+Alternatif 1: "Toprağın Hafızası, Ateşin Zanaati."
+
+Alternatif 2: "Medeniyetlerin İzinde, Zamansız Bir Gastronomi Deneyimi."
+
+Felsefe: Gastronomi, tabağın sınırlarında biten bir sunum değil; malzemenin yetiştiği toprağın elementel hafızasını odun ateşinin zanaatıyla birleştiren ham bir sanat formudur.
+
+2. KURULUŞ HİKAYESİ (STORYTELLING)
+Modern dünyanın tek tipleşen, endüstriyel mutfak teknolojileriyle ruhunu kaybeden gastronomisine bir başkaldırı olarak doğduk. Kül | Terroir Gastronomy, moleküler karmaşalardan veya kimyasal jellerle süslenmiş jenerik tabaklardan uzaklaşarak, insanlığın ilk çiğ kıvılcımına—ateşe ve toprağa—geri dönme arzusunun bir tezahürüdür. Hikayemiz, şeflerimizin ve antropologlarımızın yerel mikro-üreticilerle, unutulmaya yüz tutmuş ata tohumlarını ve coğrafi işaretli vahşi malzemeleri aramak için Anadolu ve Akdeniz havzasını adım adım gezmesiyle başladı.
+
+Sıradan rakiplerimizin gazlı ocaklar ve standart fırınlar kullandığı bu çağda biz, mutfağımızın merkezine meşe, zeytin ve bağ çubuklarıyla beslenen, her sabah özel bir ritüelle uyandırılan devasa bir açık ateş ocağı konumlandırdık. logo.png dosyasında da izlerini göreceğiniz felsefemiz doğrultusunda, her bir tabak sadece bir yemek değil; döküm demir pleytlerde, tütsü odalarında ve toprağın altında ağır ağır pişen elementel birer sanat eseridir. Menümüzü oluşturan malzemeler, mevsimsel döngülere göre haftalık olarak değişir. Biz, doğanın takvimine müdahale etmiyor, yalnızca onun fısıldadığı lezzetleri ateşin bilgeliğiyle masanıza taşıyoruz.
+
+3. TASARIM VE KURUMSAM KİMLİK REHBERİ
+Renk Paleti Önerisi
+#1B1A17 (Volkanik Siyah / İs Karası): Markanın premium ve gizemli ağırlığını temsil eden ana arka plan ve tipografi rengi. Web sitesinde ve basılı materyallerde premium derinliği sağlamak için kullanılır.
+
+#D4A373 (Kül Altını / Ham Toprak): Toprağın, fırınlanmış kilin ve ateşin sıcak tonlarını yansıtan kontrast renk. Alt başlıklarda, logoda ve detaylarda zarafet vurgusu yapar.
+
+#F4F3EF (Kemik Beyazı / Ham Kireç): Gözü yormayan, kontrastı yüksek taşıyıcı fon rengi. Menü kartlarında, faturalarda ve web sitesi metin alanlarında okunabilirliği maksimize etmek için tercih edilir.
+
+Logo Konsepti
+logo.png, minimalist ve geometrik bir amblemin ham serif bir tipografi ile birleşiminden oluşur. Amblem, iç içe geçmiş ters bir üçgen (toprak elementi) ve onu kesen dikey bir alev çizgisinin en yalın, soyut halidir. Adobe Illustrator'da çizilen bu konsept, aşırı süslü restoran logolarının aksine monokrom yapıdadır. Altında antik yazıtlardan esinlenilmiş, harf aralıkları geniş (tracking: 250) "K Ü L" yazısı yer alır. Amblem, lüks segment ambalaj mühürlerinde ve tabak tabanlarında tek başına bir imza olarak kullanılmaya uygundur.
+
+Kartvizit Konsepti
+Malzeme Dokusu: 600gr pamuklu, ham dokulu, geri dönüştürülmüş özel mat siyah İtalyan mukavva. Kenarları hafif pürüzlü, el yapımı kağıt hissi veren kesim.
+
+Ön Yüz: Tamamen temiz bir Volkanik Siyah fonun merkezinde, Kül Altını (#D4A373) varak baskı (hot foil stamp) ile basılmış minimal logo.png yer alır. Başka hiçbir metin bulunmaz.
+
+Arka Yüz: Sol üst köşede kemik beyazı renginde şefin veya restoran direktörünün adı ve unvanı (Serif font). Sağ alt köşede ise restoranın koordinatları, telefon numarası ve rezervasyon e-postası yer alır. Kartvizit yerleşim detaylarının dijital simülasyonu kartvisit.png dosyasında prototiplendiği gibi asimetrik ve nefes alan boşluklara sahiptir.
+
+4. WEB SİTESİ KURGUSU (UX/UI)
+Section 1: The Hearth (Giriş / Hero Bölümü)
+Kreatif Kurgu: Web sitesi açıldığında ekranı kaplayan, karanlık oda içinde ağır çekimde çıtırdayan odun ateşinin ve yükselen hafif dumanların sinematik videosu (background video). Üzerinde büyük, zamansız bir serif fontla: "Ateşin Şekillendirdiği Coğrafya." Sloganının altında, kullanıcının gözünü yormayan minimal bir "Rezervasyon Yap" CTA butonu.
+
+Section 2: The Origin (Kökenlerimiz / Storytelling)
+Kreatif Kurgu: Sol tarafta ham taş mimariye sahip restoran iç mekanından ve Şefin açık ateş başındaki zanaatından karartılmış, sanatsal fotoğraflar. Sağ tarafta ise parşömen dokusunda akan, markanın elementel felsefesini anlatan tipografik metin alanı. Kullanıcı aşağı kaydırdıkça malzemenin topraktan tabağa olan yolculuğu interaktif geçişlerle (scroll-driven animations) canlanır.
+
+Section 3: Micro-Seasons Menu (Yaşayan Menü)
+Kreatif Kurgu: Klasik bir PDF menü listesi yerine, o haftanın coğrafi işaretli malzemelerine göre filtrelenebilen (Örn: Karakovan Balı, Obruk Peyniri, Meşe Ateşinde Ördek) interaktif bir UI kart yapısı. Her yemeğin üzerine gelindiğinde (hover efekti), malzemenin hangi üreticiden ve hangi koordinattan alındığı, hangi odun ateşinde kaç saat piştiği bilgisi minimal teknik bir tablo ile gösterilir.
+
+Section 4: Visual Terroir (Atmosfer ve Galeri)
+Kreatif Kurgu: Yan yana sonsuz döngüde kayan (infinite marquee), yüksek çözünürlüklü, minimalist tabak sunumları ve ham seramik tabak tasarımlarının yer aldığı premium galeri. UX perspektifinde, kullanıcının dikkatini dağıtacak hiçbir buton veya çerçeve bulunmaz; fotoğraflar tam ekran grid yapısında bir sanat sergisi gibi konumlandırılır.
+
+Section 5: The Gathering (Rezervasyon ve İletişim)
+Kreatif Kurgu: Sadece sınırlı sayıda misafir kabul eden niş yapıyı korumak adına, standart formlar yerine oldukça şık, az adımdan oluşan premium rezervasyon modülü. Kemik beyazı arka plan üzerinde volkanik siyah çizgilerle ayrılmış takvim yapısı. Alt kısımda ise restoranın açık adresi yerine harita üzerinde "Coğrafi Koordinatları" ön plana çıkaran minimal bir iletişim alanı.
+
+Restoranınız için kurguladığım bu marka stratejisi, dijitalde ve fiziksel alanda tutarlı, hikayesi olan ve jenerik dünyadan tamamen ayrışan lüks bir gastronomi algısı oluşturacaktır. Rezervasyon süreçlerinin ve kurumsal kimlik elementlerinin yerleşim detaylarında logo.png ve kartvisit.png dosyalarındaki asimetrik dengeyi korumanız, UI/UX kararlarında tutarlılık sağlayacaktır.

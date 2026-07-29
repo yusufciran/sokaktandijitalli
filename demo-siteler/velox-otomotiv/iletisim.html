@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İletişim | Velox Otomotiv Bursa</title>
+<meta name="description" content="Velox Otomotiv ile iletişime geçin: servis randevusu, VIP transfer rezervasyonu ve dönüşüm projesi teklifi.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22><path d=%22M24 2 44 12v14c0 10-8 18-20 20C12 44 4 36 4 26V12Z%22 fill=%22%230e4a3a%22/><path d=%22M14 18l10 16 10-16%22 stroke=%22%23b3903f%22 stroke-width=%223%22 fill=%22none%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="Velox Otomotiv Anasayfa">
+      <svg class="logo-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 2 44 12v14c0 10-8 18-20 20C12 44 4 36 4 26V12Z" fill="var(--racing)"/>
+        <path d="M14 18l10 16 10-16" stroke="var(--brass-2)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>
+        <span class="logo-text">VELO<span>X</span></span>
+        <span class="logo-sub">Otomotiv · Bursa</span>
+      </span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Anasayfa</a>
+      <a href="hakkimizda.html">Hakkımızda</a>
+      <a href="hizmetler.html">Hizmetler</a>
+      <a href="filomuz.html">Filomuz</a>
+      <a href="iletisim.html" class="active">İletişim</a>
+    </nav>
+    <div class="header-cta">
+      <a href="tel:+902245551616" class="header-phone"><i class="fa-solid fa-phone"></i> 0224 555 16 16</a>
+      <a href="iletisim.html" class="btn btn-primary">Teklif Al</a>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="Menüyü aç"><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer-top">
+    <span class="logo-text" style="color:#fff">VELO<span style="color:var(--brass-2)">X</span></span>
+    <button class="mobile-close" id="drawerClose" aria-label="Menüyü kapat"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <nav>
+    <a href="index.html">Anasayfa</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="hizmetler.html">Hizmetler</a>
+    <a href="filomuz.html">Filomuz</a>
+    <a href="iletisim.html" class="active">İletişim</a>
+  </nav>
+  <div class="mobile-drawer-foot">16 BUR VIP &nbsp;·&nbsp; Bursa, Nilüfer OSB &nbsp;·&nbsp; 0224 555 16 16</div>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">Anasayfa / <span>İletişim</span></div>
+    <span class="eyebrow" style="margin-top:18px;">Bize Ulaşın</span>
+    <h1>Bir mesaj kadar yakınız.</h1>
+    <p>Servis randevusu, VIP transfer rezervasyonu veya dönüşüm projeniz için formu doldurun, en kısa sürede dönüş yapalım.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split reveal" style="align-items:flex-start;">
+    <div class="form-panel">
+      <span class="eyebrow">Mesaj Gönder</span>
+      <h2 style="margin-top:14px; font-size:1.7rem;">Talebinizi iletin.</h2>
+      <form style="margin-top:30px;" onsubmit="event.preventDefault(); this.reset(); document.getElementById('formNote').style.display='block';">
+        <div class="form-row">
+          <div class="field">
+            <label for="adSoyad">Ad Soyad</label>
+            <input type="text" id="adSoyad" placeholder="Adınız Soyadınız" required>
+          </div>
+          <div class="field">
+            <label for="telefon">Telefon</label>
+            <input type="tel" id="telefon" placeholder="05XX XXX XX XX" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="konu">Konu</label>
+          <select id="konu">
+            <option>Otomotiv Teknik Servis Randevusu</option>
+            <option>VIP Transfer Rezervasyonu</option>
+            <option>Dönüşüm Sistemleri Teklifi</option>
+            <option>Diğer</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mesaj">Mesajınız</label>
+          <textarea id="mesaj" placeholder="Talebinizi kısaca anlatın..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Gönder <i class="fa-solid fa-paper-plane"></i></button>
+        <p id="formNote" style="display:none; margin-top:16px; font-size:13.5px; color:var(--racing);"><i class="fa-solid fa-circle-check"></i> Bu bir demo site olduğundan form gönderimi simüle edilmiştir; canlı sitede talebiniz doğrudan ekibimize ulaşır.</p>
+      </form>
+    </div>
+
+    <div>
+      <span class="eyebrow">İletişim Bilgileri</span>
+      <div class="value-list" style="margin-top:20px;">
+        <div class="value-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><h4>Adres</h4><p>Nilüfer Organize Sanayi Bölgesi, Teknik Cadde No: 24, Nilüfer / Bursa</p></div>
+        </div>
+        <div class="value-item">
+          <i class="fa-solid fa-phone"></i>
+          <div><h4>Telefon</h4><p>0224 555 16 16 (Servis) · 0532 555 16 16 (VIP Transfer)</p></div>
+        </div>
+        <div class="value-item">
+          <i class="fa-solid fa-envelope"></i>
+          <div><h4>E-posta</h4><p>info@veloxotomotiv.com</p></div>
+        </div>
+        <div class="value-item">
+          <i class="fa-solid fa-clock"></i>
+          <div><h4>Çalışma Saatleri</h4><p>Teknik Servis: Hafta içi 08:00–19:00, Cumartesi 09:00–15:00<br>VIP Transfer: 7/24 rezervasyonlu</p></div>
+        </div>
+      </div>
+      <div style="margin-top:32px;">
+        <iframe class="map-embed" loading="lazy" title="Velox Otomotiv Harita Konumu" src="https://www.google.com/maps?q=Nilufer+Organize+Sanayi+Bolgesi+Bursa&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">VELO<span style="color:var(--brass-2)">X</span></div>
+        <p style="color:rgba(255,255,255,.5); font-size:14px; max-width:280px;">Bursa'da otomotiv teknik servis, VIP transfer ve dönüşüm sistemlerinde 2011'den bu yana yol arkadaşınız.</p>
+        <div class="footer-social" style="margin-top:22px;">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://wa.me/905325551616" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h5>Kurumsal</h5>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="hizmetler.html">Hizmetler</a>
+        <a href="filomuz.html">Filomuz</a>
+        <a href="iletisim.html">İletişim</a>
+      </div>
+      <div>
+        <h5>Hizmetler</h5>
+        <a href="hizmetler.html#teknik-servis">Teknik Servis</a>
+        <a href="hizmetler.html#vip-transfer">VIP Transfer</a>
+        <a href="hizmetler.html#donusum-sistemleri">Dönüşüm Sistemleri</a>
+      </div>
+      <div>
+        <h5>İletişim</h5>
+        <a href="tel:+902245551616">0224 555 16 16</a>
+        <a href="mailto:info@veloxotomotiv.com">info@veloxotomotiv.com</a>
+        <a href="#">Nilüfer OSB, Bursa</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Velox Otomotiv. Tüm hakları saklıdır.</span>
+      <span>16 BUR VIP · Bu site bir demo/örnek çalışmadır.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

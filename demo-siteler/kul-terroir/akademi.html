@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kül Akademi | Kül | Terroir Gastronomy</title>
+    <meta name="description" content="Kül Akademi atölyeleri: Ateşte pişirme, fermantasyon, odun fırını ekmek ve şef sohbeti programları.">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <!-- Google Fonts: Syne (Headings) & Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        volcanic: '#1B1A17',
+                        ashGold: '#D4A373',
+                        fireOrange: '#E0533C',
+                        limeWhite: '#F4F3EF',
+                        champagne: '#F9F8F4',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        syne: ['"Syne"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Ortak Stil Dosyası -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="overflow-x-hidden antialiased">
+
+    <!-- HEADER START -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-volcanic/10 bg-champagne/95 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Sol Logo Alanı -->
+            <a href="index.html" class="flex items-center space-x-3 group">
+                <div class="relative w-10 h-10 flex items-center justify-center">
+                    <img src="logo.png" alt="Kül Logo" class="w-10 h-10 object-contain transition-transform duration-500 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <div class="hidden w-10 h-10 flex items-center justify-center relative">
+                        <svg class="w-8 h-8 text-volcanic" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="15,25 85,25 50,85" stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="miter"/>
+                            <line x1="10" y1="65" x2="90" y2="65" stroke="currentColor" stroke-width="4" />
+                            <path d="M50,25 C45,15 48,5 55,0 C51,8 57,15 54,25 C58,23 60,18 63,15 C61,21 59,25 50,25 Z" fill="#E0533C"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-syne font-bold text-lg leading-none tracking-widest text-volcanic">KÜL</span>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-fireOrange font-semibold">Terroir</span>
+                </div>
+            </a>
+
+            <!-- Masaüstü Navigasyon -->
+            <nav class="hidden lg:flex items-center space-x-6 text-[11px] font-semibold tracking-widest uppercase">
+                <a href="felsefe.html" class="text-volcanic hover:text-fireOrange transition-colors">Felsefe</a>
+                <a href="hikayemiz.html" class="text-volcanic hover:text-fireOrange transition-colors">Hikayemiz</a>
+                <a href="menu.html" class="text-volcanic hover:text-fireOrange transition-colors">Yaşayan Menü</a>
+                <a href="atmosfer.html" class="text-volcanic hover:text-fireOrange transition-colors">Atmosfer</a>
+                <a href="akademi.html" class="text-volcanic hover:text-fireOrange transition-colors nav-active">Kül Akademi</a>
+                <a href="gunluk.html" class="text-volcanic hover:text-fireOrange transition-colors">Terroir Günlüğü</a>
+                <a href="rezervasyon.html" class="px-5 py-2.5 border border-fireOrange text-fireOrange hover:bg-fireOrange hover:text-limeWhite transition-all duration-300">Rezervasyon</a>
+            </nav>
+
+            <!-- Mobil Menü Açma Butonu -->
+            <button id="menu-btn" class="lg:hidden flex items-center justify-center p-3 text-volcanic hover:text-fireOrange transition-colors focus:outline-none z-50" aria-label="Menüyü Aç">
+                <i id="menu-icon" data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Sağdan Kayar Mobil Navigasyon Çekmecesi -->
+        <div id="mobile-menu" class="mobile-menu-drawer fixed top-0 right-0 h-screen w-4/5 max-w-sm bg-champagne border-l border-volcanic/10 shadow-2xl z-40 transform translate-x-full flex flex-col justify-between p-8 overflow-y-auto">
+            <div class="space-y-8 pt-16">
+                <div class="border-b border-volcanic/10 pb-4">
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-fireOrange font-semibold">MENÜ</span>
+                </div>
+                <nav class="flex flex-col space-y-6 text-sm font-semibold tracking-widest uppercase">
+                    <a href="felsefe.html" class="mobile-link text-volcanic hover:text-fireOrange transition-colors flex items-center justify-between">
+                        <span>Felsefe</span> <i data-lucide="chevron-right" class="w-4 h-4 text-fireOrange"></i>
+                    </a>
+                    <a href="hikayemiz.html" class="mobile-link text-volcanic hover:text-fireOrange transition-colors flex items-center justify-between">
+                        <span>Hikayemiz</span> <i data-lucide="chevron-right" class="w-4 h-4 text-fireOrange"></i>
+                    </a>
+                    <a href="menu.html" class="mobile-link text-volcanic hover:text-fireOrange transition-colors flex items-center justify-between">
+                        <span>Yaşayan Menü</span> <i data-lucide="chevron-right" class="w-4 h-4 text-fireOrange"></i>
+                    </a>
+                    <a href="atmosfer.html" class="mobile-link text-volcanic hover:text-fireOrange transition-colors flex items-center justify-between">
+                        <span>Atmosfer</span> <i data-lucide="chevron-right" class="w-4 h-4 text-fireOrange"></i>
+                    </a>
+                    <a href="akademi.html" class="mobile-link text-volcanic hover:text-fireOrange transition-colors flex items-center justify-between nav-active">
+                        <span>Kül Akademi</span> <i data-lucide="chevron-right" class="w-4 h-4 text-fireOrange"></i>
+                    </a>
+                    <a href="gunluk.html" class="mobile-link text-volcanic hover:text-fireOrange transition-colors flex items-center justify-between">
+                        <span>Terroir Günlüğü</span> <i data-lucide="chevron-right" class="w-4 h-4 text-fireOrange"></i>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="space-y-6">
+                <a href="rezervasyon.html" class="mobile-link block w-full py-4 bg-fireOrange text-limeWhite text-center text-xs font-semibold tracking-widest uppercase hover:bg-volcanic transition-all duration-300">
+                    Rezervasyon Yap
+                </a>
+                <div class="text-center">
+                    <p class="text-[10px] font-mono text-volcanic/60">KÜL | TERROIR GASTRONOMY</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="menu-backdrop" class="hidden fixed inset-0 bg-volcanic/50 z-35 backdrop-blur-sm"></div>
+    </header>
+    <!-- HEADER END -->
+
+
+    <!-- AKADEMİ HERO START -->
+    <section class="relative pt-40 pb-16 bg-volcanic text-limeWhite overflow-hidden">
+        <div class="absolute inset-0 opacity-25">
+            <img src="https://images.unsplash.com/photo-1682888813913-e13f18692019?auto=format&fit=crop&w=1920&q=80" alt="[Kül Akademi Atölyesi]" class="w-full h-full object-cover contrast-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-volcanic via-volcanic/70 to-volcanic/40"></div>
+        </div>
+        <div class="relative z-10 max-w-5xl mx-auto px-6">
+            <div class="inline-flex items-center space-x-2 text-fireOrange mb-6 tracking-[0.3em] uppercase text-xs font-bold">
+                <span class="w-8 h-[2px] bg-fireOrange"></span>
+                <span>KÜL AKADEMİ</span>
+            </div>
+            <h1 class="font-syne font-bold text-4xl md:text-6xl tracking-tight leading-tight mb-6 max-w-4xl">
+                Ateşin Bilgeliğini Öğrenin.
+            </h1>
+            <p class="font-sans text-lg text-limeWhite/85 max-w-2xl font-light leading-relaxed">
+                Kül Akademi, felsefemizi mutfağınıza taşımak isteyenler için tasarlanan uygulamalı atölyeler
+                sunar. Küçük gruplarla, şeflerimizin rehberliğinde, gerçek ateş ve gerçek malzemeyle çalışırsınız.
+            </p>
+        </div>
+    </section>
+    <!-- AKADEMİ HERO END -->
+
+    <!-- ATÖLYELER START -->
+    <section class="py-24 md:py-32 bg-champagne border-b border-volcanic/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 max-w-2xl">
+                <div class="inline-flex items-center space-x-2 text-fireOrange mb-4 tracking-[0.3em] uppercase text-xs font-bold">
+                    <span class="w-8 h-[2px] bg-fireOrange"></span>
+                    <span>PROGRAMLAR</span>
+                </div>
+                <h2 class="font-syne font-bold text-3xl md:text-5xl text-volcanic">Atölyelerimiz.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <div class="lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden hover:border-fireOrange transition-all duration-300">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="[Ateşte Pişirme Atölyesi]" class="w-full h-full object-cover contrast-110">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-syne font-bold text-2xl text-volcanic">Ateşte Pişirme Atölyesi</h3>
+                            <i data-lucide="flame" class="w-6 h-6 text-fireOrange shrink-0"></i>
+                        </div>
+                        <p class="text-sm text-volcanic/75 leading-relaxed font-medium mb-4">Açık ateş ocağının nasıl kurulduğunu, odun seçiminin lezzeti nasıl şekillendirdiğini ve döküm demir pleytte pişirme tekniklerini öğrenin.</p>
+                        <div class="flex flex-wrap gap-4 text-xs font-mono text-volcanic/60 border-t border-volcanic/10 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 3 SAAT</span>
+                            <span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5"></i> MAKS. 8 KİŞİ</span>
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> CUMARTESİ 11:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden hover:border-fireOrange transition-all duration-300">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1620706857370-e1b9770e8bb1?auto=format&fit=crop&w=700&q=80" alt="[Fermantasyon Atölyesi]" class="w-full h-full object-cover contrast-110">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-syne font-bold text-2xl text-volcanic">Fermantasyon ve Turşu Atölyesi</h3>
+                            <i data-lucide="flask-conical" class="w-6 h-6 text-fireOrange shrink-0"></i>
+                        </div>
+                        <p class="text-sm text-volcanic/75 leading-relaxed font-medium mb-4">Mevsimlik sebzelerle geleneksel fermantasyon tekniklerini uygulamalı olarak öğrenin; kendi turşu ve ekşi maya kültürünüzü eve götürün.</p>
+                        <div class="flex flex-wrap gap-4 text-xs font-mono text-volcanic/60 border-t border-volcanic/10 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 2.5 SAAT</span>
+                            <span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5"></i> MAKS. 10 KİŞİ</span>
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> PAZAR 14:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden hover:border-fireOrange transition-all duration-300">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80" alt="[Odun Fırını Ekmek Atölyesi]" class="w-full h-full object-cover contrast-110">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-syne font-bold text-2xl text-volcanic">Ekmek ve Odun Fırını Atölyesi</h3>
+                            <i data-lucide="wheat" class="w-6 h-6 text-fireOrange shrink-0"></i>
+                        </div>
+                        <p class="text-sm text-volcanic/75 leading-relaxed font-medium mb-4">Siyez ve Karakılçık gibi ata buğdaylarıyla ekşi mayalı ekmek yapımını, odun fırınında pişirme sıcaklığı yönetimini öğrenin.</p>
+                        <div class="flex flex-wrap gap-4 text-xs font-mono text-volcanic/60 border-t border-volcanic/10 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 4 SAAT</span>
+                            <span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5"></i> MAKS. 6 KİŞİ</span>
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> CUMARTESİ 09:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden hover:border-fireOrange transition-all duration-300">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1481931098730-318b6f776db0?auto=format&fit=crop&w=700&q=80" alt="[Şef ile Akşam Yemeği]" class="w-full h-full object-cover contrast-110">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-syne font-bold text-2xl text-volcanic">Şef ile Akşam Sohbeti</h3>
+                            <i data-lucide="chef-hat" class="w-6 h-6 text-fireOrange shrink-0"></i>
+                        </div>
+                        <p class="text-sm text-volcanic/75 leading-relaxed font-medium mb-4">Kapanış sonrası, açık ateş ocağının başında şefimizle sohbet eşliğinde küçük bir tadım menüsü ve terroir felsefesi anlatımı.</p>
+                        <div class="flex flex-wrap gap-4 text-xs font-mono text-volcanic/60 border-t border-volcanic/10 pt-4">
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 2 SAAT</span>
+                            <span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5"></i> MAKS. 12 KİŞİ</span>
+                            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> AYDA BİR PAZARTESİ</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ATÖLYELER END -->
+
+    <!-- SÜREÇ START -->
+    <section class="py-24 md:py-32 bg-volcanic text-limeWhite">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="mb-16 max-w-2xl">
+                <div class="inline-flex items-center space-x-2 text-fireOrange mb-4 tracking-[0.3em] uppercase text-xs font-bold">
+                    <span class="w-8 h-[2px] bg-fireOrange"></span>
+                    <span>NASIL KATILIRIM</span>
+                </div>
+                <h2 class="font-syne font-bold text-3xl md:text-5xl">Üç Adımda Atölyeye Katılım.</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div>
+                    <span class="font-syne font-bold text-4xl text-fireOrange">01</span>
+                    <h4 class="font-syne font-bold text-xl mt-3 mb-2">Atölyenizi Seçin</h4>
+                    <p class="text-limeWhite/70 font-light leading-relaxed">Yukarıdaki programlardan size uygun olanı belirleyin.</p>
+                </div>
+                <div>
+                    <span class="font-syne font-bold text-4xl text-fireOrange">02</span>
+                    <h4 class="font-syne font-bold text-xl mt-3 mb-2">Başvuru Formunu Doldurun</h4>
+                    <p class="text-limeWhite/70 font-light leading-relaxed">Aşağıdaki formu doldurarak yerinizi ön talep olarak iletin.</p>
+                </div>
+                <div>
+                    <span class="font-syne font-bold text-4xl text-fireOrange">03</span>
+                    <h4 class="font-syne font-bold text-xl mt-3 mb-2">Onay Alın</h4>
+                    <p class="text-limeWhite/70 font-light leading-relaxed">Ekibimiz 24 saat içinde sizinle iletişime geçerek katılımınızı onaylar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SÜREÇ END -->
+
+    <!-- BAŞVURU FORMU START -->
+    <section class="py-24 md:py-36 bg-champagne">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="bg-volcanic text-limeWhite p-8 md:p-12 border border-volcanic/20 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 pointer-events-none opacity-10">
+                    <svg class="w-full h-full text-fireOrange" viewBox="0 0 100 100" fill="none">
+                        <polygon points="10,10 90,10 50,90" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3 class="font-syne font-bold text-2xl mb-8 tracking-tight text-limeWhite">Atölye Ön Başvuru Formu</h3>
+
+                <div id="workshop-alert" class="hidden mb-6 p-4 border border-fireOrange/30 bg-fireOrange/10 text-fireOrange text-xs font-semibold tracking-wider uppercase transition-all duration-300">
+                    Başvurunuz alınmıştır. Ekibimiz en kısa sürede sizinle iletişime geçecektir.
+                </div>
+
+                <form id="workshop-form" onsubmit="handleWorkshopSignup(event)" class="space-y-6 text-xs tracking-widest uppercase font-semibold">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="w-name" class="text-limeWhite/60">AD SOYAD</label>
+                            <input type="text" id="w-name" required class="w-full bg-volcanic/40 border-b border-limeWhite/20 py-3 text-limeWhite focus:outline-none focus:border-fireOrange transition-colors uppercase font-mono">
+                        </div>
+                        <div class="space-y-2">
+                            <label for="w-phone" class="text-limeWhite/60">TELEFON</label>
+                            <input type="tel" id="w-phone" required placeholder="+90 532 123 4567" class="w-full bg-volcanic/40 border-b border-limeWhite/20 py-3 text-limeWhite focus:outline-none focus:border-fireOrange transition-colors font-mono">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="w-workshop" class="text-limeWhite/60">ATÖLYE SEÇİMİ</label>
+                        <select id="w-workshop" required class="w-full bg-volcanic border-b border-limeWhite/20 py-3 text-limeWhite focus:outline-none focus:border-fireOrange transition-colors font-mono">
+                            <option value="ates">ATEŞTE PİŞİRME ATÖLYESİ</option>
+                            <option value="ferm">FERMANTASYON VE TURŞU ATÖLYESİ</option>
+                            <option value="ekmek">EKMEK VE ODUN FIRINI ATÖLYESİ</option>
+                            <option value="sef">ŞEF İLE AKŞAM SOHBETİ</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="w-notes" class="text-limeWhite/60">NOTLAR</label>
+                        <textarea id="w-notes" rows="3" class="w-full bg-volcanic/40 border border-limeWhite/10 p-3 text-limeWhite focus:outline-none focus:border-fireOrange transition-colors normal-case font-normal text-xs font-mono"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-5 bg-fireOrange text-limeWhite font-bold tracking-widest uppercase hover:bg-limeWhite hover:text-volcanic transition-all duration-300 flex items-center justify-center space-x-2">
+                        <span>BAŞVURUYU GÖNDER</span>
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- BAŞVURU FORMU END -->
+
+
+    <!-- FOOTER START -->
+    <footer class="bg-volcanic text-limeWhite border-t border-limeWhite/10 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+
+                <!-- Logo ve Genel Bilgi -->
+                <div class="md:col-span-2 space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="relative w-10 h-10 flex items-center justify-center">
+                            <img src="logo.png" alt="Kül Logo" class="w-10 h-10 object-contain filter brightness-0 invert" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-10 h-10 flex items-center justify-center relative">
+                                <svg class="w-8 h-8 text-limeWhite" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon points="15,25 85,25 50,85" stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="miter"/>
+                                    <line x1="10" y1="65" x2="90" y2="65" stroke="currentColor" stroke-width="4" />
+                                    <path d="M50,25 C45,15 48,5 55,0 C51,8 57,15 54,25 C58,23 60,18 63,15 C61,21 59,25 50,25 Z" fill="#E0533C"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-syne font-bold text-lg leading-none tracking-widest text-limeWhite">KÜL</span>
+                            <span class="text-[10px] uppercase tracking-[0.3em] text-fireOrange font-semibold">Terroir</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-limeWhite/70 max-w-sm font-light leading-relaxed">
+                        Toprağın elementel hafızasını, geçmişin bilgeliğini ve odun ateşinin zanaatını birleştirerek her tabakta yeni bir medeniyet hikayesi fısıldıyoruz.
+                    </p>
+                    <div class="flex items-center space-x-2 text-[10px] font-mono tracking-widest text-limeWhite/50">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-fireOrange"></i>
+                        <span>SALI — PAZAR: 18:00 – 00:00</span>
+                    </div>
+                </div>
+
+                <!-- Kurumsal Hızlı Linkler -->
+                <div class="space-y-4">
+                    <h4 class="font-syne font-bold text-xs tracking-widest uppercase text-fireOrange">KÜL AKADEMİ</h4>
+                    <ul class="space-y-2 text-xs text-limeWhite/70 font-mono tracking-widest">
+                        <li><a href="felsefe.html" class="hover:text-fireOrange transition-colors">FELSEFEMİZ</a></li>
+                        <li><a href="hikayemiz.html" class="hover:text-fireOrange transition-colors">KÖKENLERİMİZ</a></li>
+                        <li><a href="menu.html" class="hover:text-fireOrange transition-colors">YAŞAYAN MENÜ</a></li>
+                        <li><a href="atmosfer.html" class="hover:text-fireOrange transition-colors">ATMOSFER</a></li>
+                        <li><a href="akademi.html" class="hover:text-fireOrange transition-colors">ATÖLYELER</a></li>
+                        <li><a href="gunluk.html" class="hover:text-fireOrange transition-colors">TERROIR GÜNLÜĞÜ</a></li>
+                        <li><a href="rezervasyon.html" class="hover:text-fireOrange transition-colors">REZERVASYON</a></li>
+                    </ul>
+                </div>
+
+                <!-- İletişim / Sosyal Kanallar -->
+                <div class="space-y-4">
+                    <h4 class="font-syne font-bold text-xs tracking-widest uppercase text-fireOrange">İLETİŞİM</h4>
+                    <p class="text-xs text-limeWhite/70 leading-relaxed">
+                        Beşiktaş Lokasyonu, Akmerkez Plaza, İstanbul
+                    </p>
+                    <div class="flex space-x-4 pt-2">
+                        <a href="https://instagram.com/kulterroir" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-limeWhite/20 flex items-center justify-center hover:border-fireOrange hover:text-fireOrange hover:bg-fireOrange/10 transition-all duration-300" title="Instagram">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                            </svg>
+                        </a>
+                        <a href="https://facebook.com/kulterroir" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-limeWhite/20 flex items-center justify-center hover:border-fireOrange hover:text-fireOrange hover:bg-fireOrange/10 transition-all duration-300" title="Facebook">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="https://x.com/kulterroir" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-limeWhite/20 flex items-center justify-center hover:border-fireOrange hover:text-fireOrange hover:bg-fireOrange/10 transition-all duration-300" title="X (Twitter)">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Alt Bar -->
+            <div class="border-t border-limeWhite/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-mono tracking-widest text-limeWhite/40">
+                <p>© 2026 KÜL TERROIR GASTRONOMY. TÜM HAKLARI SAKLIDIR.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-fireOrange transition-colors">KİŞİSEL VERİLERİN KORUNMASI</a>
+                    <a href="#" class="hover:text-fireOrange transition-colors">ÇEREZ POLİTİKASI</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- FOOTER END -->
+
+    <!-- Ortak JavaScript Dosyası -->
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Hikayemiz | Kasaphane Bursa</title>
+    <meta name="description" content="1970'lerde Bursa'da çıraklıkla başlayan yolculuğumuz, bugün üç nesil kasaplık, şarküteri atölyesi ve ocakbaşı restoranıyla devam ediyor.">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind-config.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-kh-oxblood selection:text-kh-cream bg-kh-cream">
+
+    <header class="fixed top-0 left-0 w-full bg-kh-cream/95 backdrop-blur-md z-40 border-b border-kh-charcoal/10 transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center" aria-label="Kasaphane Bursa Anasayfa">
+                <img src="logo.svg" alt="Kasaphane Bursa" class="h-10 sm:h-12 w-auto object-contain">
+            </a>
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8">
+                <a href="index.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-charcoal/75 hover:text-kh-oxblood transition-colors group">
+                    Anasayfa
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-kh-oxblood transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="hakkimizda.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-oxblood nav-active group">
+                    Hikayemiz
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[2px] bg-kh-oxblood transition-all duration-300"></span>
+                </a>
+                <a href="urunler.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-charcoal/75 hover:text-kh-oxblood transition-colors group">
+                    Ürünlerimiz
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-kh-oxblood transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="restoran.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-charcoal/75 hover:text-kh-oxblood transition-colors group">
+                    Restoran Menüsü
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-kh-oxblood transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="iletisim.html" class="relative py-2 text-[11px] lg:text-[12px] font-semibold uppercase tracking-[0.18em] text-kh-charcoal/75 hover:text-kh-oxblood transition-colors group">
+                    İletişim
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-kh-oxblood transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+            <div class="hidden md:block">
+                <a href="tel:+902242345678" class="inline-flex items-center gap-2 px-5 lg:px-6 py-3 font-semibold text-[11px] lg:text-xs uppercase tracking-widest text-kh-cream bg-kh-oxblood hover:bg-kh-charcoal rounded-sm transition-colors duration-300 shadow-sm">
+                    <i class="fa-solid fa-phone-volume"></i><span>0224 234 56 78</span>
+                </a>
+            </div>
+            <button class="md:hidden text-kh-charcoal text-2xl p-3" id="mobileMenuBtn" aria-label="Menüyü Aç">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="fixed inset-0 bg-kh-oxblood z-50 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-between p-8" id="mobileMenu">
+        <div>
+            <div class="flex items-center justify-between border-b border-kh-cream/15 pb-6">
+                <img src="logo-white.svg" alt="Kasaphane Bursa" class="h-10 w-auto">
+                <button class="text-kh-cream text-3xl p-3" id="mobileCloseBtn" aria-label="Menüyü Kapat"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <nav class="flex flex-col gap-6 mt-12 text-center">
+                <a href="index.html" class="text-2xl text-kh-cream/75 font-serif tracking-wide">Anasayfa</a>
+                <a href="hakkimizda.html" class="text-2xl text-kh-cream font-serif tracking-wide">Hikayemiz</a>
+                <a href="urunler.html" class="text-2xl text-kh-cream/75 font-serif tracking-wide">Ürünlerimiz</a>
+                <a href="restoran.html" class="text-2xl text-kh-cream/75 font-serif tracking-wide">Restoran Menüsü</a>
+                <a href="iletisim.html" class="text-2xl text-kh-cream/75 font-serif tracking-wide">İletişim</a>
+            </nav>
+        </div>
+        <div class="text-center text-kh-cream/45 text-xs"><p>&copy; 2026 Kasaphane Bursa. Tüm hakları saklıdır.</p></div>
+    </div>
+
+    <!-- SAYFA BAŞLIĞI -->
+    <section class="pt-36 pb-16 sm:pt-44 sm:pb-20 bg-kh-paper border-b border-kh-charcoal/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <p class="font-mono-tag text-[11px] tracking-[0.2em] text-kh-brass uppercase mb-4">1971'den 1994'e, 1994'ten bugüne</p>
+            <h1 class="text-4xl sm:text-5xl font-serif font-semibold text-kh-charcoal leading-tight">Bir çıraklık hikayesi,<br class="hidden sm:block"> üç nesle yayıldı</h1>
+        </div>
+    </section>
+
+    <!-- HİKAYE -->
+    <section class="py-20 sm:py-28 bg-kh-cream">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-20">
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center reveal-on-scroll">
+                <div class="md:col-span-5">
+                    <div class="rounded-sm overflow-hidden aspect-[4/5] border border-kh-charcoal/10">
+                        <img src="https://images.unsplash.com/photo-1584306670957-acf935f5033c?q=80&w=800&auto=format&fit=crop" onerror="this.src='https://placehold.co/700x900/6E1F24/F5EFE2?text=Usta+Huseyin+Yildiz'" alt="Usta Hüseyin Yıldız" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="md:col-span-7">
+                    <span class="font-mono-tag text-kh-brass text-xs tracking-widest uppercase">1971</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-kh-charcoal mt-3 mb-4">Çıraklıktan ustalığa</h2>
+                    <p class="text-kh-charcoal/75 leading-relaxed">Hüseyin Yıldız, on dört yaşında Bursa'nın eski kasap sokağında bir dükkânda çıraklığa başladı. Bıçağı bilemeyi, eti çizgisinden ayırmayı, müşteriyle göz göze konuşmayı orada öğrendi. Yıllarca çalıştığı ustasının önünde günün ilk işi her zaman bıçakları bilemekti; bu alışkanlık bugün hâlâ dükkânımızda sürüyor.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center reveal-on-scroll">
+                <div class="md:col-span-7 order-2 md:order-1">
+                    <span class="font-mono-tag text-kh-brass text-xs tracking-widest uppercase">1994</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-kh-charcoal mt-3 mb-4">Kendi dükkânı, kendi usulü</h2>
+                    <p class="text-kh-charcoal/75 leading-relaxed">Yirmi üç yıllık deneyimin ardından Hüseyin Usta, Çekirge'de küçük bir dükkân açtı: Kasaphane. İlk günden beri değişmeyen bir kuralı vardı — eti kimseye emanet etmemek. Kesimden vitrine kadar her aşamayı kendi elleriyle takip etti. Mahalleli önce meraktan, sonra alışkanlıktan, en sonunda güvenden geldi.</p>
+                </div>
+                <div class="md:col-span-5 order-1 md:order-2">
+                    <div class="rounded-sm overflow-hidden aspect-[4/5] border border-kh-charcoal/10">
+                        <img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?q=80&w=800&auto=format&fit=crop" onerror="this.src='https://placehold.co/700x900/ECE2CE/6E1F24?text=Kasaphane+1994'" alt="Kasaphane 1994 açılışı" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center reveal-on-scroll">
+                <div class="md:col-span-5">
+                    <div class="rounded-sm overflow-hidden aspect-[4/5] border border-kh-charcoal/10">
+                        <img src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=800&auto=format&fit=crop" onerror="this.src='https://placehold.co/700x900/6E1F24/F5EFE2?text=Sarkuteri+Atolyesi'" alt="Şarküteri atölyesi" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="md:col-span-7">
+                    <span class="font-mono-tag text-kh-brass text-xs tracking-widest uppercase">2008</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-kh-charcoal mt-3 mb-4">İkinci nesil, şarküteri atölyesi</h2>
+                    <p class="text-kh-charcoal/75 leading-relaxed">Oğlu Ahmet Yıldız, gastronomi eğitiminin ardından dükkânın arkasına küçük bir şarküteri atölyesi kurdu. Amacı basitti: sucuğu, pastırmayı ve kavurmayı hazır karışım almadan, kendi tariflerinden üretmek. Bugün atölyede günlük üretilen ürünler, aynı gün vitrine çıkıyor.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center reveal-on-scroll">
+                <div class="md:col-span-7 order-2 md:order-1">
+                    <span class="font-mono-tag text-kh-brass text-xs tracking-widest uppercase">2019</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-kh-charcoal mt-3 mb-4">Ocakbaşı, üçüncü nesille açılıyor</h2>
+                    <p class="text-kh-charcoal/75 leading-relaxed">Torunlar Deniz ve Kaan, aile işini büyütmek yerine derinleştirmeyi seçti: dükkânın yanına küçük bir ocakbaşı restoran açtılar. Fikir netti — müşteri vitrinden eti seçsin, isterse aynı gün, aynı çatı altında pişmiş halde yesin. Bugün Kasaphane; kasap, şarküteri ve restoranıyla tek bir adres.</p>
+                </div>
+                <div class="md:col-span-5 order-1 md:order-2">
+                    <div class="rounded-sm overflow-hidden aspect-[4/5] border border-kh-charcoal/10">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop" onerror="this.src='https://placehold.co/700x900/241E1B/F5EFE2?text=Ocakbasi+2019'" alt="Ocakbaşı restoran 2019" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DEĞERLER -->
+    <section class="py-20 sm:py-24 bg-kh-paper border-y border-kh-charcoal/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+                <p class="font-mono-tag text-[11px] tracking-[0.2em] text-kh-brass uppercase mb-3">İlkelerimiz</p>
+                <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-kh-charcoal">Üç kuşaktır değişmeyenler</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                <div class="bg-kh-cream border border-kh-charcoal/10 rounded-sm p-8 reveal-on-scroll">
+                    <div class="w-12 h-12 rounded-full bg-kh-oxblood/10 text-kh-oxblood flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal mb-2">Aracısız Tedarik</h3>
+                    <p class="text-sm text-kh-charcoal/65 leading-relaxed">Anlaştığımız üreticilerden aldığımız hayvanları kendi kesimhanemizde işleriz.</p>
+                </div>
+                <div class="bg-kh-cream border border-kh-charcoal/10 rounded-sm p-8 reveal-on-scroll">
+                    <div class="w-12 h-12 rounded-full bg-kh-oxblood/10 text-kh-oxblood flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-flask"></i></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal mb-2">Katkısız Üretim</h3>
+                    <p class="text-sm text-kh-charcoal/65 leading-relaxed">Şarküteri ürünlerimizde hazır karışım ve yapay katkı kullanmayız.</p>
+                </div>
+                <div class="bg-kh-cream border border-kh-charcoal/10 rounded-sm p-8 reveal-on-scroll">
+                    <div class="w-12 h-12 rounded-full bg-kh-oxblood/10 text-kh-oxblood flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-people-roof"></i></div>
+                    <h3 class="font-serif text-lg text-kh-charcoal mb-2">Aile Sıcaklığı</h3>
+                    <p class="text-sm text-kh-charcoal/65 leading-relaxed">Üç nesildir aynı tezgahta, mahalleyle kurulan tanışıklığı sürdürüyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 sm:py-24 bg-kh-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center reveal-on-scroll">
+            <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-kh-charcoal mb-5">Bizi tanımanın en iyi yolu, bir kere uğramak</h2>
+            <a href="iletisim.html" class="inline-flex items-center gap-2 px-8 py-4 bg-kh-oxblood text-kh-cream font-semibold text-sm uppercase tracking-widest hover:bg-kh-charcoal transition-colors rounded-sm">
+                Bize Uğrayın
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-kh-charcoal text-kh-cream/70 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <div>
+                <img src="logo-white.svg" alt="Kasaphane Bursa" class="h-10 w-auto mb-4">
+                <p class="text-sm leading-relaxed text-kh-cream/55">1994'ten beri Bursa'da, kendi kesimhanesinden sofralara uzanan gurme kasap, şarküteri ve et restoranı.</p>
+            </div>
+            <div>
+                <h4 class="font-serif text-kh-cream mb-4">Sayfalar</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-kh-brassLight transition-colors">Anasayfa</a></li>
+                    <li><a href="hakkimizda.html" class="hover:text-kh-brassLight transition-colors">Hikayemiz</a></li>
+                    <li><a href="urunler.html" class="hover:text-kh-brassLight transition-colors">Ürünlerimiz</a></li>
+                    <li><a href="restoran.html" class="hover:text-kh-brassLight transition-colors">Restoran Menüsü</a></li>
+                    <li><a href="iletisim.html" class="hover:text-kh-brassLight transition-colors">İletişim</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-kh-cream mb-4">İletişim</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><i class="fa-solid fa-phone mr-2"></i>0224 234 56 78</li>
+                    <li><i class="fa-solid fa-mobile-screen mr-2"></i>0532 123 45 67</li>
+                    <li><i class="fa-solid fa-envelope mr-2"></i>merhaba@kasaphanebursa.com</li>
+                    <li><i class="fa-solid fa-location-dot mr-2"></i>Çekirge Cad. No: 112, Osmangazi / Bursa</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-kh-cream mb-4">Çalışma Saatleri</h4>
+                <ul class="space-y-2 text-sm">
+                    <li class="flex justify-between max-w-[220px]"><span>Pzt – Cmt</span><span>08:00–22:00</span></li>
+                    <li class="flex justify-between max-w-[220px]"><span>Pazar</span><span>09:00–21:00</span></li>
+                </ul>
+                <div class="flex gap-4 mt-5 text-lg">
+                    <a href="#" class="hover:text-kh-brassLight transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-kh-brassLight transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-kh-brassLight transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 border-t border-white/10 text-xs text-kh-cream/40 flex flex-col sm:flex-row justify-between gap-2">
+            <p>&copy; 2026 Kasaphane Bursa. Tüm hakları saklıdır.</p>
+            <p>Bu site tanıtım amaçlı bir demo çalışmasıdır.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

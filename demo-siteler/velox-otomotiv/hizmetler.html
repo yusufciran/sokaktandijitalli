@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hizmetlerimiz | Velox Otomotiv Bursa</title>
+<meta name="description" content="Otomotiv teknik servis, VIP transfer ve dönüşüm sistemleri hizmetlerimizin detayları — Velox Otomotiv Bursa.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22><path d=%22M24 2 44 12v14c0 10-8 18-20 20C12 44 4 36 4 26V12Z%22 fill=%22%230e4a3a%22/><path d=%22M14 18l10 16 10-16%22 stroke=%22%23b3903f%22 stroke-width=%223%22 fill=%22none%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  .svc-tabs{ display:flex; gap:8px; flex-wrap:wrap; border-bottom:1px solid var(--line); margin-bottom:56px; }
+  .svc-tab-btn{
+    font-family:var(--font-mono); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase;
+    padding:16px 22px; background:none; border:none; cursor:pointer; color:var(--steel);
+    border-bottom:2px solid transparent; margin-bottom:-1px; transition:.2s;
+  }
+  .svc-tab-btn.active{ color:var(--racing); border-bottom-color:var(--brass); }
+  .svc-panel{ display:none; }
+  .svc-panel.active{ display:block; }
+  .feature-list{ list-style:none; padding:0; margin:26px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:14px 30px; }
+  @media(max-width:640px){ .feature-list{ grid-template-columns:1fr; } }
+  .feature-list li{ display:flex; gap:12px; font-size:14.5px; color:var(--steel); }
+  .feature-list i{ color:var(--brass); margin-top:4px; }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="Velox Otomotiv Anasayfa">
+      <svg class="logo-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 2 44 12v14c0 10-8 18-20 20C12 44 4 36 4 26V12Z" fill="var(--racing)"/>
+        <path d="M14 18l10 16 10-16" stroke="var(--brass-2)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>
+        <span class="logo-text">VELO<span>X</span></span>
+        <span class="logo-sub">Otomotiv · Bursa</span>
+      </span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Anasayfa</a>
+      <a href="hakkimizda.html">Hakkımızda</a>
+      <a href="hizmetler.html" class="active">Hizmetler</a>
+      <a href="filomuz.html">Filomuz</a>
+      <a href="iletisim.html">İletişim</a>
+    </nav>
+    <div class="header-cta">
+      <a href="tel:+902245551616" class="header-phone"><i class="fa-solid fa-phone"></i> 0224 555 16 16</a>
+      <a href="iletisim.html" class="btn btn-primary">Teklif Al</a>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="Menüyü aç"><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer-top">
+    <span class="logo-text" style="color:#fff">VELO<span style="color:var(--brass-2)">X</span></span>
+    <button class="mobile-close" id="drawerClose" aria-label="Menüyü kapat"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <nav>
+    <a href="index.html">Anasayfa</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="hizmetler.html" class="active">Hizmetler</a>
+    <a href="filomuz.html">Filomuz</a>
+    <a href="iletisim.html">İletişim</a>
+  </nav>
+  <div class="mobile-drawer-foot">16 BUR VIP &nbsp;·&nbsp; Bursa, Nilüfer OSB &nbsp;·&nbsp; 0224 555 16 16</div>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">Anasayfa / <span>Hizmetler</span></div>
+    <span class="eyebrow" style="margin-top:18px;">Neler Yapıyoruz</span>
+    <h1>Üç uzmanlık, tek adres.</h1>
+    <p>Aşağıdan ilgilendiğiniz hizmeti seçip detaylarına göz atabilirsiniz.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="svc-tabs reveal">
+      <button class="svc-tab-btn active" data-target="teknik-servis">01 · Otomotiv Teknik Servis</button>
+      <button class="svc-tab-btn" data-target="vip-transfer">02 · VIP Transfer</button>
+      <button class="svc-tab-btn" data-target="donusum-sistemleri">03 · Dönüşüm Sistemleri</button>
+    </div>
+
+    <!-- TEKNİK SERVİS -->
+    <div class="svc-panel active" id="teknik-servis">
+      <div class="split reveal">
+        <div>
+          <span class="eyebrow">01 — Servis</span>
+          <h2 style="margin-top:16px; font-size:clamp(1.9rem,3vw,2.4rem);">Periyodik bakımdan ağır arızaya, tek çatı altında.</h2>
+          <p style="margin-top:18px; font-size:15.5px;">Modern diagnostik ekipmanlarımızla aracınızın gerçek durumunu tespit ediyor, gereksiz işlem yapmadan net bir onarım planı sunuyoruz.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i>Periyodik bakım ve yağ/filtre değişimi</li>
+            <li><i class="fa-solid fa-check"></i>OBD diagnostik ve arıza tespiti</li>
+            <li><i class="fa-solid fa-check"></i>Motor ve şanzıman onarımı</li>
+            <li><i class="fa-solid fa-check"></i>Fren ve süspansiyon servisi</li>
+            <li><i class="fa-solid fa-check"></i>Klima bakım ve gaz dolumu</li>
+            <li><i class="fa-solid fa-check"></i>Akü, şarj ve elektrik-elektronik</li>
+            <li><i class="fa-solid fa-check"></i>Kaporta ve lokal boya işlemleri</li>
+            <li><i class="fa-solid fa-check"></i>Muayene öncesi ön kontrol</li>
+          </ul>
+          <a href="iletisim.html" class="btn btn-primary" style="margin-top:32px;">Randevu Talep Et <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="photo-frame">
+          <img src="https://images.unsplash.com/photo-1632733711679-529326f6db12?q=80&w=1000&auto=format&fit=crop" alt="Teknik servis atölyesi" onerror="this.src='https://placehold.co/700x520/eef1f0/12161b?text=Teknik+Servis'">
+        </div>
+      </div>
+    </div>
+
+    <!-- VIP TRANSFER -->
+    <div class="svc-panel" id="vip-transfer">
+      <div class="split reveal">
+        <div>
+          <span class="eyebrow">02 — Transfer</span>
+          <h2 style="margin-top:16px; font-size:clamp(1.9rem,3vw,2.4rem);">Zamanında, sessiz ve konforlu yolculuk.</h2>
+          <p style="margin-top:18px; font-size:15.5px;">Havalimanı transferinden kurumsal organizasyona kadar, her yolculukta aynı özeni gösteren şoför kadromuz ve VIP donanımlı filomuzla hizmetinizdeyiz.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i>İstanbul Havalimanı &amp; Sabiha Gökçen transferi</li>
+            <li><i class="fa-solid fa-check"></i>Şehirlerarası VIP transfer</li>
+            <li><i class="fa-solid fa-check"></i>Kurumsal ve toplantı transferleri</li>
+            <li><i class="fa-solid fa-check"></i>Düğün &amp; organizasyon transferi</li>
+            <li><i class="fa-solid fa-check"></i>Şoförlü günlük/haftalık kiralama</li>
+            <li><i class="fa-solid fa-check"></i>Uçuş takibi ve karşılama tabelası</li>
+            <li><i class="fa-solid fa-check"></i>Çocuk koltuğu ve özel talepler</li>
+            <li><i class="fa-solid fa-check"></i>7/24 rezervasyon desteği</li>
+          </ul>
+          <a href="iletisim.html" class="btn btn-primary" style="margin-top:32px;">Transfer Rezervasyonu <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="photo-frame">
+          <img src="https://images.unsplash.com/photo-1623371857133-6d5552bbdc13?q=80&w=1000&auto=format&fit=crop" alt="VIP transfer aracı" onerror="this.src='https://placehold.co/700x520/eef1f0/12161b?text=VIP+Transfer'">
+        </div>
+      </div>
+    </div>
+
+    <!-- DÖNÜŞÜM SİSTEMLERİ -->
+    <div class="svc-panel" id="donusum-sistemleri">
+      <div class="split reveal">
+        <div>
+          <span class="eyebrow">03 — Dönüşüm</span>
+          <h2 style="margin-top:16px; font-size:clamp(1.9rem,3vw,2.4rem);">Aracınızı geleceğe taşıyan mühendislik.</h2>
+          <p style="margin-top:18px; font-size:15.5px;">LPG'den elektrikli dönüşüme, karavan projelerinden ticari araç özel donanımına kadar; her dönüşüm mevzuata uygun mühendislik onayıyla tamamlanır.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i>LPG / CNG dönüşüm sistemleri</li>
+            <li><i class="fa-solid fa-check"></i>Elektrikli araç (EV) retrofit danışmanlığı</li>
+            <li><i class="fa-solid fa-check"></i>Karavan (camper) dönüşümü</li>
+            <li><i class="fa-solid fa-check"></i>Ticari araçlara özel kasa/donanım</li>
+            <li><i class="fa-solid fa-check"></i>VIP iç mekân dönüşümü (koltuk, ahşap kaplama)</li>
+            <li><i class="fa-solid fa-check"></i>Soğutmalı kasa sistemleri</li>
+            <li><i class="fa-solid fa-check"></i>Ruhsat &amp; mevzuat süreç desteği</li>
+            <li><i class="fa-solid fa-check"></i>Dönüşüm sonrası garanti ve bakım</li>
+          </ul>
+          <a href="iletisim.html" class="btn btn-primary" style="margin-top:32px;">Proje Teklifi Al <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="photo-frame">
+          <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=1000&auto=format&fit=crop" alt="Araç dönüşüm atölyesi" onerror="this.src='https://placehold.co/700x520/eef1f0/12161b?text=Donusum+Sistemleri'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--paper-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Sıkça Sorulanlar</span>
+      <h2>Hizmetler hakkında merak edilenler.</h2>
+    </div>
+    <div class="reveal" style="max-width:760px;">
+      <div class="faq-item open">
+        <div class="faq-q"><h4>VIP transfer rezervasyonunu ne kadar önceden yapmalıyım?</h4><i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a" style="max-height:200px;"><p>Havalimanı ve şehirlerarası transferlerde en az 24 saat önceden rezervasyon öneriyoruz; yoğun tarihlerde (bayram, organizasyon dönemleri) bu süreyi birkaç güne çıkarmanız yerinde olur.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>LPG dönüşümü aracımın garantisini etkiler mi?</h4><i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Dönüşüm, yetkili mühendislik onayı ve mevzuata uygun ekipmanla yapılır; işlem sonrası size ayrı bir dönüşüm garantisi ve ruhsat güncelleme desteği sağlanır.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>Teknik servis için randevu şart mı?</h4><i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Planlı bakımlar için randevu önerilir; ancak acil arızalarda gün içinde uygunluk durumuna göre sizi kabul edebiliyoruz.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>Kurumsal filo anlaşması yapıyor musunuz?</h4><i class="fa-solid fa-plus"></i></div>
+        <div class="faq-a"><p>Evet, düzenli VIP transfer veya bakım ihtiyacı olan kurumsal müşterilerimize özel aylık anlaşma modelleri sunuyoruz.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--brass-2)">Sıradaki Adım</span>
+    <h2 style="margin-top:14px;">Hangi hizmete ihtiyacınız var?</h2>
+    <p>Bize yazın, ihtiyacınıza en uygun planı birlikte oluşturalım.</p>
+    <a href="iletisim.html" class="btn btn-brass">İletişime Geç <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">VELO<span style="color:var(--brass-2)">X</span></div>
+        <p style="color:rgba(255,255,255,.5); font-size:14px; max-width:280px;">Bursa'da otomotiv teknik servis, VIP transfer ve dönüşüm sistemlerinde 2011'den bu yana yol arkadaşınız.</p>
+        <div class="footer-social" style="margin-top:22px;">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://wa.me/905325551616" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h5>Kurumsal</h5>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="hizmetler.html">Hizmetler</a>
+        <a href="filomuz.html">Filomuz</a>
+        <a href="iletisim.html">İletişim</a>
+      </div>
+      <div>
+        <h5>Hizmetler</h5>
+        <a href="hizmetler.html#teknik-servis">Teknik Servis</a>
+        <a href="hizmetler.html#vip-transfer">VIP Transfer</a>
+        <a href="hizmetler.html#donusum-sistemleri">Dönüşüm Sistemleri</a>
+      </div>
+      <div>
+        <h5>İletişim</h5>
+        <a href="tel:+902245551616">0224 555 16 16</a>
+        <a href="mailto:info@veloxotomotiv.com">info@veloxotomotiv.com</a>
+        <a href="#">Nilüfer OSB, Bursa</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Velox Otomotiv. Tüm hakları saklıdır.</span>
+      <span>16 BUR VIP · Bu site bir demo/örnek çalışmadır.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

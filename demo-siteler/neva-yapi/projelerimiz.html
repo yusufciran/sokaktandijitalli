@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Projelerimiz | Neva Bricks - 16 Referans Yapi</title>
+    <meta name="description" content="Konut, endustriyel, restorasyon ve surdurulebilir kategorilerinde Neva Bricks'in tamamlanmis 16 referans projesi.">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="favicon.png" type="image/png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind-config.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome (İkonlar) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Ortak Stil -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-neva-terracotta selection:text-white">
+
+    <!-- UST MENU (HEADER) -->
+    <header class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-md z-40 border-b border-neva-cement transition-all duration-300 shadow-sm" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center group focus:outline-none" aria-label="Neva Yapi Anasayfa">
+                <img src="logo.png" alt="Neva Yapi Logo" class="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.src='https://placehold.co/180x50/1e232a/c85a32?text=Neva+Bricks';">
+            </a>
+
+            <nav class="hidden md:flex items-center gap-5 lg:gap-8">
+                <a href="index.html" class="relative py-2 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 group text-neva-anthracite/80 hover:text-neva-terracotta ">
+                    Anasayfa
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neva-terracotta transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="hakkimizda.html" class="relative py-2 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 group text-neva-anthracite/80 hover:text-neva-terracotta ">
+                    Hakkımızda
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neva-terracotta transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="hizmetler.html" class="relative py-2 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 group text-neva-anthracite/80 hover:text-neva-terracotta ">
+                    Hizmetlerimiz
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neva-terracotta transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="projelerimiz.html" class="relative py-2 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 group text-neva-terracotta nav-active">
+                    Projelerimiz
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[2px] bg-neva-terracotta transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="surdurulebilirlik.html" class="relative py-2 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 group text-neva-anthracite/80 hover:text-neva-terracotta ">
+                    Sürdürülebilirlik Testi
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neva-terracotta transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="iletisim.html" class="relative py-2 text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 group text-neva-anthracite/80 hover:text-neva-terracotta ">
+                    İletişim
+                    <span class="nav-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-neva-terracotta transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <div class="hidden md:block">
+                <a href="iletisim.html" class="relative inline-flex items-center justify-center px-5 lg:px-7 py-3 overflow-hidden font-bold text-[10px] lg:text-xs uppercase tracking-widest text-white transition-all duration-300 bg-neva-anthracite hover:bg-neva-terracotta rounded-none border border-transparent hover:border-neva-terracotta group shadow-md hover:shadow-lg">
+                    <span class="relative z-10">Bize Ulasin</span>
+                </a>
+            </div>
+
+            <button class="md:hidden text-neva-anthracite text-2xl p-3 focus:outline-none hover:text-neva-terracotta transition-colors cursor-pointer" id="mobileMenuBtn" aria-label="Menuyu Ac">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBIL MENU PERDESI -->
+    <div class="fixed inset-0 bg-neva-terracotta z-50 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-between p-8" id="mobileMenu">
+        <div>
+            <div class="flex items-center justify-between border-b border-white/10 pb-6">
+                <div class="flex items-center gap-3">
+                    <img src="logo.png" alt="Neva Yapi Logo" class="h-10 w-auto invert" onerror="this.src='https://placehold.co/180x50/1e232a/c85a32?text=Neva+Bricks';">
+                </div>
+                <button class="text-white text-3xl p-3 focus:outline-none hover:text-neva-terracotta transition-colors cursor-pointer" id="mobileCloseBtn" aria-label="Menuyu Kapat">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="flex flex-col gap-6 mt-12 text-center">
+                <a href="index.html" class="text-2xl text-white/80 hover:text-neva-terracotta transition-colors py-2 font-serif tracking-wider">Anasayfa</a>
+                <a href="hakkimizda.html" class="text-2xl text-white/80 hover:text-neva-terracotta transition-colors py-2 font-serif tracking-wider">Hakkımızda</a>
+                <a href="hizmetler.html" class="text-2xl text-white/80 hover:text-neva-terracotta transition-colors py-2 font-serif tracking-wider">Hizmetlerimiz</a>
+                <a href="projelerimiz.html" class="text-2xl text-neva-terracotta transition-colors py-2 font-serif tracking-wider">Projelerimiz</a>
+                <a href="surdurulebilirlik.html" class="text-2xl text-white/80 hover:text-neva-terracotta transition-colors py-2 font-serif tracking-wider">Sürdürülebilirlik Testi</a>
+                <a href="iletisim.html" class="text-2xl text-white/80 hover:text-neva-terracotta transition-colors py-2 font-serif tracking-wider">İletişim</a>
+            </nav>
+        </div>
+
+        <div class="text-center text-white/40 text-xs">
+            <p>&copy; 2026 Neva Bricks. Tum Haklari Saklidir.</p>
+        </div>
+    </div>
+
+    <!-- SAYFA UST BANNER -->
+    <section class="relative pt-32 pb-16 sm:pt-40 sm:pb-20 bg-neva-anthracite overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=60" alt="" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-neva-anthracite via-neva-anthracite/80 to-neva-anthracite/40"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 text-center space-y-4">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-neva-terracotta">Seckin Koleksiyon</span>
+            <h1 class="text-3xl sm:text-5xl font-serif font-black text-white">Projelerimiz</h1>
+            <p class="text-white/60 max-w-2xl mx-auto text-xs sm:text-base">Konut, endustriyel, restorasyon ve surdurulebilir kategorilerdeki referans projelerimizi kesfedin; her birinin malzeme analizini inceleyin.</p>
+            <div class="w-16 h-1 bg-neva-terracotta mx-auto mt-4"></div>
+        </div>
+    </section>
+
+    <!-- PROJE PORTFOLYOSU -->
+    <section class="py-16 sm:py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-6">
+                <div class="space-y-4">
+                    <p class="text-xs sm:text-sm text-neva-anthracite/60 max-w-xl">
+                        Asagidaki kategorilere gore projelerimizi filtreleyebilir, uzerlerine tiklayarak malzeme analizlerini ve detayli galerilerini inceleyebilirsiniz.
+                    </p>
+                </div>
+
+                <div class="flex overflow-x-auto whitespace-nowrap gap-2 border-b border-neva-cement pb-3 md:pb-0 no-scrollbar max-w-full" id="filterContainer">
+                    <button class="px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 border-b-2 border-neva-terracotta text-neva-terracotta cursor-pointer" data-filter="all">TUMU</button>
+                    <button class="px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 border-b-2 border-transparent hover:text-neva-terracotta text-neva-anthracite/60 cursor-pointer" data-filter="residential">KONUT</button>
+                    <button class="px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 border-b-2 border-transparent hover:text-neva-terracotta text-neva-anthracite/60 cursor-pointer" data-filter="industrial">ENDUSTRIYEL</button>
+                    <button class="px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 border-b-2 border-transparent hover:text-neva-terracotta text-neva-anthracite/60 cursor-pointer" data-filter="restoration">RESTORASYON</button>
+                    <button class="px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 border-b-2 border-transparent hover:text-neva-terracotta text-neva-anthracite/60 cursor-pointer" data-filter="sustainable">SURDURULEBILIR</button>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="flex md:hidden justify-center items-center gap-2 mb-4 text-xs font-bold text-neva-terracotta/80 uppercase tracking-widest animate-pulse">
+                    <i class="fa-solid fa-rectangle-list"></i> Projeleri Incelemek Icin Kaydirin
+                </div>
+
+                <div class="flex overflow-x-auto md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 pb-6 md:pb-0 snap-x snap-mandatory no-scrollbar" id="projectsGrid">
+                    <!-- JS ile doldurulur (projects-data.js) -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJE DETAY LIGHTBOX -->
+    <div class="fixed inset-0 bg-neva-anthracite/90 backdrop-blur-sm z-[60] hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-0 sm:p-6" id="projectLightbox">
+        <div class="absolute inset-0" id="lightboxOverlay"></div>
+        <div class="relative bg-white w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-4xl overflow-y-auto no-scrollbar sm:rounded-none grid grid-cols-1 lg:grid-cols-2">
+
+            <button class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 hover:bg-neva-terracotta hover:text-white flex items-center justify-center text-neva-anthracite shadow-lg transition-colors focus:outline-none cursor-pointer" id="closeLightbox" aria-label="Kapat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="relative h-64 sm:h-80 lg:h-full bg-neva-anthracite">
+                <img src="" alt="Proje gorseli" class="w-full h-full object-cover" id="lightboxImage">
+                <button class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 hover:bg-white flex items-center justify-center text-neva-anthracite shadow-lg transition-colors focus:outline-none cursor-pointer" id="prevProject" aria-label="Onceki Proje">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 hover:bg-white flex items-center justify-center text-neva-anthracite shadow-lg transition-colors focus:outline-none cursor-pointer" id="nextProject" aria-label="Sonraki Proje">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-10 flex flex-col justify-between">
+                <div class="space-y-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-neva-terracotta" id="lightboxCategory">KONUT</span>
+                        <h2 class="text-xl sm:text-2xl font-serif font-black text-neva-anthracite mt-2" id="lightboxTitle">Proje Basligi</h2>
+                        <span class="text-xs text-neva-anthracite/50 font-semibold" id="lightboxLocationYear">Konum, Yil</span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-neva-anthracite/70 leading-relaxed" id="lightboxDesc">
+                        Projenin detayli aciklamasi buraya yuklenecektir.
+                    </p>
+
+                    <div class="space-y-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-neva-anthracite/50 block">Yapi Malzemesi Analizi</span>
+                        <div class="space-y-2">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Brut Beton</span>
+                                    <span id="betonBarVal">%45</span>
+                                </div>
+                                <div class="w-full bg-neva-cement h-2">
+                                    <div class="bg-neva-anthracite h-2 transition-all duration-500" style="width: 45%;" id="betonBar"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Geri Donusturulebilir Celik</span>
+                                    <span id="celikBarVal">%35</span>
+                                </div>
+                                <div class="w-full bg-neva-cement h-2">
+                                    <div class="bg-neva-terracotta h-2 transition-all duration-500" style="width: 35%;" id="celikBar"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span>Surdurulebilir Ahsap</span>
+                                    <span id="ahsapBarVal">%20</span>
+                                </div>
+                                <div class="w-full bg-neva-cement h-2">
+                                    <div class="bg-amber-700 h-2 transition-all duration-500" style="width: 20%;" id="ahsapBar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 sm:pt-8 border-t border-neva-cement mt-6 sm:mt-8 flex items-center justify-between">
+                    <span class="text-[10px] text-neva-anthracite/40 font-bold tracking-widest uppercase">Neva Bricks Premium</span>
+                    <a href="iletisim.html" class="text-xs font-bold text-neva-terracotta hover:text-neva-anthracite transition-colors flex items-center gap-1 focus:outline-none" id="interestBtn">
+                        Bilgi Alin <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KATEGORI ISTATISTIKLERI -->
+    <section class="py-16 sm:py-20 bg-neva-cement">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="bg-white p-6 sm:p-8">
+                    <i class="fa-solid fa-house-chimney text-2xl text-neva-terracotta mb-3"></i>
+                    <span class="block text-2xl font-serif font-black text-neva-anthracite">4</span>
+                    <span class="text-[10px] sm:text-xs text-neva-anthracite/50 font-semibold uppercase tracking-wider">Konut Projesi</span>
+                </div>
+                <div class="bg-white p-6 sm:p-8">
+                    <i class="fa-solid fa-industry text-2xl text-neva-terracotta mb-3"></i>
+                    <span class="block text-2xl font-serif font-black text-neva-anthracite">4</span>
+                    <span class="text-[10px] sm:text-xs text-neva-anthracite/50 font-semibold uppercase tracking-wider">Endustriyel Proje</span>
+                </div>
+                <div class="bg-white p-6 sm:p-8">
+                    <i class="fa-solid fa-landmark text-2xl text-neva-terracotta mb-3"></i>
+                    <span class="block text-2xl font-serif font-black text-neva-anthracite">4</span>
+                    <span class="text-[10px] sm:text-xs text-neva-anthracite/50 font-semibold uppercase tracking-wider">Restorasyon Projesi</span>
+                </div>
+                <div class="bg-white p-6 sm:p-8">
+                    <i class="fa-solid fa-seedling text-2xl text-neva-terracotta mb-3"></i>
+                    <span class="block text-2xl font-serif font-black text-neva-anthracite">4</span>
+                    <span class="text-[10px] sm:text-xs text-neva-anthracite/50 font-semibold uppercase tracking-wider">Surdurulebilir Proje</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANT -->
+    <section class="py-14 sm:py-20 bg-neva-terracotta">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-serif font-black text-white">Sizin Projeniz Bir Sonraki Basari Hikayemiz Olsun</h2>
+            <p class="text-white/80 text-xs sm:text-sm max-w-xl mx-auto">Malzeme oranlarinizi test edin veya dogrudan bizimle iletisime gecin.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="surdurulebilirlik.html" class="inline-flex items-center justify-center gap-2 bg-white text-neva-anthracite hover:bg-neva-anthracite hover:text-white px-8 py-4 font-bold tracking-wide transition-all duration-300">
+                    Malzeme Testini Deneyin <i class="fa-solid fa-flask"></i>
+                </a>
+                <a href="iletisim.html" class="inline-flex items-center justify-center gap-2 border-2 border-white text-white hover:bg-white hover:text-neva-anthracite px-8 py-4 font-bold tracking-wide transition-all duration-300">
+                    Teklif Talep Edin <i class="fa-solid fa-arrow-right-long"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALT BILGI (FOOTER) -->
+    <footer class="bg-neva-anthracite text-white/60 py-12 sm:py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+
+            <div class="md:col-span-5 space-y-6">
+                <div class="flex items-center gap-3">
+                    <img src="logo.png" alt="Neva Yapi Logo" class="h-12 w-auto invert" onerror="this.src='https://placehold.co/180x50/1e232a/c85a32?text=Neva+Bricks';">
+                </div>
+                <p class="text-xs sm:text-sm leading-relaxed text-white/40">
+                    Surdurulebilir ahsap elemanlari, brut betonu ve geri donusturulebilir celik yapi sistemlerini modern muhendislikle birlestiriyor; dogaya karbon ayak izi birakmayan zamansiz yapilar insa ediyoruz.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/5 hover:bg-neva-terracotta hover:text-white flex items-center justify-center text-white/70 transition-all" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 hover:bg-neva-terracotta hover:text-white flex items-center justify-center text-white/70 transition-all" aria-label="Linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 hover:bg-neva-terracotta hover:text-white flex items-center justify-center text-white/70 transition-all" aria-label="X (Twitter)">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-3 space-y-4">
+                <h4 class="text-white font-serif font-bold uppercase text-xs tracking-widest">KOLAY ERISIM</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="hakkimizda.html" class="hover:text-neva-terracotta transition-colors">Marka Felsefemiz</a></li>
+                    <li><a href="hakkimizda.html#hikayemiz" class="hover:text-neva-terracotta transition-colors">Tarihsel Yolculuk</a></li>
+                    <li><a href="hizmetler.html" class="hover:text-neva-terracotta transition-colors">Hizmetlerimiz</a></li>
+                    <li><a href="projelerimiz.html" class="hover:text-neva-terracotta transition-colors">Seckin Projeler</a></li>
+                    <li><a href="surdurulebilirlik.html" class="hover:text-neva-terracotta transition-colors">Surdurulebilirlik Testi</a></li>
+                    <li><a href="iletisim.html" class="hover:text-neva-terracotta transition-colors">Iletisim & Lokasyon</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-4 space-y-4">
+                <h4 class="text-white font-serif font-bold uppercase text-xs tracking-widest">GELISMELERDEN HABERDAR OLUN</h4>
+                <p class="text-xs text-white/40 leading-relaxed">Yeni baslayan sifir karbonlu premium projelerimizden ilk siz haberdar olun.</p>
+                <div class="flex">
+                    <input type="email" placeholder="E-Posta Adresiniz" data-newsletter-input class="bg-white/5 border border-white/10 px-4 py-2.5 text-xs text-white focus:outline-none focus:border-neva-terracotta w-full">
+                    <button data-newsletter-btn class="bg-neva-terracotta hover:bg-neva-clay text-white px-4 font-bold text-xs uppercase transition-colors cursor-pointer">KAYDOL</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 border-t border-white/5 mt-12 sm:mt-16 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/30 gap-4">
+            <p>&copy; 2026 Neva Bricks / Neva Yapi. Tum Haklari Saklidir.</p>
+            <div class="flex gap-4 sm:gap-6">
+                <a href="#" class="hover:text-white transition-colors">Gizlilik Politikasi</a>
+                <a href="#" class="hover:text-white transition-colors">KVKK Aydinlatma Metni</a>
+                <a href="#" class="hover:text-white transition-colors">Kullanim Kosullari</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BASARILI / HATA MESAJI KUTUCUGU (Ozel Bildirim) -->
+    <div class="fixed bottom-6 right-6 left-6 sm:left-auto bg-green-600 text-white px-6 py-4 shadow-2xl rounded-none flex items-center gap-3 transform translate-y-32 opacity-0 transition-all duration-500 z-50" id="toastNotification">
+        <i class="fa-solid fa-circle-check text-xl"></i>
+        <div>
+            <span class="font-bold text-sm block">Islem Basarili!</span>
+            <span class="text-xs text-white/90" id="toastMessage">Talebiniz basariyla kaydedilmistir.</span>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="projects-data.js"></script>
+    <script>document.addEventListener("DOMContentLoaded", renderProjectsGrid);</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hizmetlerimiz | Solara Designs</title>
+    <meta name="description" content="Konsept tasarım, 3B render, mobilya üretimi ve anahtar teslim proje yönetimi. Solara Designs hizmetleri ve süreç detayları.">
+
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        solara: {
+                            navy: '#1a3050',
+                            beige: '#e8e4dc',
+                            dark: '#111827',
+                            accent: '#c5a880',
+                            lightBeige: '#f7f5f0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .logo-sd { font-family: 'Playfair Display', serif; letter-spacing: -0.05em; }
+        .text-spaced { letter-spacing: 0.15em; }
+        ::-webkit-scrollbar { width: 6px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #f7f5f0; }
+        ::-webkit-scrollbar-thumb { background: #1a3050; border-radius: 3px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .project-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .project-card.filtered-out { opacity: 0; transform: scale(0.9); position: absolute; pointer-events: none; width: 0; height: 0; overflow: hidden; margin: 0; padding: 0; }
+        #lightboxImg { transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .lightbox-fade-out { opacity: 0; transform: scale(0.97) translateY(4px); }
+        .fade-in { animation: fadeIn 0.8s ease both; }
+        @keyframes fadeIn { from { opacity:0; transform: translateY(12px);} to {opacity:1; transform: translateY(0);} }
+    </style>
+</head>
+<body class="bg-solara-lightBeige text-solara-dark font-sans selection:bg-solara-navy selection:text-white overflow-x-hidden">
+    <nav class="fixed top-0 left-0 w-full z-50 bg-solara-lightBeige/90 backdrop-blur-md border-b border-solara-beige/40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center group" aria-label="Solara Designs Ana Sayfa">
+                <img src="logo.png" alt="Solara Designs Logo" class="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/48x48/1a3050/ffffff?text=SD';">
+            </a>
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="index.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy/80 hover:text-solara-navy">Ana Sayfa</a>
+                <a href="hakkimizda.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy/80 hover:text-solara-navy">Hakkımızda</a>
+                <a href="felsefemiz.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy/80 hover:text-solara-navy">Felsefemiz</a>
+                <a href="hizmetler.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy border-b-2 border-solara-accent pb-1">Hizmetler</a>
+                <a href="projeler.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy/80 hover:text-solara-navy">Projeler</a>
+                <a href="referanslar.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy/80 hover:text-solara-navy">Referanslar</a>
+                <a href="dergi.html" class="text-xs uppercase tracking-widest font-semibold transition-colors text-solara-navy/80 hover:text-solara-navy">Dergi</a>
+                <a href="iletisim.html" class="px-5 py-2.5 bg-solara-navy text-white text-xs uppercase tracking-widest font-semibold rounded hover:bg-solara-navy/90 transition-all shadow-md">İletişime Geç</a>
+            </div>
+            <button id="mobileMenuBtn" class="lg:hidden text-solara-navy focus:outline-none p-2" aria-label="Menüyü Aç">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobileMenu" class="fixed inset-0 bg-solara-navy z-40 transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden flex flex-col justify-center px-10 gap-7">
+        <button id="closeMenuBtn" class="absolute top-6 right-6 text-white text-3xl focus:outline-none p-4" aria-label="Menüyü Kapat">&times;</button>
+        <a href="index.html" class="mobile-link text-xl font-serif text-white/80 hover:text-white transition-colors">Ana Sayfa</a>
+        <a href="hakkimizda.html" class="mobile-link text-xl font-serif text-white/80 hover:text-white transition-colors">Hakkımızda</a>
+        <a href="felsefemiz.html" class="mobile-link text-xl font-serif text-white/80 hover:text-white transition-colors">Felsefemiz</a>
+        <a href="hizmetler.html" class="mobile-link text-xl font-serif text-solara-accent transition-colors">Hizmetler</a>
+        <a href="projeler.html" class="mobile-link text-xl font-serif text-white/80 hover:text-white transition-colors">Projeler</a>
+        <a href="referanslar.html" class="mobile-link text-xl font-serif text-white/80 hover:text-white transition-colors">Referanslar</a>
+        <a href="dergi.html" class="mobile-link text-xl font-serif text-white/80 hover:text-white transition-colors">Dergi</a>
+        <a href="iletisim.html" class="mobile-link px-6 py-3 bg-solara-beige text-solara-navy text-center text-sm font-semibold uppercase tracking-widest rounded transition-colors mt-4">İletişime Geç</a>
+    </div>
+
+    <header class="pt-36 pb-16 md:pt-44 md:pb-20 px-6 bg-solara-beige/20 border-b border-solara-beige/40">
+        <div class="max-w-5xl mx-auto text-center space-y-5">
+            <span class="text-xs uppercase tracking-widest text-solara-accent font-bold">NELER YAPIYORUZ?</span>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-solara-navy font-medium leading-tight">Yaratıcı ve Mimari Hizmetlerimiz</h1>
+            <p class="text-solara-dark/70 text-base sm:text-lg max-w-2xl mx-auto font-light">Konsept tasarımdan anahtar teslim uygulamaya kadar, her aşamayı titizlikle yöneten profesyonel bir ekiple çalışırsınız.</p>
+        </div>
+    </header>
+
+    <!-- Detaylı Hizmetler -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 space-y-6">
+
+            <div class="bg-solara-lightBeige p-6 sm:p-10 rounded-2xl border border-solara-beige/40">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <h3 class="font-serif text-2xl sm:text-3xl text-solara-navy font-medium">01. Konsept ve Alan Tasarımı</h3>
+                    <span class="text-[10px] uppercase tracking-widest bg-white text-solara-navy px-3 py-1 rounded font-bold self-start sm:self-auto border border-solara-beige/60">Konsept Aşaması</span>
+                </div>
+                <p class="text-sm sm:text-base text-solara-dark/70 leading-relaxed mb-6">Fikirlerinizi görselleştiriyoruz. Mekansal yerleşim planları (layout), moodboard'lar, renk paletleri ve malzeme kurguları oluşturarak projenizin görsel kimliğini baştan tanımlıyoruz. Bu aşamada ihtiyaç programınızı, sirkülasyon akışınızı ve mekanın kullanım senaryolarını birlikte belirliyoruz.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-solara-dark/70">
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-check text-solara-accent mt-0.5"></i><span>İhtiyaç analizi ve mekansal programlama</span></div>
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-check text-solara-accent mt-0.5"></i><span>Moodboard ve malzeme paleti</span></div>
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-check text-solara-accent mt-0.5"></i><span>Ön bütçe ve zaman planlaması</span></div>
+                </div>
+            </div>
+
+            <div class="bg-solara-lightBeige p-6 sm:p-10 rounded-2xl border border-solara-beige/40">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <h3 class="font-serif text-2xl sm:text-3xl text-solara-navy font-medium">02. 3D Modelleme & Fotogerçekçi Render</h3>
+                    <span class="text-[10px] uppercase tracking-widest bg-white text-solara-navy px-3 py-1 rounded font-bold self-start sm:self-auto border border-solara-beige/60">Görselleştirme</span>
+                </div>
+                <p class="text-sm sm:text-base text-solara-dark/70 leading-relaxed mb-6">Tasarımı hayata geçmeden görün. Gelişmiş 3B modelleme teknikleri ve gerçeğe yakın ışıklandırma renderları sayesinde, tamamlanmış mekanın hissiyatını henüz inşaat başlamadan deneyimleyin. Farklı malzeme ve renk kombinasyonlarını inşaat öncesinde test etme imkanı sunuyoruz.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-solara-dark/70">
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-check text-solara-accent mt-0.5"></i><span>Fotogerçekçi 3B render ve animasyon</span></div>
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-check text-solara-accent mt-0.5"></i><span>Sanal tur ve 360° görselleştirme</span></div>
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-check text-solara-accent mt-0.5"></i><span>Malzeme ve ışık simülasyonu</span></div>
+                </div>
+            </div>
+
+            <div class="bg-solara-lightBeige p-6 sm:p-10 rounded-2xl border border-solara-beige/40">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <h3 class="font-serif text-2xl sm:text-3xl text-solara-navy font-medium">03. Mobilya & Detay Üretimi</h3>
+                    <span class="text-[10px] uppercase tracking-widest bg-white text-solara-navy px-3 py-1 rounded font-bold self-start sm:self-auto border border-solara-beige/60">Zanaat</span>
+                </div>
+                <p class="text-sm sm:text-base text-solara-dark/70 leading-relaxed mb-6">Mekana milimetrik uyum sağlayan sabit ve hareketli ahşap, metal ve mermer üniteleri kendi atölyemizde özenle üretiyoruz. Kusursuz işçiliği her detayda hissedin. Standart mobilyaların sunamadığı ölçü ve malzeme özgürlüğünü size sunuyoruz.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-solara-dark/70">
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-check text-solara-accent mt-0.5"></i><span>Özel ölçü mobilya ve gömme üniteler</span></div>
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-check text-solara-accent mt-0.5"></i><span>Ahşap, metal ve mermer işçiliği</span></div>
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-check text-solara-accent mt-0.5"></i><span>Kendi atölyemizde üretim ve kalite kontrol</span></div>
+                </div>
+            </div>
+
+            <div class="bg-solara-lightBeige p-6 sm:p-10 rounded-2xl border border-solara-beige/40">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <h3 class="font-serif text-2xl sm:text-3xl text-solara-navy font-medium">04. Anahtar Teslim Proje Yönetimi</h3>
+                    <span class="text-[10px] uppercase tracking-widest bg-white text-solara-navy px-3 py-1 rounded font-bold self-start sm:self-auto border border-solara-beige/60">Uygulama</span>
+                </div>
+                <p class="text-sm sm:text-base text-solara-dark/70 leading-relaxed mb-6">Siz sadece kahvenizi yudumlayın. Şantiye denetimi, taşeron yönetimi, bütçe takibi ve malzeme tedarik süreçlerini bizzat yürütüyor, projeyi tam zamanında ve eksiksiz teslim ediyoruz. Tek bir sorumlu ekiple çalışarak süreç boyunca koordinasyon kaybını ortadan kaldırıyoruz.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-solara-dark/70">
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-check text-solara-accent mt-0.5"></i><span>Şantiye denetimi ve taşeron koordinasyonu</span></div>
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-check text-solara-accent mt-0.5"></i><span>Bütçe ve zaman çizelgesi takibi</span></div>
+                    <div class="flex items-start gap-2"><i class="fa-solid fa-check text-solara-accent mt-0.5"></i><span>Malzeme tedariği ve lojistik yönetimi</span></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Süreç Zaman Çizelgesi -->
+    <section class="py-16 md:py-24 bg-solara-navy text-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-14">
+                <span class="text-xs uppercase tracking-widest text-solara-accent font-bold">SÜREÇ</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-medium">İlk Görüşmeden Teslimata</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-6 sm:gap-4">
+                <div class="text-center space-y-2">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-solara-accent text-solara-navy flex items-center justify-center font-serif font-bold">1</div>
+                    <h4 class="font-serif text-sm font-medium">Ön Görüşme</h4>
+                    <p class="text-[11px] text-white/60">Hikayenizi ve ihtiyaçlarınızı dinliyoruz</p>
+                </div>
+                <div class="text-center space-y-2">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-serif font-bold">2</div>
+                    <h4 class="font-serif text-sm font-medium">Konsept</h4>
+                    <p class="text-[11px] text-white/60">Layout, moodboard ve malzeme paleti</p>
+                </div>
+                <div class="text-center space-y-2">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-serif font-bold">3</div>
+                    <h4 class="font-serif text-sm font-medium">3B Görselleştirme</h4>
+                    <p class="text-[11px] text-white/60">Onay öncesi tam görsel deneyim</p>
+                </div>
+                <div class="text-center space-y-2">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-serif font-bold">4</div>
+                    <h4 class="font-serif text-sm font-medium">Uygulama</h4>
+                    <p class="text-[11px] text-white/60">Şantiye ve üretim süreci yönetimi</p>
+                </div>
+                <div class="text-center space-y-2">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-serif font-bold">5</div>
+                    <h4 class="font-serif text-sm font-medium">Teslim</h4>
+                    <p class="text-[11px] text-white/60">Anahtar teslim, kusursuz sonuç</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paketler -->
+    <section class="py-16 md:py-24 bg-solara-lightBeige">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-14">
+                <span class="text-xs uppercase tracking-widest text-solara-accent font-bold">ÇALIŞMA MODELLERİ</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-solara-navy font-medium">İhtiyacınıza Uygun Kapsam</h2>
+                <p class="text-solara-dark/70 text-sm font-light">Kesin fiyatlar proje kapsamına göre ön görüşme sonrası netleşir.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <div class="bg-white p-8 rounded-2xl border border-solara-beige/50 shadow-sm">
+                    <h3 class="font-serif text-xl text-solara-navy font-medium mb-2">Konsept Paketi</h3>
+                    <p class="text-xs text-solara-dark/60 mb-6">Sadece tasarım ve görselleştirme isteyenler için</p>
+                    <ul class="space-y-3 text-sm text-solara-dark/70">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-solara-accent mt-1"></i>Alan analizi & layout</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-solara-accent mt-1"></i>Moodboard & malzeme paleti</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-solara-accent mt-1"></i>3B render (temel paket)</li>
+                    </ul>
+                </div>
+                <div class="bg-solara-navy text-white p-8 rounded-2xl shadow-xl relative scale-105 z-10">
+                    <span class="absolute -top-3 right-6 bg-solara-accent text-solara-navy text-[10px] uppercase tracking-widest font-bold px-3 py-1 rounded-full">En Popüler</span>
+                    <h3 class="font-serif text-xl font-medium mb-2">Tasarım & Danışmanlık</h3>
+                    <p class="text-xs text-white/60 mb-6">Tasarımdan tedarik yönetimine kadar</p>
+                    <ul class="space-y-3 text-sm text-white/80">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-solara-accent mt-1"></i>Konsept paketinin tamamı</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-solara-accent mt-1"></i>Detaylı 3B render & sanal tur</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-solara-accent mt-1"></i>Mobilya & malzeme tedarik danışmanlığı</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-solara-accent mt-1"></i>Uygulama sürecinde periyodik denetim</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-solara-beige/50 shadow-sm">
+                    <h3 class="font-serif text-xl text-solara-navy font-medium mb-2">Anahtar Teslim</h3>
+                    <p class="text-xs text-solara-dark/60 mb-6">Baştan sona tam kapsamlı proje yönetimi</p>
+                    <ul class="space-y-3 text-sm text-solara-dark/70">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-solara-accent mt-1"></i>Tasarım & danışmanlık paketinin tamamı</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-solara-accent mt-1"></i>Şantiye ve taşeron yönetimi</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-solara-accent mt-1"></i>Özel üretim mobilya & detaylar</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-solara-accent mt-1"></i>Tam zamanında, eksiksiz teslim</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SSS -->
+    <section class="py-16 md:py-24 bg-white border-t border-solara-beige/30">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
+                <span class="text-xs uppercase tracking-widest text-solara-accent font-bold">SIKÇA SORULAN SORULAR</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-solara-navy font-medium">Merak Edilenler</h2>
+            </div>
+            <div class="space-y-4">
+                <details class="group bg-solara-lightBeige rounded-xl p-5 sm:p-6 border border-solara-beige/40">
+                    <summary class="flex items-center justify-between cursor-pointer font-serif text-base sm:text-lg text-solara-navy font-medium list-none">Bir proje ortalama ne kadar sürer? <i class="fa-solid fa-chevron-down text-sm text-solara-accent transition-transform group-open:rotate-180"></i></summary>
+                    <p class="text-sm text-solara-dark/70 mt-3 leading-relaxed">Konsept aşaması ortalama 3-4 hafta, uygulama süreci ise projenin büyüklüğüne göre 3 ile 9 ay arasında değişir. Villa gibi büyük ölçekli projelerde bu süre uzayabilir.</p>
+                </details>
+                <details class="group bg-solara-lightBeige rounded-xl p-5 sm:p-6 border border-solara-beige/40">
+                    <summary class="flex items-center justify-between cursor-pointer font-serif text-base sm:text-lg text-solara-navy font-medium list-none">Sadece belirli bir bölge ile mi çalışıyorsunuz? <i class="fa-solid fa-chevron-down text-sm text-solara-accent transition-transform group-open:rotate-180"></i></summary>
+                    <p class="text-sm text-solara-dark/70 mt-3 leading-relaxed">Merkez ofisimiz İstanbul Beşiktaş'ta olsa da, Ege ve Marmara bölgesindeki villa ve yazlık projelerinde de düzenli olarak çalışıyoruz. Bölge dışı projeler için ayrıca değerlendirme yapıyoruz.</p>
+                </details>
+                <details class="group bg-solara-lightBeige rounded-xl p-5 sm:p-6 border border-solara-beige/40">
+                    <summary class="flex items-center justify-between cursor-pointer font-serif text-base sm:text-lg text-solara-navy font-medium list-none">Sadece tasarım danışmanlığı alabilir miyim? <i class="fa-solid fa-chevron-down text-sm text-solara-accent transition-transform group-open:rotate-180"></i></summary>
+                    <p class="text-sm text-solara-dark/70 mt-3 leading-relaxed">Evet, uygulamayı kendi ekibinizle yürütmek isterseniz, sadece konsept tasarım ve danışmanlık hizmeti de sunuyoruz.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-20 bg-solara-lightBeige border-t border-solara-beige/30">
+        <div class="max-w-4xl mx-auto px-6 text-center space-y-6">
+            <h2 class="font-serif text-3xl sm:text-4xl text-solara-navy font-medium">Projenize Nereden Başlayacağımızı Konuşalım</h2>
+            <a href="iletisim.html" class="inline-block px-8 py-4 bg-solara-navy text-white text-xs uppercase tracking-widest font-semibold rounded hover:bg-solara-navy/90 transition-all shadow-lg">Ön Görüşme Talep Edin</a>
+        </div>
+    </section>
+    <footer class="bg-solara-navy text-white/90 pt-16 pb-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-12">
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <img src="logo.png" alt="Solara Designs Logo" class="h-10 w-auto object-contain" onerror="this.onerror=null; this.src='https://placehold.co/40x40/1a3050/ffffff?text=SD';">
+                    </div>
+                    <p class="text-xs text-white/60 leading-relaxed">İç Mimarlık & Tasarım Stüdyosu. Yaşam alanlarınıza fonksiyonel estetik ve zamansız dokunuşlar katıyoruz.</p>
+                    <div class="flex gap-3 pt-1">
+                        <a href="https://instagram.com/solaradesigns" target="_blank" class="w-9 h-9 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-solara-accent hover:text-solara-navy transition-all" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://x.com/solaradesigns" target="_blank" class="w-9 h-9 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-solara-accent hover:text-solara-navy transition-all" aria-label="Twitter / X">
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                        </a>
+                        <a href="https://wa.me/905321234567" target="_blank" class="w-9 h-9 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-solara-accent hover:text-solara-navy transition-all" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-serif text-sm font-medium text-solara-accent uppercase tracking-wider">Hızlı Erişim</h4>
+                    <ul class="text-xs text-white/60 space-y-2">
+                        <li><a href="hakkimizda.html" class="hover:text-white transition-colors">Hakkımızda</a></li>
+                        <li><a href="felsefemiz.html" class="hover:text-white transition-colors">Felsefemiz</a></li>
+                        <li><a href="hizmetler.html" class="hover:text-white transition-colors">Hizmetlerimiz</a></li>
+                        <li><a href="projeler.html" class="hover:text-white transition-colors">Projelerimiz</a></li>
+                        <li><a href="referanslar.html" class="hover:text-white transition-colors">Referanslar</a></li>
+                        <li><a href="dergi.html" class="hover:text-white transition-colors">Dergi</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-serif text-sm font-medium text-solara-accent uppercase tracking-wider">Çalışma Saatleri</h4>
+                    <ul class="text-xs text-white/60 space-y-2">
+                        <li>Pazartesi - Cuma: 09:00 - 18:30</li>
+                        <li>Cumartesi: 10:00 - 15:00</li>
+                        <li>Pazar: Kapalı</li>
+                    </ul>
+                    <h4 class="font-serif text-sm font-medium text-solara-accent uppercase tracking-wider pt-2">Stüdyo Adresi</h4>
+                    <p class="text-xs text-white/60">Nisbetiye Mah. Akmerkez Plaza, Beşiktaş / İstanbul</p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-serif text-sm font-medium text-solara-accent uppercase tracking-wider">E-Bülten</h4>
+                    <p class="text-xs text-white/60">Tasarım trendleri ve yeni projelerimizden haberdar olun.</p>
+                    <form class="flex" onsubmit="event.preventDefault(); this.reset(); alert('Aboneliğiniz için teşekkür ederiz!');">
+                        <input type="email" required placeholder="E-posta adresiniz" class="bg-white/10 border border-white/10 text-xs px-3 py-2 rounded-l focus:outline-none focus:border-solara-accent w-full text-white">
+                        <button type="submit" class="bg-solara-accent text-solara-navy px-4 rounded-r hover:bg-white transition-colors" aria-label="Abone Ol"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/40">
+                <p>&copy; 2026 Solara Designs. Tüm Hakları Saklıdır.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Gizlilik Politikası</a>
+                    <a href="#" class="hover:text-white transition-colors">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Mobil Menü Açma/Kapatma
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+        }
+        if (mobileMenuBtn && closeMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+            closeMenuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('translate-x-full')) toggleMenu();
+            }));
+        }
+    </script>
+</body>
+</html>

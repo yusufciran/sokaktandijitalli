@@ -1,0 +1,101 @@
+/* KÜL | TERROIR GASTRONOMY — Ortak Stil Dosyası
+   Bu dosya tüm sayfalarda ortak kullanılır. Renk/tipografi değişikliklerini
+   tek noktadan yönetmek için buraya eklenmiştir. */
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #F9F8F4;
+    color: #1B1A17;
+}
+
+.serif-tracking {
+    letter-spacing: 0.25em;
+}
+
+/* Çıtırdayan ateş ve sıcak köz parıltısı efekti */
+@keyframes flameGlow {
+    0%, 100% { opacity: 0.6; filter: brightness(1); }
+    50% { opacity: 0.9; filter: brightness(1.3) contrast(1.1); }
+}
+.animate-flame {
+    animation: flameGlow 4s ease-in-out infinite;
+}
+
+/* Marquee sonsuz renkli kaydırma efekti */
+@keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+    animation: marquee 25s linear infinite;
+}
+.animate-marquee:hover {
+    animation-play-state: paused;
+}
+
+/* Yavaş dikey kayan galeri (Atmosfer sayfası) */
+@keyframes marqueeVertical {
+    0% { transform: translateY(0%); }
+    100% { transform: translateY(-50%); }
+}
+.animate-marquee-vertical {
+    animation: marqueeVertical 30s linear infinite;
+}
+.animate-marquee-vertical:hover {
+    animation-play-state: paused;
+}
+
+/* Mobil menü geçiş animasyonu */
+.mobile-menu-drawer {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #F4F3EF;
+}
+::-webkit-scrollbar-thumb {
+    background: #E0533C;
+}
+
+/* Sayfa üstü ince yükleme/aktif nav çizgisi */
+.nav-active {
+    color: #E0533C !important;
+    position: relative;
+}
+.nav-active::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -6px;
+    height: 2px;
+    background: #E0533C;
+}
+
+/* Akordeon (SSS) ok dönüşü */
+.accordion-icon {
+    transition: transform 0.3s ease;
+}
+.accordion-open .accordion-icon {
+    transform: rotate(45deg);
+}
+.accordion-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+/* Zaman tüneli çizgisi */
+.timeline-line {
+    background: linear-gradient(to bottom, transparent, #E0533C 10%, #E0533C 90%, transparent);
+}
+
+/* Kart hover kalkma efekti */
+.lift-hover {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+.lift-hover:hover {
+    transform: translateY(-6px);
+}

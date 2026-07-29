@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yaşayan Menü | Kül | Terroir Gastronomy</title>
+    <meta name="description" content="Mikro-mevsimsel yaşayan menü: 10 coğrafi işaretli tabak, şarap eşleştirme, Şef Masası deneyimi ve mevsim takvimi.">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <!-- Google Fonts: Syne (Headings) & Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        volcanic: '#1B1A17',
+                        ashGold: '#D4A373',
+                        fireOrange: '#E0533C',
+                        limeWhite: '#F4F3EF',
+                        champagne: '#F9F8F4',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        syne: ['"Syne"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Ortak Stil Dosyası -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="overflow-x-hidden antialiased">
+
+    <!-- HEADER START -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-volcanic/10 bg-champagne/95 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Sol Logo Alanı -->
+            <a href="index.html" class="flex items-center space-x-3 group">
+                <div class="relative w-10 h-10 flex items-center justify-center">
+                    <img src="logo.png" alt="Kül Logo" class="w-10 h-10 object-contain transition-transform duration-500 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <div class="hidden w-10 h-10 flex items-center justify-center relative">
+                        <svg class="w-8 h-8 text-volcanic" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="15,25 85,25 50,85" stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="miter"/>
+                            <line x1="10" y1="65" x2="90" y2="65" stroke="currentColor" stroke-width="4" />
+                            <path d="M50,25 C45,15 48,5 55,0 C51,8 57,15 54,25 C58,23 60,18 63,15 C61,21 59,25 50,25 Z" fill="#E0533C"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-syne font-bold text-lg leading-none tracking-widest text-volcanic">KÜL</span>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-fireOrange font-semibold">Terroir</span>
+                </div>
+            </a>
+
+            <!-- Masaüstü Navigasyon -->
+            <nav class="hidden lg:flex items-center space-x-6 text-[11px] font-semibold tracking-widest uppercase">
+                <a href="felsefe.html" class="text-volcanic hover:text-fireOrange transition-colors">Felsefe</a>
+                <a href="hikayemiz.html" class="text-volcanic hover:text-fireOrange transition-colors">Hikayemiz</a>
+                <a href="menu.html" class="text-volcanic hover:text-fireOrange transition-colors nav-active">Yaşayan Menü</a>
+                <a href="atmosfer.html" class="text-volcanic hover:text-fireOrange transition-colors">Atmosfer</a>
+                <a href="akademi.html" class="text-volcanic hover:text-fireOrange transition-colors">Kül Akademi</a>
+                <a href="gunluk.html" class="text-volcanic hover:text-fireOrange transition-colors">Terroir Günlüğü</a>
+                <a href="rezervasyon.html" class="px-5 py-2.5 border border-fireOrange text-fireOrange hover:bg-fireOrange hover:text-limeWhite transition-all duration-300">Rezervasyon</a>
+            </nav>
+
+            <!-- Mobil Menü Açma Butonu -->
+            <button id="menu-btn" class="lg:hidden flex items-center justify-center p-3 text-volcanic hover:text-fireOrange transition-colors focus:outline-none z-50" aria-label="Menüyü Aç">
+                <i id="menu-icon" data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Sağdan Kayar Mobil Navigasyon Çekmecesi -->
+        <div id="mobile-menu" class="mobile-menu-drawer fixed top-0 right-0 h-screen w-4/5 max-w-sm bg-champagne border-l border-volcanic/10 shadow-2xl z-40 transform translate-x-full flex flex-col justify-between p-8 overflow-y-auto">
+            <div class="space-y-8 pt-16">
+                <div class="border-b border-volcanic/10 pb-4">
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-fireOrange font-semibold">MENÜ</span>
+                </div>
+                <nav class="flex flex-col space-y-6 text-sm font-semibold tracking-widest uppercase">
+                    <a href="felsefe.html" class="mobile-link text-volcanic hover:text-fireOrange transition-colors flex items-center justify-between">
+                        <span>Felsefe</span> <i data-lucide="chevron-right" class="w-4 h-4 text-fireOrange"></i>
+                    </a>
+                    <a href="hikayemiz.html" class="mobile-link text-volcanic hover:text-fireOrange transition-colors flex items-center justify-between">
+                        <span>Hikayemiz</span> <i data-lucide="chevron-right" class="w-4 h-4 text-fireOrange"></i>
+                    </a>
+                    <a href="menu.html" class="mobile-link text-volcanic hover:text-fireOrange transition-colors flex items-center justify-between nav-active">
+                        <span>Yaşayan Menü</span> <i data-lucide="chevron-right" class="w-4 h-4 text-fireOrange"></i>
+                    </a>
+                    <a href="atmosfer.html" class="mobile-link text-volcanic hover:text-fireOrange transition-colors flex items-center justify-between">
+                        <span>Atmosfer</span> <i data-lucide="chevron-right" class="w-4 h-4 text-fireOrange"></i>
+                    </a>
+                    <a href="akademi.html" class="mobile-link text-volcanic hover:text-fireOrange transition-colors flex items-center justify-between">
+                        <span>Kül Akademi</span> <i data-lucide="chevron-right" class="w-4 h-4 text-fireOrange"></i>
+                    </a>
+                    <a href="gunluk.html" class="mobile-link text-volcanic hover:text-fireOrange transition-colors flex items-center justify-between">
+                        <span>Terroir Günlüğü</span> <i data-lucide="chevron-right" class="w-4 h-4 text-fireOrange"></i>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="space-y-6">
+                <a href="rezervasyon.html" class="mobile-link block w-full py-4 bg-fireOrange text-limeWhite text-center text-xs font-semibold tracking-widest uppercase hover:bg-volcanic transition-all duration-300">
+                    Rezervasyon Yap
+                </a>
+                <div class="text-center">
+                    <p class="text-[10px] font-mono text-volcanic/60">KÜL | TERROIR GASTRONOMY</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="menu-backdrop" class="hidden fixed inset-0 bg-volcanic/50 z-35 backdrop-blur-sm"></div>
+    </header>
+    <!-- HEADER END -->
+
+
+    <!-- MENÜ HERO START -->
+    <section class="relative pt-40 pb-16 bg-volcanic text-limeWhite overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1920&q=80" alt="[Yaşayan Menü]" class="w-full h-full object-cover contrast-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-volcanic via-volcanic/70 to-volcanic/40"></div>
+        </div>
+        <div class="relative z-10 max-w-5xl mx-auto px-6">
+            <div class="inline-flex items-center space-x-2 text-fireOrange mb-6 tracking-[0.3em] uppercase text-xs font-bold">
+                <span class="w-8 h-[2px] bg-fireOrange"></span>
+                <span>MİKRO-MEVSİMSEL YAŞAYAN MENÜ</span>
+            </div>
+            <h1 class="font-syne font-bold text-4xl md:text-6xl tracking-tight leading-tight mb-6 max-w-4xl">
+                Toprağın Hafızası Tabağınızda.
+            </h1>
+            <p class="font-sans text-lg text-limeWhite/85 max-w-2xl font-light leading-relaxed">
+                Menümüz sabit değildir; mikro-mevsimlere göre haftalık olarak yeniden yazılır. Her tabağın üzerine
+                gelindiğinde, malzemenin hangi üreticiden ve koordinattan geldiğini, hangi teknikle piştiğini
+                gösteren teknik bir kayıt bulacaksınız.
+            </p>
+        </div>
+    </section>
+    <!-- MENÜ HERO END -->
+
+    <!-- İNTERAKTİF MENÜ GRID START -->
+    <section id="menu-list" class="py-20 md:py-28 bg-champagne border-b border-volcanic/10">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+                <div>
+                    <h2 class="font-syne font-bold text-2xl md:text-4xl text-volcanic">Bu Haftanın Seçkisi</h2>
+                    <p class="text-xs font-mono tracking-widest text-volcanic/50 mt-2">20 – 26 TEMMUZ 2026 · HAFTA 30</p>
+                </div>
+                <div class="flex flex-wrap gap-2 border-b border-volcanic/10 pb-2 w-full md:w-auto">
+                    <button onclick="filterMenu('all', this)" class="menu-tab-btn active px-4 py-2 text-xs font-semibold tracking-widest uppercase border-b-2 border-fireOrange text-fireOrange">TÜMÜ</button>
+                    <button onclick="filterMenu('earth', this)" class="menu-tab-btn px-4 py-2 text-xs font-semibold tracking-widest uppercase border-b-2 border-transparent text-volcanic/60 hover:text-fireOrange">TOPRAK (SOĞUK)</button>
+                    <button onclick="filterMenu('fire', this)" class="menu-tab-btn px-4 py-2 text-xs font-semibold tracking-widest uppercase border-b-2 border-transparent text-volcanic/60 hover:text-fireOrange">ATEŞ (SICAK)</button>
+                    <button onclick="filterMenu('sweet', this)" class="menu-tab-btn px-4 py-2 text-xs font-semibold tracking-widest uppercase border-b-2 border-transparent text-volcanic/60 hover:text-fireOrange">KÜL (TATLI)</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-grid">
+
+                <!-- Tabak 1 -->
+                <div class="menu-item lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden group transition-all duration-300 hover:border-fireOrange hover:bg-limeWhite/70 flex flex-col justify-between" data-category="earth">
+                    <div class="relative overflow-hidden h-64 border-b border-volcanic/10">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" alt="[Obruk Peynirli Ham Bahçe]" class="w-full h-full object-cover contrast-110 group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-volcanic text-limeWhite px-3 py-1 text-[9px] font-mono tracking-widest uppercase border border-volcanic/20">Toprak Elementi</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-syne font-bold text-2xl text-volcanic mb-3">Obruk Peynirli Ham Bahçe</h3>
+                            <p class="text-sm md:text-base text-volcanic/80 leading-relaxed mb-6 font-medium">Karaman'ın derin obruklarında 9 ay olgunlaştırılmış koyun peyniri, yabani semizotu ve meşe tütsülü karakovan sızma balı ile sunulur.</p>
+                        </div>
+                        <div class="border-t border-volcanic/15 pt-4 mt-auto">
+                            <table class="w-full text-xs font-mono text-volcanic/70">
+                                <tr><td class="py-1 uppercase font-semibold">Menşei:</td><td class="py-1 text-right text-volcanic font-bold">Karaman, Divle Obruğu</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Pişirme / Teknik:</td><td class="py-1 text-right text-volcanic font-bold">Soğuk Meşe Tütsüleme</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Koordinat:</td><td class="py-1 text-right text-fireOrange font-bold">37.1471° N, 33.1524° E</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabak 2 -->
+                <div class="menu-item lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden group transition-all duration-300 hover:border-fireOrange hover:bg-limeWhite/70 flex flex-col justify-between" data-category="fire">
+                    <div class="relative overflow-hidden h-64 border-b border-volcanic/10">
+                        <img src="https://images.unsplash.com/photo-1514516345957-556ca7d90a29?auto=format&fit=crop&w=800&q=80" alt="[Meşe Ateşinde Ördek Göğsü]" class="w-full h-full object-cover contrast-110 group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-volcanic text-limeWhite px-3 py-1 text-[9px] font-mono tracking-widest uppercase border border-volcanic/20">Ateş Elementi</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-syne font-bold text-2xl text-volcanic mb-3">Ağır Ateşte Meşe Ördeği</h3>
+                            <p class="text-sm md:text-base text-volcanic/80 leading-relaxed mb-6 font-medium">Meşe ve zeytin odunu ateşinin döküm düzlüğünde 12 saat ağır ağır pişen yaban ördeği, vişneli ekşi sos ve dağ kekiği infüzyonu ile.</p>
+                        </div>
+                        <div class="border-t border-volcanic/15 pt-4 mt-auto">
+                            <table class="w-full text-xs font-mono text-volcanic/70">
+                                <tr><td class="py-1 uppercase font-semibold">Menşei:</td><td class="py-1 text-right text-volcanic font-bold">Kazdağları, Yaban Hayatı</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Pişirme / Teknik:</td><td class="py-1 text-right text-volcanic font-bold">12s Meşe Açık Ateş</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Koordinat:</td><td class="py-1 text-right text-fireOrange font-bold">39.7022° N, 26.8524° E</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabak 3 -->
+                <div class="menu-item lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden group transition-all duration-300 hover:border-fireOrange hover:bg-limeWhite/70 flex flex-col justify-between" data-category="fire">
+                    <div class="relative overflow-hidden h-64 border-b border-volcanic/10">
+                        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80" alt="[Ata Buğdayı Ve Dana Kaburga]" class="w-full h-full object-cover contrast-110 group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-volcanic text-limeWhite px-3 py-1 text-[9px] font-mono tracking-widest uppercase border border-volcanic/20">Ateş Elementi</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-syne font-bold text-2xl text-volcanic mb-3">Karakılçık Dana Kaburga</h3>
+                            <p class="text-sm md:text-base text-volcanic/80 leading-relaxed mb-6 font-medium">Taş değirmenlerde çekilen Siyez ve Karakılçık buğdayı keşkek yatağında, fırınlanmış kil kaplarda toprağın altında 8 saat dinlendirilen dana kaburga.</p>
+                        </div>
+                        <div class="border-t border-volcanic/15 pt-4 mt-auto">
+                            <table class="w-full text-xs font-mono text-volcanic/70">
+                                <tr><td class="py-1 uppercase font-semibold">Menşei:</td><td class="py-1 text-right text-volcanic font-bold">Muğla, Yerli Mera Besisi</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Pişirme / Teknik:</td><td class="py-1 text-right text-volcanic font-bold">Kil Kapta Toprak Altı Pişirme</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Koordinat:</td><td class="py-1 text-right text-fireOrange font-bold">37.2153° N, 28.3636° E</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabak 4 -->
+                <div class="menu-item lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden group transition-all duration-300 hover:border-fireOrange hover:bg-limeWhite/70 flex flex-col justify-between" data-category="earth">
+                    <div class="relative overflow-hidden h-64 border-b border-volcanic/10">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" alt="[Fırınlanmış Kök Pancar]" class="w-full h-full object-cover contrast-110 group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-volcanic text-limeWhite px-3 py-1 text-[9px] font-mono tracking-widest uppercase border border-volcanic/20">Toprak Elementi</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-syne font-bold text-2xl text-volcanic mb-3">Odun Külünde Kök Pancar</h3>
+                            <p class="text-sm md:text-base text-volcanic/80 leading-relaxed mb-6 font-medium">Doğrudan odun külü yatağında, felsefemize sadık kalınarak pişirilmiş kök pancarlar, keçi yoğurdu köpüğü, sızma zeytinyağı ve taze nane esansı.</p>
+                        </div>
+                        <div class="border-t border-volcanic/15 pt-4 mt-auto">
+                            <table class="w-full text-xs font-mono text-volcanic/70">
+                                <tr><td class="py-1 uppercase font-semibold">Menşei:</td><td class="py-1 text-right text-volcanic font-bold">Ege Bölgesi, Yerel Tarım</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Pişirme / Teknik:</td><td class="py-1 text-right text-volcanic font-bold">Meşe Odun Külünde Közleme</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Koordinat:</td><td class="py-1 text-right text-fireOrange font-bold">38.4237° N, 27.1428° E</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabak 5 -->
+                <div class="menu-item lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden group transition-all duration-300 hover:border-fireOrange hover:bg-limeWhite/70 flex flex-col justify-between" data-category="sweet">
+                    <div class="relative overflow-hidden h-64 border-b border-volcanic/10">
+                        <img src="https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=800&q=80" alt="[Kül İnciri Tatlısı]" class="w-full h-full object-cover contrast-110 group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-volcanic text-limeWhite px-3 py-1 text-[9px] font-mono tracking-widest uppercase border border-volcanic/20">Kül Elementi</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-syne font-bold text-2xl text-volcanic mb-3">Tütsülü Aydın Kül İnciri</h3>
+                            <p class="text-sm md:text-base text-volcanic/80 leading-relaxed mb-6 font-medium">Hafifçe meşe dumanı ile tütsülenmiş kuru Aydın incirleri, manda kaymağı mus, karamelize kül çıtırları ve yabani dağ nanesi yağmuru.</p>
+                        </div>
+                        <div class="border-t border-volcanic/15 pt-4 mt-auto">
+                            <table class="w-full text-xs font-mono text-volcanic/70">
+                                <tr><td class="py-1 uppercase font-semibold">Menşei:</td><td class="py-1 text-right text-volcanic font-bold">Aydın, Coğrafi İşaretli</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Pişirme / Teknik:</td><td class="py-1 text-right text-volcanic font-bold">Kül Çıtırı ve Dumanlama</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Koordinat:</td><td class="py-1 text-right text-fireOrange font-bold">37.8380° N, 27.8512° E</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabak 6 -->
+                <div class="menu-item lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden group transition-all duration-300 hover:border-fireOrange hover:bg-limeWhite/70 flex flex-col justify-between" data-category="sweet">
+                    <div class="relative overflow-hidden h-64 border-b border-volcanic/10">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80" alt="[Közlenmiş Armut Milföy]" class="w-full h-full object-cover contrast-110 group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-volcanic text-limeWhite px-3 py-1 text-[9px] font-mono tracking-widest uppercase border border-volcanic/20">Kül Elementi</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-syne font-bold text-2xl text-volcanic mb-3">Ateşlenmiş Ankara Armudu</h3>
+                            <p class="text-sm md:text-base text-volcanic/80 leading-relaxed mb-6 font-medium">Şarap sosu ve karanfil ile taş fırında hafifçe közlenmiş meşhur deveci armudu, ham çıtır katlar ve el yapımı vanilya esanslı dondurma.</p>
+                        </div>
+                        <div class="border-t border-volcanic/15 pt-4 mt-auto">
+                            <table class="w-full text-xs font-mono text-volcanic/70">
+                                <tr><td class="py-1 uppercase font-semibold">Menşei:</td><td class="py-1 text-right text-volcanic font-bold">Ankara, Deveci Armutları</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Pişirme / Teknik:</td><td class="py-1 text-right text-volcanic font-bold">Taş Fırında Karamelizasyon</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Koordinat:</td><td class="py-1 text-right text-fireOrange font-bold">39.9334° N, 32.8597° E</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabak 7 (YENİ) -->
+                <div class="menu-item lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden group transition-all duration-300 hover:border-fireOrange hover:bg-limeWhite/70 flex flex-col justify-between" data-category="earth">
+                    <div class="relative overflow-hidden h-64 border-b border-volcanic/10">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="[Yayla Otlarıyla Süzme Yoğurt]" class="w-full h-full object-cover contrast-110 group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-volcanic text-limeWhite px-3 py-1 text-[9px] font-mono tracking-widest uppercase border border-volcanic/20">Toprak Elementi</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-syne font-bold text-2xl text-volcanic mb-3">Yayla Otlarıyla Süzme Yoğurt</h3>
+                            <p class="text-sm md:text-base text-volcanic/80 leading-relaxed mb-6 font-medium">Kastamonu yaylalarından toplanan yabani otlarla harmanlanmış üç günlük süzme keçi yoğurdu, kavrulmuş ceviz ve karakovan balı damlaları ile.</p>
+                        </div>
+                        <div class="border-t border-volcanic/15 pt-4 mt-auto">
+                            <table class="w-full text-xs font-mono text-volcanic/70">
+                                <tr><td class="py-1 uppercase font-semibold">Menşei:</td><td class="py-1 text-right text-volcanic font-bold">Kastamonu, Yayla Toplayıcılığı</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Pişirme / Teknik:</td><td class="py-1 text-right text-volcanic font-bold">72s Bez Süzmesi</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Koordinat:</td><td class="py-1 text-right text-fireOrange font-bold">41.3887° N, 33.7827° E</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabak 8 (YENİ) -->
+                <div class="menu-item lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden group transition-all duration-300 hover:border-fireOrange hover:bg-limeWhite/70 flex flex-col justify-between" data-category="fire">
+                    <div class="relative overflow-hidden h-64 border-b border-volcanic/10">
+                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80" alt="[Odun Ateşinde Bütün Levrek]" class="w-full h-full object-cover contrast-110 group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-volcanic text-limeWhite px-3 py-1 text-[9px] font-mono tracking-widest uppercase border border-volcanic/20">Ateş Elementi</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-syne font-bold text-2xl text-volcanic mb-3">Odun Ateşinde Bütün Levrek</h3>
+                            <p class="text-sm md:text-base text-volcanic/80 leading-relaxed mb-6 font-medium">Ege kıyılarından günlük gelen levrek, defne yaprakları ve deniz tuzu kabuğunda zeytin odunu ateşinde bütün pişirilir; limon otu yağıyla servis edilir.</p>
+                        </div>
+                        <div class="border-t border-volcanic/15 pt-4 mt-auto">
+                            <table class="w-full text-xs font-mono text-volcanic/70">
+                                <tr><td class="py-1 uppercase font-semibold">Menşei:</td><td class="py-1 text-right text-volcanic font-bold">Foça, Günlük Ege Balıkçılığı</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Pişirme / Teknik:</td><td class="py-1 text-right text-volcanic font-bold">Tuz Kabuğunda Zeytin Ateşi</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Koordinat:</td><td class="py-1 text-right text-fireOrange font-bold">38.6702° N, 26.7538° E</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabak 9 (YENİ) -->
+                <div class="menu-item lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden group transition-all duration-300 hover:border-fireOrange hover:bg-limeWhite/70 flex flex-col justify-between" data-category="fire">
+                    <div class="relative overflow-hidden h-64 border-b border-volcanic/10">
+                        <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?auto=format&fit=crop&w=800&q=80" alt="[Isparta Gülü Marineli Kuzu Pirzola]" class="w-full h-full object-cover contrast-110 group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-volcanic text-limeWhite px-3 py-1 text-[9px] font-mono tracking-widest uppercase border border-volcanic/20">Ateş Elementi</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-syne font-bold text-2xl text-volcanic mb-3">Isparta Gülü Marineli Kuzu Pirzola</h3>
+                            <p class="text-sm md:text-base text-volcanic/80 leading-relaxed mb-6 font-medium">Isparta gülü ve dağ kekiğiyle 24 saat marine edilmiş kuzu pirzola, közlenmiş patlıcan püresi ve nar ekşili közlenmiş biber ile.</p>
+                        </div>
+                        <div class="border-t border-volcanic/15 pt-4 mt-auto">
+                            <table class="w-full text-xs font-mono text-volcanic/70">
+                                <tr><td class="py-1 uppercase font-semibold">Menşei:</td><td class="py-1 text-right text-volcanic font-bold">Isparta, Otlak Besisi</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Pişirme / Teknik:</td><td class="py-1 text-right text-volcanic font-bold">Meşe Izgarasında Hızlı Ateş</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Koordinat:</td><td class="py-1 text-right text-fireOrange font-bold">37.7648° N, 30.5566° E</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabak 10 (YENİ) -->
+                <div class="menu-item lift-hover border border-volcanic/10 bg-limeWhite/40 overflow-hidden group transition-all duration-300 hover:border-fireOrange hover:bg-limeWhite/70 flex flex-col justify-between" data-category="sweet">
+                    <div class="relative overflow-hidden h-64 border-b border-volcanic/10">
+                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80" alt="[Kül Çikolatası ve Zeytinyağlı Dondurma]" class="w-full h-full object-cover contrast-110 group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-volcanic text-limeWhite px-3 py-1 text-[9px] font-mono tracking-widest uppercase border border-volcanic/20">Kül Elementi</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-syne font-bold text-2xl text-volcanic mb-3">Kül Çikolatası ve Zeytinyağlı Dondurma</h3>
+                            <p class="text-sm md:text-base text-volcanic/80 leading-relaxed mb-6 font-medium">%70 bitter çikolatadan yapılan, yenilebilir odun külü ile kaplanmış tablet, soğuk sıkım erken hasat zeytinyağı dondurması ve deniz tuzu ile.</p>
+                        </div>
+                        <div class="border-t border-volcanic/15 pt-4 mt-auto">
+                            <table class="w-full text-xs font-mono text-volcanic/70">
+                                <tr><td class="py-1 uppercase font-semibold">Menşei:</td><td class="py-1 text-right text-volcanic font-bold">Edremit Körfezi, Erken Hasat</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Pişirme / Teknik:</td><td class="py-1 text-right text-volcanic font-bold">Kül Kaplama ve Soğuk Dondurma</td></tr>
+                                <tr><td class="py-1 uppercase font-semibold">Koordinat:</td><td class="py-1 text-right text-fireOrange font-bold">39.5670° N, 26.8000° E</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- İNTERAKTİF MENÜ GRID END -->
+
+    <!-- İÇECEK EŞLEŞTİRME START -->
+    <section class="py-24 md:py-36 bg-volcanic text-limeWhite">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 max-w-2xl">
+                <div class="inline-flex items-center space-x-2 text-fireOrange mb-4 tracking-[0.3em] uppercase text-xs font-bold">
+                    <span class="w-8 h-[2px] bg-fireOrange"></span>
+                    <span>SIVI TERROIR</span>
+                </div>
+                <h2 class="font-syne font-bold text-3xl md:text-5xl">Şarap ve İçecek Eşleştirmesi.</h2>
+                <p class="text-limeWhite/70 mt-4 font-light leading-relaxed">
+                    Ateşin dumanlı karakterini dengeleyen, çoğunlukla Anadolu bağlarından gelen doğal ve az müdahaleli
+                    şaraplar seçtik. Alkolsüz alternatiflerimiz de aynı terroir hassasiyetiyle hazırlanır.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="border border-limeWhite/10 p-8 hover:border-fireOrange transition-all duration-300">
+                    <i data-lucide="grape" class="w-8 h-8 text-fireOrange mb-4"></i>
+                    <h3 class="font-syne font-bold text-xl mb-2">Toprak Eşleşmesi</h3>
+                    <p class="text-sm text-limeWhite/70 leading-relaxed mb-4">Soğuk mezeler ve peynirler için Kalecik Karası bazlı doğal roze şaraplar ve az köpüklü doğal şaraplar.</p>
+                    <span class="text-[10px] font-mono tracking-widest text-fireOrange">ÖNERİLEN: DOĞAL ROZE, EGE BEYAZI</span>
+                </div>
+                <div class="border border-limeWhite/10 p-8 hover:border-fireOrange transition-all duration-300">
+                    <i data-lucide="flame" class="w-8 h-8 text-fireOrange mb-4"></i>
+                    <h3 class="font-syne font-bold text-xl mb-2">Ateş Eşleşmesi</h3>
+                    <p class="text-sm text-limeWhite/70 leading-relaxed mb-4">Dumanlı, ağır ateşte pişen etler için tanenli ve gövdeli Öküzgözü ile Boğazkere harmanları öneriyoruz.</p>
+                    <span class="text-[10px] font-mono tracking-widest text-fireOrange">ÖNERİLEN: ANADOLU KIRMIZISI</span>
+                </div>
+                <div class="border border-limeWhite/10 p-8 hover:border-fireOrange transition-all duration-300">
+                    <i data-lucide="sparkles" class="w-8 h-8 text-fireOrange mb-4"></i>
+                    <h3 class="font-syne font-bold text-xl mb-2">Kül Eşleşmesi</h3>
+                    <p class="text-sm text-limeWhite/70 leading-relaxed mb-4">Tatlılarımız için tatlandırılmış geç hasat şaraplar veya meşe tütsülü bitki çayı ikramımız eşlik eder.</p>
+                    <span class="text-[10px] font-mono tracking-widest text-fireOrange">ÖNERİLEN: GEÇ HASAT, TÜTSÜ ÇAYI</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- İÇECEK EŞLEŞTİRME END -->
+
+    <!-- ŞEF MASASI START -->
+    <section class="py-24 md:py-36 bg-champagne border-b border-volcanic/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 relative overflow-hidden h-[28rem]">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="[Hearthside Şef Masası]" class="w-full h-full object-cover contrast-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-volcanic/50 to-transparent"></div>
+            </div>
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center space-x-2 text-fireOrange tracking-[0.3em] uppercase text-xs font-bold">
+                    <span class="w-8 h-[2px] bg-fireOrange"></span>
+                    <span>HEARTHSIDE DENEYİMİ</span>
+                </div>
+                <h2 class="font-syne font-bold text-3xl md:text-5xl text-volcanic leading-tight">Şef Masası: Ateşin Tam Karşısında.</h2>
+                <p class="text-volcanic/80 leading-relaxed font-light text-lg">
+                    Açık ateş ocağının hemen karşısında konumlanan altı kişilik özel masamızda, şeflerimizin
+                    tabakları nasıl kurduğunu izleyerek 8 parçalık bir tadım menüsü deneyimlersiniz. Her tabak,
+                    şefimiz tarafından masanızda anlatılır.
+                </p>
+                <ul class="space-y-3 text-sm text-volcanic/75">
+                    <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-fireOrange shrink-0"></i> 8 parçalık mikro-mevsimsel tadım menüsü</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-fireOrange shrink-0"></i> Şef eşliğinde malzeme ve teknik anlatımı</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-fireOrange shrink-0"></i> İsteğe bağlı şarap eşleştirme seçeneği</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-fireOrange shrink-0"></i> Yalnızca 6 kişilik, günde tek oturum</li>
+                </ul>
+                <a href="rezervasyon.html" class="inline-flex items-center gap-2 px-8 py-4 bg-fireOrange text-limeWhite text-xs font-semibold tracking-widest uppercase hover:bg-volcanic transition-all duration-300">
+                    <span>Şef Masasına Rezervasyon</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- ŞEF MASASI END -->
+
+    <!-- MEVSİMSEL TAKVİM START -->
+    <section class="py-24 md:py-32 bg-volcanic text-limeWhite">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 max-w-2xl">
+                <div class="inline-flex items-center space-x-2 text-fireOrange mb-4 tracking-[0.3em] uppercase text-xs font-bold">
+                    <span class="w-8 h-[2px] bg-fireOrange"></span>
+                    <span>MİKRO-MEVSİM TAKVİMİ</span>
+                </div>
+                <h2 class="font-syne font-bold text-3xl md:text-5xl">Menü Yılın Ritmini İzler.</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="border border-limeWhite/10 p-6 hover:border-fireOrange transition-all">
+                    <span class="text-fireOrange font-mono text-xs tracking-widest">İLKBAHAR</span>
+                    <h4 class="font-syne font-bold text-lg mt-2 mb-2">Filiz Dönemi</h4>
+                    <p class="text-xs text-limeWhite/60 leading-relaxed">Taze yeşillikler, yabani otlar ve genç sebzeler ön plana çıkar.</p>
+                </div>
+                <div class="border border-limeWhite/10 p-6 hover:border-fireOrange transition-all">
+                    <span class="text-fireOrange font-mono text-xs tracking-widest">YAZ</span>
+                    <h4 class="font-syne font-bold text-lg mt-2 mb-2">Bolluk Dönemi</h4>
+                    <p class="text-xs text-limeWhite/60 leading-relaxed">Ege sebzeleri, deniz ürünleri ve hafif dumanlı tabaklar öne çıkar.</p>
+                </div>
+                <div class="border border-limeWhite/10 p-6 hover:border-fireOrange transition-all">
+                    <span class="text-fireOrange font-mono text-xs tracking-widest">SONBAHAR</span>
+                    <h4 class="font-syne font-bold text-lg mt-2 mb-2">Hasat Dönemi</h4>
+                    <p class="text-xs text-limeWhite/60 leading-relaxed">Kök sebzeler, mantarlar ve ağır ateşte pişen etler menüye girer.</p>
+                </div>
+                <div class="border border-limeWhite/10 p-6 hover:border-fireOrange transition-all">
+                    <span class="text-fireOrange font-mono text-xs tracking-widest">KIŞ</span>
+                    <h4 class="font-syne font-bold text-lg mt-2 mb-2">Tütsü Dönemi</h4>
+                    <p class="text-xs text-limeWhite/60 leading-relaxed">Uzun pişirme süreleri, tütsülenmiş malzemeler ve kalın soslar hakimdir.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- MEVSİMSEL TAKVİM END -->
+
+    <!-- CTA START -->
+    <section class="py-20 bg-champagne">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h3 class="font-syne font-bold text-2xl md:text-3xl text-volcanic mb-6">Bu haftanın menüsünü deneyimlemeye hazır mısınız?</h3>
+            <a href="rezervasyon.html" class="inline-flex items-center gap-2 px-8 py-4 bg-fireOrange text-limeWhite text-xs font-semibold tracking-widest uppercase hover:bg-volcanic transition-all duration-300">
+                <span>Rezervasyon Yapın</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </section>
+    <!-- CTA END -->
+
+
+    <!-- FOOTER START -->
+    <footer class="bg-volcanic text-limeWhite border-t border-limeWhite/10 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+
+                <!-- Logo ve Genel Bilgi -->
+                <div class="md:col-span-2 space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="relative w-10 h-10 flex items-center justify-center">
+                            <img src="logo.png" alt="Kül Logo" class="w-10 h-10 object-contain filter brightness-0 invert" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-10 h-10 flex items-center justify-center relative">
+                                <svg class="w-8 h-8 text-limeWhite" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon points="15,25 85,25 50,85" stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="miter"/>
+                                    <line x1="10" y1="65" x2="90" y2="65" stroke="currentColor" stroke-width="4" />
+                                    <path d="M50,25 C45,15 48,5 55,0 C51,8 57,15 54,25 C58,23 60,18 63,15 C61,21 59,25 50,25 Z" fill="#E0533C"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-syne font-bold text-lg leading-none tracking-widest text-limeWhite">KÜL</span>
+                            <span class="text-[10px] uppercase tracking-[0.3em] text-fireOrange font-semibold">Terroir</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-limeWhite/70 max-w-sm font-light leading-relaxed">
+                        Toprağın elementel hafızasını, geçmişin bilgeliğini ve odun ateşinin zanaatını birleştirerek her tabakta yeni bir medeniyet hikayesi fısıldıyoruz.
+                    </p>
+                    <div class="flex items-center space-x-2 text-[10px] font-mono tracking-widest text-limeWhite/50">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-fireOrange"></i>
+                        <span>SALI — PAZAR: 18:00 – 00:00</span>
+                    </div>
+                </div>
+
+                <!-- Kurumsal Hızlı Linkler -->
+                <div class="space-y-4">
+                    <h4 class="font-syne font-bold text-xs tracking-widest uppercase text-fireOrange">KÜL AKADEMİ</h4>
+                    <ul class="space-y-2 text-xs text-limeWhite/70 font-mono tracking-widest">
+                        <li><a href="felsefe.html" class="hover:text-fireOrange transition-colors">FELSEFEMİZ</a></li>
+                        <li><a href="hikayemiz.html" class="hover:text-fireOrange transition-colors">KÖKENLERİMİZ</a></li>
+                        <li><a href="menu.html" class="hover:text-fireOrange transition-colors">YAŞAYAN MENÜ</a></li>
+                        <li><a href="atmosfer.html" class="hover:text-fireOrange transition-colors">ATMOSFER</a></li>
+                        <li><a href="akademi.html" class="hover:text-fireOrange transition-colors">ATÖLYELER</a></li>
+                        <li><a href="gunluk.html" class="hover:text-fireOrange transition-colors">TERROIR GÜNLÜĞÜ</a></li>
+                        <li><a href="rezervasyon.html" class="hover:text-fireOrange transition-colors">REZERVASYON</a></li>
+                    </ul>
+                </div>
+
+                <!-- İletişim / Sosyal Kanallar -->
+                <div class="space-y-4">
+                    <h4 class="font-syne font-bold text-xs tracking-widest uppercase text-fireOrange">İLETİŞİM</h4>
+                    <p class="text-xs text-limeWhite/70 leading-relaxed">
+                        Beşiktaş Lokasyonu, Akmerkez Plaza, İstanbul
+                    </p>
+                    <div class="flex space-x-4 pt-2">
+                        <a href="https://instagram.com/kulterroir" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-limeWhite/20 flex items-center justify-center hover:border-fireOrange hover:text-fireOrange hover:bg-fireOrange/10 transition-all duration-300" title="Instagram">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                            </svg>
+                        </a>
+                        <a href="https://facebook.com/kulterroir" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-limeWhite/20 flex items-center justify-center hover:border-fireOrange hover:text-fireOrange hover:bg-fireOrange/10 transition-all duration-300" title="Facebook">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="https://x.com/kulterroir" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-limeWhite/20 flex items-center justify-center hover:border-fireOrange hover:text-fireOrange hover:bg-fireOrange/10 transition-all duration-300" title="X (Twitter)">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Alt Bar -->
+            <div class="border-t border-limeWhite/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-mono tracking-widest text-limeWhite/40">
+                <p>© 2026 KÜL TERROIR GASTRONOMY. TÜM HAKLARI SAKLIDIR.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-fireOrange transition-colors">KİŞİSEL VERİLERİN KORUNMASI</a>
+                    <a href="#" class="hover:text-fireOrange transition-colors">ÇEREZ POLİTİKASI</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- FOOTER END -->
+
+    <!-- Ortak JavaScript Dosyası -->
+    <script src="script.js"></script>
+
+</body>
+</html>

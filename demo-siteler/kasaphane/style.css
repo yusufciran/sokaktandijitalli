@@ -1,0 +1,95 @@
+/* Kasaphane Bursa - Ortak Stil Dosyası */
+
+body {
+    font-family: 'Work Sans', sans-serif;
+    background-color: #F5EFE2;
+    color: #241E1B;
+}
+h1, h2, h3, .font-serif {
+    font-family: 'Fraunces', serif;
+}
+.font-mono-tag {
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Kaydırma çubuğu */
+::-webkit-scrollbar { width: 9px; height: 7px; }
+::-webkit-scrollbar-track { background: #ECE2CE; }
+::-webkit-scrollbar-thumb { background: #6E1F24; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #A9793D; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Sayfa giriş animasyonu */
+.page-fade-in { animation: khFadeIn 0.7s ease both; }
+@keyframes khFadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Aktif menü linki */
+.nav-active { color: #6E1F24 !important; }
+.nav-active span.nav-underline { width: 100% !important; }
+
+/* ===== İMZA UNSURU 1: Kalite Mühürü (damga) ===== */
+.kh-stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    position: relative;
+    transform: rotate(-8deg);
+}
+.kh-stamp::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed currentColor;
+    border-radius: 50%;
+    opacity: .55;
+}
+.kh-stamp-text {
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: .12em;
+}
+
+/* ===== İMZA UNSURU 2: Kasap Fiyat Etiketi kartı ===== */
+.price-tag {
+    position: relative;
+    background: #F5EFE2;
+    border: 1.5px solid rgba(36,30,27,0.14);
+    border-radius: 4px;
+}
+.price-tag .tag-hole {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 2px solid rgba(36,30,27,.3);
+    background: #ECE2CE;
+    margin: 0 auto;
+    position: relative;
+    top: -7px;
+}
+.price-tag .tag-string {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 14px;
+    background-image: linear-gradient(rgba(36,30,27,.35) 60%, transparent 0%);
+    background-size: 1px 6px;
+    background-repeat: repeat-y;
+}
+
+/* Et damarlanması (marbling) deseni - dekoratif arkaplan */
+.kh-marbling { color: #6E1F24; }
+
+/* Mobil menü geçişi */
+.mobile-menu-enter { transform: translateX(0) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
