@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Işıklı Tabela Seçim Rehberi: Kutu Harf mi, Neon LED mi? | Sokaktan Dijitale</title>
+<meta content="İşletmenizin cephesine en uygun ışıklı tabela türünü seçmek için malzeme, aydınlatma, dayanıklılık ve görünürlük açısından karşılaştırmalı rehber." name="description"/>
+<link href="{{ settings.site_url }}/blog/isikli-tabela-secim-rehberi" rel="canonical"/>
+<meta content="index, follow" name="robots"/>
+<meta content="Sokaktan Dijitale" name="author"/>
+<meta content="#1C1C1C" name="theme-color"/>
+<!-- Open Graph -->
+<meta content="website" property="og:type"/>
+<meta content="tr_TR" property="og:locale"/>
+<meta content="Sokaktan Dijitale" property="og:site_name"/>
+<meta content="Işıklı Tabela Seçim Rehberi: Kutu Harf mi, Neon LED mi? | Sokaktan Dijitale" property="og:title"/>
+<meta content="İşletmenizin cephesine en uygun ışıklı tabela türünü seçmek için malzeme, aydınlatma, dayanıklılık ve görünürlük açısından karşılaştırmalı rehber." property="og:description"/>
+<meta content="{{ settings.site_url }}/blog/isikli-tabela-secim-rehberi" property="og:url"/>
+<meta content="{{ url_for('static', filename='images/og-image.png', _external=True) }}?v={{ asset_version('images/og-image.png') }}" property="og:image"/>
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Işıklı Tabela Seçim Rehberi: Kutu Harf mi, Neon LED mi? | Sokaktan Dijitale" name="twitter:title"/>
+<meta content="İşletmenizin cephesine en uygun ışıklı tabela türünü seçmek için malzeme, aydınlatma, dayanıklılık ve görünürlük açısından karşılaştırmalı rehber." name="twitter:description"/>
+<meta content="{{ url_for('static', filename='images/og-image.png', _external=True) }}?v={{ asset_version('images/og-image.png') }}" name="twitter:image"/>
+<!-- Favicon -->
+<link href="/static/uploads/favicon-Favicon-b86fcb60.svg" rel="icon" type="image/svg+xml"/>
+<!-- Tailwind CSS: yerel, purge/minify edilmiş üretim CSS'i (CDN kaldırıldı) -->
+<link href="{{ url_for('static', filename='css/main.min.css') }}" rel="stylesheet"/>
+<!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Lucide Icons: defer ile render-blocking engellendi -->
+<script defer="" src="https://unpkg.com/lucide@{{ settings.lucide_version }}"></script>
+<!-- Özel stiller -->
+<link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Anasayfa", "item": "{{ settings.site_url }}/" },
+            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "{{ settings.site_url }}/blog" },
+            { "@type": "ListItem", "position": 3, "name": "Işıklı Tabela Seçerken Nelere Dikkat Etmeli? Kutu Harf mi, Neon LED mi?", "item": "{{ settings.site_url }}/blog/isikli-tabela-secim-rehberi" }
+          ]
+        },
+        {
+          "@type": "Article",
+          "headline": "Işıklı Tabela Seçerken Nelere Dikkat Etmeli? Kutu Harf mi, Neon LED mi?",
+          "description": "İşletmenizin cephesine en uygun ışıklı tabela türünü seçmek için malzeme, aydınlatma, dayanıklılık ve görünürlük açısından karşılaştırmalı rehber.",
+          "author": { "@type": "Organization", "name": "Sokaktan Dijitale" },
+          "publisher": { "@type": "Organization", "name": "Sokaktan Dijitale" },
+          "datePublished": "2026-07-21",
+          "dateModified": "2026-07-21",
+          "mainEntityOfPage": "{{ settings.site_url }}/blog/isikli-tabela-secim-rehberi",
+          "inLanguage": "tr-TR"
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-rust selection:text-white overflow-x-hidden">
+<!-- İnce doku katmanı: premium/editoryal his katar, tıklamaları engellemez -->
+<div class="grain-overlay"></div>
+<!-- BİLDİRİM KUTUSU -->
+<div class="fixed bottom-6 right-6 z-[100] transform translate-y-24 opacity-0 transition-all duration-500 pointer-events-none" id="notification">
+<div class="bg-brand-charcoal text-brand-cream px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 border border-brand-rust/30">
+<div class="w-10 h-10 bg-brand-rust/20 rounded-full flex items-center justify-center shrink-0">
+<i class="w-5 h-5 text-brand-rust animate-bounce" data-lucide="bell"></i>
+</div>
+<div>
+<p class="text-xs font-bold text-brand-rust uppercase tracking-wider mb-0.5" id="notification-title" role="status">Bildirim</p>
+<p class="text-sm font-medium" id="notification-text"></p>
+</div>
+</div>
+</div>
+<!-- PORTFOLYO GÖRSEL POP-UP (KARTVİZİT & TABELA) -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8" id="media-modal">
+<div class="absolute inset-0 bg-brand-charcoal/90 backdrop-blur-sm" onclick="closeMediaModal()"></div>
+<div class="modal-panel relative z-10 w-full max-w-3xl bg-white rounded-[2rem] overflow-hidden shadow-2xl">
+<button aria-label="Kapat" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-brand-charcoal/70 hover:bg-brand-rust text-white flex items-center justify-center transition-colors hover:rotate-90 duration-300" onclick="closeMediaModal()">
+<i class="w-5 h-5" data-lucide="x"></i>
+</button>
+<div class="w-full max-h-[70vh] overflow-hidden img-loader">
+<img alt="" class="w-full h-full object-contain" id="media-modal-img" onload="this.classList.add('img-loaded'); this.parentElement.classList.add('img-ready')" src=""/>
+</div>
+<div class="p-6 sm:p-8 flex items-center justify-between gap-4 flex-wrap">
+<div>
+<span class="text-brand-rust text-[10px] font-extrabold uppercase tracking-widest" id="media-modal-tag"></span>
+<p class="text-xl sm:text-2xl font-extrabold text-brand-charcoal mt-1" id="media-modal-title"></p>
+</div>
+<a class="btn-shine bg-brand-rust hover:bg-brand-charcoal text-white text-xs font-extrabold uppercase tracking-widest py-3 px-6 rounded-xl transition-all duration-300 flex items-center gap-2 shrink-0" href="/bursa-iletisim" onclick="closeMediaModal();">
+                    Benzerini İsteyin
+                    <i class="w-4 h-4" data-lucide="arrow-right"></i>
+</a>
+</div>
+</div>
+</div>
+<!-- FLOATING WHATSAPP BUTTON -->
+<a aria-label="WhatsApp'tan ulaşın" class="fixed bottom-6 left-6 z-[90] bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300 hover:shadow-[#25D366]/50 group" href="https://wa.me/{{ settings.whatsapp }}" rel="noopener" target="_blank">
+<span class="absolute inset-0 rounded-full bg-[#25D366] opacity-60 animate-ping-slow"></span>
+<svg aria-hidden="true" class="w-7 h-7 relative z-10" fill="currentColor" viewbox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"></path></svg>
+<span class="absolute left-16 bg-white text-brand-charcoal text-xs font-bold px-3 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg pointer-events-none">Bize WhatsApp'tan Ulaşın</span>
+</a>
+<!-- HEADER / NAV -->
+<header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 px-4 sm:px-8 lg:px-16" id="main-header">
+<div class="max-w-[90rem] mx-auto glass-nav rounded-2xl px-6 py-4 flex items-center justify-between shadow-sm transition-all" id="nav-container">
+<!-- Logo -->
+<a class="flex items-center gap-2 group cursor-pointer z-50" href="/"><span class="flex items-center gap-2 hidden" data-role="logo-text">
+<div class="w-10 h-10 bg-brand-charcoal rounded-xl flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
+<span class="text-brand-cream font-serif italic text-xl font-bold">SD</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-extrabold tracking-tight text-brand-charcoal leading-none">Sokaktan <span class="text-brand-rust">Dijitale</span></span>
+<span class="text-[10px] uppercase tracking-widest font-bold text-brand-muted mt-0.5">Yaratıcı Ajans</span>
+</div>
+</span><img alt="Sokaktan Dijitale Logo" class="h-14 w-auto object-contain" data-role="logo-img" src="/static/uploads/logo-Logo-a4514335.svg"/></a>
+<!-- Desktop Nav -->
+<nav aria-label="Ana menü" class="hidden lg:flex items-center gap-7 text-sm font-bold tracking-wide text-brand-charcoal">
+<a class="nav-link hover:text-brand-rust transition-colors duration-200" data-nav="home" href="/">Ana Sayfa</a>
+<a class="nav-link hover:text-brand-rust transition-colors duration-200" data-nav="about" href="/hakkimizda-bursa">Kurumsal</a>
+<div class="dropdown-wrapper">
+<button class="nav-link hover:text-brand-rust transition-colors duration-200 flex items-center gap-1.5" data-nav="services">
+                        Hizmetler &amp; Projeler
+                        <i class="w-3.5 h-3.5 dropdown-chevron" data-lucide="chevron-down"></i>
+</button>
+<div class="dropdown-panel bg-white rounded-2xl shadow-2xl border border-brand-charcoal/5 p-3 w-64">
+<a class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-sand/60 transition-colors text-sm" href="/web-tasarim-tabela">
+<i class="w-4 h-4 text-brand-rust" data-lucide="layers"></i> Tüm Hizmetlerimiz
+                        </a>
+<a class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-sand/60 transition-colors text-sm" href="/portfolyo-ornekleri">
+<i class="w-4 h-4 text-brand-rust" data-lucide="images"></i> Portfolyo
+                        </a>
+<a class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-brand-sand/60 transition-colors text-sm" href="/web-tasarim-fiyatlari">
+<i class="w-4 h-4 text-brand-rust" data-lucide="tag"></i> Paketler &amp; Fiyatlar
+                        </a>
+</div>
+</div>
+<a aria-current="page" class="nav-link hover:text-brand-rust transition-colors duration-200 active-nav" data-nav="blog" href="/blog">Blog</a>
+<a class="nav-link hover:text-brand-rust transition-colors duration-200" data-nav="contact" href="/bursa-iletisim">İletişim</a>
+</nav>
+<!-- CTA Button (Desktop) -->
+<div class="hidden lg:block z-50">
+<a class="btn-shine bg-brand-rust hover:bg-brand-charcoal text-white text-xs font-extrabold uppercase tracking-widest py-3.5 px-6 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-brand-rust/30 flex items-center gap-2 group" href="/bursa-iletisim">
+<i class="w-4 h-4 group-hover:animate-pulse" data-lucide="calendar"></i>
+                    Ücretsiz Keşif
+                </a>
+</div>
+<!-- Mobile Menu Button -->
+<button aria-label="Menüyü aç" class="lg:hidden text-brand-charcoal hover:text-brand-rust focus:outline-none z-50 bg-white/50 p-2 rounded-lg" id="mobile-menu-btn">
+<i class="w-6 h-6" data-lucide="menu"></i>
+</button>
+</div>
+<!-- Mobile Nav Menu (Full Screen Overlay, kaydirilabilir) -->
+<div class="fixed inset-0 bg-brand-charcoal/95 backdrop-blur-xl z-40 hidden opacity-0 transition-opacity duration-300 overflow-y-auto" id="mobile-menu">
+<div class="min-h-full w-full flex flex-col items-center justify-center py-24 px-6 relative">
+<button aria-label="Menüyü kapat" class="absolute top-6 right-6 text-white hover:text-brand-rust p-2 bg-white/10 rounded-full transition-colors" id="mobile-close-btn">
+<i class="w-7 h-7" data-lucide="x"></i>
+</button>
+<nav aria-label="Mobil menü" class="flex flex-col gap-1 text-center font-extrabold text-white w-full max-w-sm">
+<a class="mobile-link text-2xl py-3.5 hover:text-brand-rust transition-colors duration-300" data-nav="home" href="/">Ana Sayfa</a>
+<a class="mobile-link text-2xl py-3.5 border-t border-white/10 pt-4 hover:text-brand-rust transition-colors duration-300" data-nav="about" href="/hakkimizda-bursa">Kurumsal</a>
+<div class="border-t border-white/10 pt-1">
+<button class="w-full flex items-center justify-center gap-2 text-2xl py-3.5 hover:text-brand-rust transition-colors duration-300" onclick="toggleMobileSubmenu('hizmetler')">
+                            Hizmetler &amp; Projeler <i class="w-5 h-5 transition-transform duration-300" data-lucide="chevron-down" id="chevron-hizmetler"></i>
+</button>
+<div class="mobile-submenu" id="submenu-hizmetler">
+<a class="mobile-link block w-full text-lg font-bold text-white/70 py-2.5 hover:text-brand-rust transition-colors" data-nav="services" href="/web-tasarim-tabela">Tüm Hizmetlerimiz</a>
+<a class="mobile-link block w-full text-lg font-bold text-white/70 py-2.5 hover:text-brand-rust transition-colors" data-nav="portfolio" href="/portfolyo-ornekleri">Portfolyo</a>
+<a class="mobile-link block w-full text-lg font-bold text-white/70 py-2.5 hover:text-brand-rust transition-colors" data-nav="pricing" href="/web-tasarim-fiyatlari">Paketler &amp; Fiyatlar</a>
+</div>
+</div>
+<a aria-current="page" class="mobile-link text-2xl py-3.5 border-t border-white/10 pt-4 text-brand-rust hover:text-brand-rust transition-colors duration-300 active-nav" data-nav="blog" href="/blog">Blog</a>
+<a class="mobile-link text-2xl py-3.5 border-t border-white/10 mt-1 hover:text-brand-rust transition-colors duration-300" data-nav="contact" href="/bursa-iletisim">İletişim &amp; Teklif</a>
+</nav>
+<div class="w-full flex justify-center mt-10">
+<a class="ig-btn inline-flex items-center gap-3 bg-white/10 hover:bg-white/15 border border-white/15 pl-3 pr-6 py-3 rounded-full" href="{{ settings.instagram_url }}" rel="noopener" target="_blank">
+<span class="ig-gradient w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-lg">
+<svg class="w-5 h-5 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 3.3.15 4.8 1.7 5 5 .06 1.3.07 1.6.07 4.8s0 3.6-.07 4.9c-.15 3.3-1.7 4.8-5 5-1.3.06-1.6.07-4.9.07s-3.6 0-4.9-.07c-3.3-.15-4.8-1.7-5-5C2.07 15.6 2.06 15.3 2.06 12s0-3.6.07-4.9c.15-3.3 1.7-4.8 5-5C8.4 2.2 8.7 2.2 12 2.2zM12 0C8.7 0 8.3 0 7 .06 2.7.26.26 2.7.06 7 0 8.3 0 8.7 0 12s0 3.7.06 5c.2 4.3 2.64 6.74 6.94 6.94C8.3 24 8.7 24 12 24s3.7 0 5-.06c4.3-.2 6.74-2.64 6.94-6.94C24 15.7 24 15.3 24 12s0-3.7-.06-5c-.2-4.3-2.64-6.74-6.94-6.94C15.7 0 15.3 0 12 0zm0 5.8A6.2 6.2 0 1 0 12 18.2 6.2 6.2 0 0 0 12 5.8zm0 10.2A4 4 0 1 1 12 8a4 4 0 0 1 0 8zm6.4-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"></path></svg>
+</span>
+<span class="text-left">
+<span class="block text-sm font-extrabold text-white leading-tight">Instagram'da Takip Edin</span>
+<span class="block text-[11px] text-white/50 font-bold">@sokaktandijitale</span>
+</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<!-- ANA ICERIK -->
+<main class="w-full min-h-screen pt-32 pb-24 bg-brand-cream relative" id="page-blog-post">
+<article class="max-w-3xl mx-auto px-4 sm:px-8 lg:px-16">
+<nav aria-label="Breadcrumb" class="text-xs font-bold text-brand-muted uppercase tracking-widest mb-6">
+<a class="hover:text-brand-rust transition-colors" href="/">Anasayfa</a> <span aria-hidden="true">/</span> <a class="hover:text-brand-rust transition-colors" href="/blog">Blog</a> <span aria-hidden="true">/</span> <span aria-current="page">Tabela</span>
+</nav>
+<div class="flex items-center gap-3 mb-5">
+<span class="bg-brand-charcoal text-white text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full">Tabela</span>
+<span class="text-xs font-bold text-brand-muted uppercase tracking-widest">6 dk okuma</span>
+</div>
+<h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-brand-charcoal mb-4 leading-tight">Işıklı Tabela Seçerken Nelere Dikkat Etmeli? Kutu Harf mi, Neon LED mi?</h1>
+<p class="text-sm text-brand-muted font-semibold mb-12">Yayınlanma tarihi: 21 Temmuz 2026 · Sokaktan Dijitale Editör Ekibi</p>
+<div class="prose prose-lg max-w-none">
+<div class="mb-10"><h2 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal mb-4">Tabela Neden Bu Kadar Önemli?</h2><p class="text-brand-charcoal/85 leading-relaxed mb-4">Bir işletmenin cephesindeki tabela, markanın sokaktaki ilk temas noktasıdır. Özellikle akşam saatlerinde ışıklı bir tabela, görünürlüğü artırarak potansiyel müşterinin dikkatini çeker ve markayı akılda kalıcı hale getirir.</p><p class="text-brand-charcoal/85 leading-relaxed mb-4">Doğru tabela türünü seçmek; hem estetik hem de uzun vadeli bakım maliyeti açısından belirleyicidir.</p></div><div class="mb-10"><h2 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal mb-4">Işıklı Kutu Harf Tabela</h2><p class="text-brand-charcoal/85 leading-relaxed mb-4">Kutu harf tabelalar, her harfin ayrı ayrı üretilip içine LED yerleştirildiği, üç boyutlu ve şık bir görünüm sunan tabela türüdür. Paslanmaz veya alüminyum gövde kullanıldığında hem dış hava koşullarına dayanıklıdır hem de kurumsal bir görüntü verir.</p><ul class="space-y-3 my-6"><li class="flex items-start gap-3 text-brand-charcoal/85 leading-relaxed"><i class="w-5 h-5 text-brand-rust shrink-0 mt-0.5" data-lucide="check-circle"></i><span>Gece-gündüz yüksek görünürlük sağlar</span></li><li class="flex items-start gap-3 text-brand-charcoal/85 leading-relaxed"><i class="w-5 h-5 text-brand-rust shrink-0 mt-0.5" data-lucide="check-circle"></i><span>Paslanmaz malzeme sayesinde uzun ömürlüdür</span></li><li class="flex items-start gap-3 text-brand-charcoal/85 leading-relaxed"><i class="w-5 h-5 text-brand-rust shrink-0 mt-0.5" data-lucide="check-circle"></i><span>Kurumsal ve premium bir marka algısı oluşturur</span></li><li class="flex items-start gap-3 text-brand-charcoal/85 leading-relaxed"><i class="w-5 h-5 text-brand-rust shrink-0 mt-0.5" data-lucide="check-circle"></i><span>Elektrik tüketimi LED teknolojisi sayesinde düşüktür</span></li></ul></div><div class="mb-10"><h2 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal mb-4">Neon LED (Esnek Neon) Tabela</h2><p class="text-brand-charcoal/85 leading-relaxed mb-4">Esnek LED neon tabelalar, özellikle cafe, restoran ve butik mağazalar için sıcak ve modern bir atmosfer yaratmak amacıyla tercih edilir. Klasik neon tüplere göre çok daha az enerji tüketir ve kırılma riski taşımaz.</p><p class="text-brand-charcoal/85 leading-relaxed mb-4">Neon LED tabelalar genellikle iç mekanlarda veya vitrin arkasında kullanıldığında en etkili sonucu verir; dış cephede kutu harfe göre daha kısa mesafeden görünürlük sağlar.</p></div><div class="mb-10"><h2 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal mb-4">Yol/Yüksek Direkli Reklam Tabelaları</h2><p class="text-brand-charcoal/85 leading-relaxed mb-4">Ana cadde üzerinde veya sanayi bölgelerinde bulunan işletmeler için yüksek direkli tabelalar, uzak mesafeden görünürlüğü artırarak trafikte olan potansiyel müşterileri işletmeye yönlendirir. Bu tür tabelalar genellikle büyük ölçekli ve yüksek parlaklıkta LED aydınlatma ile üretilir.</p></div><div class="mb-10"><h2 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal mb-4">Hangi Tabela Türü Kime Uygun?</h2><p class="text-brand-charcoal/85 leading-relaxed mb-4">Seçim yaparken işletmenizin konumu, cephenin genişliği, çevredeki rekabet ve bütçe gibi faktörler birlikte değerlendirilmelidir.</p><ul class="space-y-3 my-6"><li class="flex items-start gap-3 text-brand-charcoal/85 leading-relaxed"><i class="w-5 h-5 text-brand-rust shrink-0 mt-0.5" data-lucide="check-circle"></i><span>Ofis, klinik, mağaza gibi kurumsal işletmeler için: Işıklı kutu harf tabela</span></li><li class="flex items-start gap-3 text-brand-charcoal/85 leading-relaxed"><i class="w-5 h-5 text-brand-rust shrink-0 mt-0.5" data-lucide="check-circle"></i><span>Cafe, restoran, butik konsept mekanlar için: Neon LED tabela</span></li><li class="flex items-start gap-3 text-brand-charcoal/85 leading-relaxed"><i class="w-5 h-5 text-brand-rust shrink-0 mt-0.5" data-lucide="check-circle"></i><span>Ana cadde, sanayi bölgesi, yüksek trafik alanları için: Yüksek direkli yol reklamı</span></li></ul></div><div class="mb-10"><h2 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal mb-4">Bakım ve Uzun Ömürlülük</h2><p class="text-brand-charcoal/85 leading-relaxed mb-4">Kaliteli bir tabelanın ömrünü uzatan en önemli faktör, kullanılan malzeme kalitesi ve doğru montajdır. Paslanmaz çelik gövde, su geçirmez LED modülleri ve düzenli bakım, tabelanın yıllarca ilk günkü gibi görünmesini sağlar.</p></div></div>
+<div class="mt-4 bg-brand-charcoal rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-72 h-72 bg-brand-rust/10 rounded-full filter blur-[70px] pointer-events-none"></div>
+<h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3 relative z-10">İşletmenize en uygun tabela türünü birlikte belirleyelim mi?</h2>
+<p class="text-gray-400 mb-7 max-w-xl mx-auto relative z-10">Bursa'daki ekibimizle ücretsiz keşif randevusu oluşturun, projenizi birlikte değerlendirelim.</p>
+<a class="btn-shine inline-flex items-center gap-2 bg-brand-rust hover:bg-white hover:text-brand-charcoal text-white text-sm font-extrabold uppercase tracking-widest py-4 px-8 rounded-xl transition-all duration-300 relative z-10" href="/bursa-iletisim">
+Ücretsiz Keşif Talep Edin <i class="w-4 h-4" data-lucide="arrow-right"></i>
+</a>
+</div>
+<div class="mt-16 pt-10 border-t border-brand-charcoal/10"><h3 class="text-xl font-extrabold text-brand-charcoal mb-6">İlginizi Çekebilir</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-5"><a class="group flex items-center gap-4 bg-brand-sand/40 hover:bg-brand-sand/70 rounded-2xl p-5 transition-colors" href="/blog/kompozit-cephe-kaplama-rehberi">
+<div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center shrink-0"><i class="w-5 h-5 text-brand-rust" data-lucide="building-2"></i></div>
+<span class="font-bold text-brand-charcoal text-sm leading-snug group-hover:text-brand-rust transition-colors">Kompozit Cephe Kaplama Rehberi</span>
+</a><a class="group flex items-center gap-4 bg-brand-sand/40 hover:bg-brand-sand/70 rounded-2xl p-5 transition-colors" href="/blog/bursa-web-tasarim-rehberi">
+<div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center shrink-0"><i class="w-5 h-5 text-brand-rust" data-lucide="layout-template"></i></div>
+<span class="font-bold text-brand-charcoal text-sm leading-snug group-hover:text-brand-rust transition-colors">Bursa'da Web Tasarım Rehberi</span>
+</a></div></div>
+</article>
+</main>
+<footer class="bg-brand-charcoal text-white pt-24 pb-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-[40rem] h-[40rem] bg-brand-rust/5 rounded-full filter blur-[100px] pointer-events-none"></div>
+<div class="max-w-[90rem] mx-auto px-4 sm:px-8 lg:px-16 relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 border-b border-white/10 pb-16">
+<div class="space-y-6">
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-2 hidden" data-role="logo-text">
+<div class="w-10 h-10 bg-brand-rust rounded-xl flex items-center justify-center">
+<span class="text-white font-serif italic text-xl font-bold">SD</span>
+</div>
+<span class="text-2xl font-extrabold tracking-tight text-white leading-none">Sokaktan<br/>Dijitale</span>
+</span><img alt="Sokaktan Dijitale Logo" class="h-14 w-auto object-contain footer-logo-invert" data-role="logo-img" src="/static/uploads/logo-Logo-a4514335.svg"/>
+</div>
+<p class="text-gray-400 text-sm leading-relaxed">
+                        Tabeladan web sitesine, kartvizitten kurumsal kimliğe kadar markanızın tüm fiziksel ve dijital varlıklarını tek bir çatı altında üretiyoruz.
+                    </p>
+<a class="ig-btn inline-flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 pl-2 pr-5 py-2 rounded-full" href="{{ settings.instagram_url }}" rel="noopener" target="_blank">
+<span class="ig-gradient w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-lg">
+<svg class="w-4 h-4 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 3.3.15 4.8 1.7 5 5 .06 1.3.07 1.6.07 4.8s0 3.6-.07 4.9c-.15 3.3-1.7 4.8-5 5-1.3.06-1.6.07-4.9.07s-3.6 0-4.9-.07c-3.3-.15-4.8-1.7-5-5C2.07 15.6 2.06 15.3 2.06 12s0-3.6.07-4.9c.15-3.3 1.7-4.8 5-5C8.4 2.2 8.7 2.2 12 2.2zM12 0C8.7 0 8.3 0 7 .06 2.7.26.26 2.7.06 7 0 8.3 0 8.7 0 12s0 3.7.06 5c.2 4.3 2.64 6.74 6.94 6.94C8.3 24 8.7 24 12 24s3.7 0 5-.06c4.3-.2 6.74-2.64 6.94-6.94C24 15.7 24 15.3 24 12s0-3.7-.06-5c-.2-4.3-2.64-6.74-6.94-6.94C15.7 0 15.3 0 12 0zm0 5.8A6.2 6.2 0 1 0 12 18.2 6.2 6.2 0 0 0 12 5.8zm0 10.2A4 4 0 1 1 12 8a4 4 0 0 1 0 8zm6.4-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"></path></svg>
+</span>
+<span class="text-xs font-extrabold text-white">@sokaktandijitale</span>
+</a>
+</div>
+<div class="space-y-6">
+<h3 class="text-lg font-bold text-white relative inline-block">
+                        Kurumsal Linkler
+                        <span class="absolute -bottom-2 left-0 w-1/2 h-0.5 bg-brand-rust"></span>
+</h3>
+<ul class="space-y-3 text-sm text-gray-400 font-medium">
+<li><a class="hover:text-brand-rust transition-colors" href="/hakkimizda-bursa">Biz Kimiz?</a></li>
+<li><a class="hover:text-brand-rust transition-colors" href="/web-tasarim-tabela">Hizmetlerimiz</a></li>
+<li><a class="hover:text-brand-rust transition-colors" href="/portfolyo-ornekleri">Portfolyomuz</a></li>
+<li><a class="hover:text-brand-rust transition-colors" href="/web-tasarim-fiyatlari">Paketler &amp; Fiyatlar</a></li>
+<li><a class="hover:text-brand-rust transition-colors" href="/blog">Blog</a></li>
+<li><a class="hover:text-brand-rust transition-colors" href="/bursa-iletisim">İletişim &amp; Konum</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h3 class="text-lg font-bold text-white relative inline-block">
+                        Hizmetlerimiz
+                        <span class="absolute -bottom-2 left-0 w-1/2 h-0.5 bg-brand-rust"></span>
+</h3>
+<ul class="space-y-3 text-sm text-gray-400 font-medium">
+<li><a class="hover:text-brand-rust transition-colors" href="/web-tasarim-tabela">Kurumsal Web Tasarım</a></li>
+<li><a class="hover:text-brand-rust transition-colors" href="/web-tasarim-tabela">SEO ve Dijital Pazarlama</a></li>
+<li><a class="hover:text-brand-rust transition-colors" href="/web-tasarim-tabela">Işıklı Kutu Harf Tabela</a></li>
+<li><a class="hover:text-brand-rust transition-colors" href="/web-tasarim-tabela">Kompozit Cephe Giydirme</a></li>
+<li><a class="hover:text-brand-rust transition-colors" href="/web-tasarim-tabela">Kurumsal Kimlik &amp; Kartvizit</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h3 class="text-lg font-bold text-white relative inline-block">
+                        Hızlı İletişim
+                        <span class="absolute -bottom-2 left-0 w-1/2 h-0.5 bg-brand-rust"></span>
+</h3>
+<p class="text-gray-400 text-sm leading-relaxed">
+                        Sorularınız için bize dilediğiniz kanaldan ulaşabilirsiniz, en kısa sürede dönüş yapıyoruz.
+                    </p>
+<ul class="space-y-3 text-sm">
+<li class="flex items-start gap-3">
+<a class="flex items-start gap-3 group" href="{{ settings.maps_url }}" rel="noopener" target="_blank">
+<i class="w-4 h-4 text-brand-rust shrink-0 mt-0.5" data-lucide="map-pin"></i>
+<span class="text-gray-400 font-medium group-hover:text-brand-rust transition-colors" data-role="settings-field">{{ settings.address_line1 }}, {{ settings.address_line2 }}</span>
+</a>
+</li>
+<li class="flex items-center gap-3">
+<i class="w-4 h-4 text-brand-rust shrink-0" data-lucide="phone"></i>
+<a class="text-gray-400 font-medium hover:text-brand-rust transition-colors" href="tel:{{ settings.phone_tel }}"><span data-role="settings-field">{{ settings.phone }}</span></a>
+</li>
+<li class="flex items-center gap-3">
+<i class="w-4 h-4 text-brand-rust shrink-0" data-lucide="mail"></i>
+<a class="text-gray-400 font-medium hover:text-brand-rust transition-colors" href="mailto:{{ settings.email }}"><span data-role="settings-field">{{ settings.email }}</span></a>
+</li>
+</ul>
+</div>
+</div>
+<div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-bold text-gray-500 uppercase tracking-widest">
+<p>© 2026 Sokaktan Dijitale Reklam Ajansı. Tüm Hakları Saklıdır.</p>
+<div class="flex gap-4">
+<a class="hover:text-white transition-colors" href="/kullanim-sartlari">Kullanım Şartları</a>
+<a class="hover:text-white transition-colors" href="/kvkk-gizlilik">KVKK &amp; Gizlilik</a>
+<a class="hover:text-white transition-colors" href="/cerez-politikasi">Çerez Politikası</a>
+</div>
+</div>
+</div>
+</footer>
+<script defer="" src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+<script defer="" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

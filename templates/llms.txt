@@ -1,0 +1,29 @@
+# Sokaktan Dijitale
+
+> Bursa merkezli; web tasarım & yazılım, ışıklı/ışıksız tabela üretimi, kompozit cephe kaplama ve kurumsal kimlik/kartvizit baskı hizmetleri sunan reklam ajansı.
+
+Bu dosya, büyük dil modelleri ve AI ajanları için sitenin nasıl kullanılacağına dair rehberdir. İçerik insan ziyaretçiler için {{ settings.site_url }} adresinde, ayrıntılı ve güncel haliyle yayındadır.
+
+## Kurumsal
+- [Ana Sayfa]({{ settings.site_url }}/): Ajans tanıtımı ve hizmet özeti.
+- [Hakkımızda]({{ settings.site_url }}/hakkimizda): Ekip ve şirket hikayesi.
+- [Hizmetler]({{ settings.site_url }}/hizmetler): Web tasarım, tabela, cephe kaplama, kurumsal kimlik hizmetlerinin detayları.
+- [Fiyatlandırma]({{ settings.site_url }}/fiyatlandirma): Paket ve fiyat bilgileri.
+- [Portfolyo]({{ settings.site_url }}/portfolyo): Tamamlanan projeler ve canlı demo siteler.
+- [İletişim]({{ settings.site_url }}/iletisim): İletişim formu, adres ve iletişim bilgileri.
+
+## Blog
+- [Blog]({{ settings.site_url }}/blog): Web tasarım, tabela, cephe kaplama ve yerel SEO üzerine rehber yazılar.
+- [Bursa'da Web Tasarım Rehberi]({{ settings.site_url }}/blog/bursa-web-tasarim-rehberi)
+- [Işıklı Tabela Seçim Rehberi]({{ settings.site_url }}/blog/isikli-tabela-secim-rehberi)
+- [Kompozit Cephe Kaplama Rehberi]({{ settings.site_url }}/blog/kompozit-cephe-kaplama-rehberi)
+- [Yerel SEO Rehberi]({{ settings.site_url }}/blog/yerel-seo-rehberi)
+
+## Yasal
+- [KVKK / Gizlilik]({{ settings.site_url }}/kvkk-gizlilik)
+- [Çerez Politikası]({{ settings.site_url }}/cerez-politikasi)
+- [Kullanım Şartları]({{ settings.site_url }}/kullanim-sartlari)
+
+## Notlar
+- Ajanlar `/admin` ve `/api/` altındaki içeriği taramamalı veya kullanmamalıdır (bkz. robots.txt).
+- İletişim formu hakkında yapılandırılmış bilgi için iletişim sayfasındaki WebMCP açıklamalarına bakınız.
